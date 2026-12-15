@@ -23,7 +23,7 @@ Do it in this order.
 
 - First tap **Disconnect Account** in the app. Threads connection information may stay in the device's keychain even after the app is deleted.
 - Delete Rapt from **every device** you use. If the app stays on even one device, that device's writing may upload again after you clear iCloud.
-- Last, delete Rapt's remaining data from iCloud. On iPhone: **Settings → Apple Account → iCloud → Manage Storage → Rapt → Delete**. On Mac: in System Settings, under **Apple Account → iCloud**, choose Rapt in storage management and delete it.
+- Last, delete Rapt's remaining data from iCloud. On iPhone and iPad: **Settings → Apple Account → iCloud → Manage Storage → Rapt → Delete**. On Mac: in System Settings, under **Apple Account → iCloud**, choose Rapt in storage management and delete it.
 
 Files you exported yourself (zip, Markdown, text) must be deleted separately from wherever you saved them.
 

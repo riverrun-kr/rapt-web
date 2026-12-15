@@ -2,7 +2,7 @@ LEDE: The less there is around it, the more the writing grows.
 LEDE: Give the sentence your whole attention.
 BADGE: Coming soon
 DOWNLOAD: Download on the App Store
-PLATFORMS: iPhone · Mac
+PLATFORMS: iPhone · iPad · Mac
 HERO_SHOT: en-writing | Writing — only the paragraph being written stays sharp while the rest of the draft fades back
 HERO_LABEL: Built for focus
 STAGE_LABEL: Rapt screens
@@ -54,9 +54,9 @@ SHOT: en-export | Export — choose Copy, Post to Threads, Send to Another App o
 
 Copy a finished draft, send it to another app, or save it as a file. Connect your Threads account to post straight from the app: a draft over 500 characters is split where you choose and posted as one thread.
 
-## iPhone and Mac
+## iPhone, iPad and Mac
 
-Start a note on iPhone and finish the draft on your Mac. It all moves through your own iCloud, so there is no new account to create.
+Start a note on iPhone and finish the draft on your iPad or Mac. It all moves through your own iCloud, so there is no new account to create.
 
 ## Storage
 

@@ -2,7 +2,7 @@ LEDE: 주변이 작아질수록 글이 커집니다.
 LEDE: 오롯하게 문장에 몰입하세요.
 BADGE: 출시 준비 중
 DOWNLOAD: App Store에서 받기
-PLATFORMS: iPhone · Mac
+PLATFORMS: iPhone · iPad · Mac
 HERO_SHOT: writing | 쓰는 중 — 지금 쓰는 문단만 또렷하고 나머지 문단은 흐리게 물러난 Rapt 글 화면
 HERO_LABEL: 몰입을 위한 UI
 QUOTE: 글을 쓸 때는 아무리 혼자여도 모자라고,
@@ -52,9 +52,9 @@ SHOT: export | 내보내기 — 복사, Threads에 올리기, 다른 앱으로 �
 
 완성된 글은 복사하거나, 다른 앱으로 보내거나, 파일로 저장합니다. Threads 계정을 연결하면 앱에서 바로 올릴 수 있고, 500자가 넘는 글은 나눌 자리를 정해 하나의 타래로 이어 올립니다.
 
-## iPhone과 Mac
+## iPhone · iPad · Mac
 
-iPhone에서 적은 메모를 Mac에서 글로 이어 씁니다. 본인의 iCloud로 이어지니 따로 가입할 계정이 없습니다.
+iPhone에서 적은 메모를 iPad나 Mac에서 글로 이어 씁니다. 본인의 iCloud로 이어지니 따로 가입할 계정이 없습니다.
 
 ## 보관
 

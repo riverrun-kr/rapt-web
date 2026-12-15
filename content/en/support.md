@@ -8,7 +8,7 @@
 If you install Rapt before Rapt Pro — a one-time purchase — arrives, Rapt Pro is yours free, for good.
 
 - Nothing to sign up for. It unlocks on its own in the update that introduces Rapt Pro.
-- It goes by the Apple ID that first downloaded Rapt before the update with Rapt Pro reaches the App Store, and covers every iPhone and Mac using that Apple ID.
+- It goes by the Apple ID that first downloaded Rapt before the update with Rapt Pro reaches the App Store, and covers every iPhone, iPad and Mac using that Apple ID.
 - &ldquo;For good&rdquo; means for as long as I offer Rapt and Rapt Pro, and you can use it exactly as someone who bought Rapt Pro can.
 - If you still see a purchase screen, write to support@rapt.kr and I'll sort it out.
 
@@ -42,11 +42,11 @@ The numbers may change depending on how the service is running.
 
 ## Exporting your writing to files
 
-I recommend keeping important writing in files too. On iPhone, open the menu at the top right of the list; on Mac, open the File menu; then choose **Export All**. You get one zip file with a Markdown file for each note and draft and a backup file for restoring. Later, choose that file with **Restore Backup** and only the writing not already on this device goes back in. What is already there is left alone.
+I recommend keeping important writing in files too. On iPhone and iPad, open the menu at the top right of the list; on Mac, open the File menu; then choose **Export All**. You get one zip file with a Markdown file for each note and draft and a backup file for restoring. Later, choose that file with **Restore Backup** and only the writing not already on this device goes back in. What is already there is left alone.
 
 ## Posting from a different Threads account
 
-**Connect Account** continues with the Threads account already signed in to your browser. To post from another account, open the ⋯ menu on the **Post to Threads** screen (top right on iPhone, at the top on Mac) and choose **Use a Different Account**. It opens from an empty sign-in page.
+**Connect Account** continues with the Threads account already signed in to your browser. To post from another account, open the ⋯ menu on the **Post to Threads** screen (top right on iPhone and iPad, at the top on Mac) and choose **Use a Different Account**. It opens from an empty sign-in page.
 
 ## When your writing seems to be missing
 
