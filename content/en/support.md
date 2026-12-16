@@ -17,7 +17,7 @@ Notes are free, however many you write, and drafts you've already written can al
 <!-- /launch -->
 ## Get in touch
 
-Where you got stuck, what you wish worked differently, what works well — tell me any of it by email.
+Tell me by email where you got stuck, what you wish worked differently, and what you like.
 
 **[support@rapt.kr](mailto:support@rapt.kr)**
 
@@ -26,23 +26,23 @@ I usually reply within a few days. It is a one-person app, so an immediate respo
 ## What makes it much faster
 
 - Your device and OS version (for example: iPhone 15 Pro · iOS 26.5, MacBook Air · macOS 26.2)
-- What you did and what happened — in order
+- What you did and what happened, in order
 - A screenshot, if something looks wrong
 
 ## When spell check stops
 
 Korean spell checking goes through the relay server to the checking service. Writing that isn't in Korean is checked on your device, so the limits below do not apply to it. Here is what to do, depending on the message you see.
 
-- **&ldquo;Too many requests at the moment&rdquo;** — Many requests arrived in a short time. Try again in about a minute.
-- **&ldquo;You've used today's spell checks&rdquo;** — You have used the daily allowance (about 10,000 words) for your internet address. On shared Wi-Fi, as at an office or cafe, everyone on that address shares the allowance. It refills at midnight Korea time.
-- **&ldquo;Spell check is paused for today because of heavy use&rdquo;** — Total use across the service was high that day, so it is paused for now. It reopens at midnight Korea time.
-- **&ldquo;Spell check isn't available right now&rdquo;** — This is one I have to fix. Please let me know at support@rapt.kr.
+- **&ldquo;Too many requests at the moment&rdquo;**: Try again in about a minute.
+- **&ldquo;You've used today's spell checks&rdquo;**: You have used the daily allowance (about 10,000 words) for your internet address. On shared Wi-Fi, as at an office or cafe, everyone on that address shares the allowance. It refills at midnight Korea time.
+- **&ldquo;Spell check is paused for today because of heavy use&rdquo;**: It reopens at midnight Korea time.
+- **&ldquo;Spell check isn't available right now&rdquo;**: This is one I have to fix. Please let me know at support@rapt.kr.
 
 The numbers may change depending on how the service is running.
 
 ## Exporting your writing to files
 
-I recommend keeping important writing in files too. On iPhone and iPad, open the menu at the top right of the list; on Mac, open the File menu; then choose **Export All**. You get one zip file with a Markdown file for each note and draft and a backup file for restoring. Later, choose that file with **Restore Backup** and only the writing not already on this device goes back in. What is already there is left alone.
+I recommend keeping important writing in files too. On iPhone and iPad, open the menu at the top right of the list; on Mac, open the File menu; then choose **Export All**. You get one zip file with a Markdown file for each note and draft and a backup file for restoring. Later, choose that file with **Restore Backup** and only the writing not already on this device goes back in.
 
 ## Posting from a different Threads account
 

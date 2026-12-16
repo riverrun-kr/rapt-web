@@ -16,7 +16,6 @@ OPENING: Focus
 ## Focus
 
 Rapt is a minimal writing tool built for focus.
-It keeps features to a minimum so writers can concentrate on writing.
 
 ## From Note to Draft
 
