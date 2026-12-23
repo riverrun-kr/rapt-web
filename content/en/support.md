@@ -62,5 +62,7 @@ Connecting signs you in to your Threads account directly. If the sign-in window 
 
 If you see a notice that the connection has expired, simply connect the account again. You can disconnect at any time from inside the app.
 
+From March 22, 2027, Threads lets other apps connect only to accounts of people 18 or older with a public profile. A private profile cannot be newly connected, and one already connected is disconnected that day. If connecting again does not work, check in Threads that Private profile is turned off.
+
 Posting cannot be undone — to remove a post already on Threads, delete it in Threads directly.
 
