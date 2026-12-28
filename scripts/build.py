@@ -11,7 +11,7 @@ import json
 import re
 import subprocess
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -313,9 +313,31 @@ def apply_launch(md_text: str, source: str) -> str:
     return text
 
 
+def apply_dates(text: str, lang: str, source: str) -> str:
+    """약관 · 방침 새 판의 날짜 — 게시하는 날(POSTED) 하나에서 셈한다. 방침은 7일 뒤(14항), 약관은 30일 뒤(9조 — 불리한 변경)다.
+    게시일이 비어 있으면 빌드를 멈춘다: 빈 날짜가 게시되는 것이 가장 나쁜 실패다. 초안을 눈으로 볼 때만 `--draft`."""
+    if "{{POSTED}}" not in text:
+        return text
+    if not POSTED:
+        if "--draft" not in sys.argv:
+            raise SystemExit(f"{source} — 게시일(POSTED)을 'YYYY-MM-DD'로 채울 것. 초안만 보려면 --draft")
+        blank = {"ko": ("(게시일)", "(게시 {}일 뒤)"), "en": ("(posting date)", "({} days after posting)"),
+                 "ja": ("(掲載日)", "(掲載の{}日後)")}[lang]
+        for name, days in (("TERMS_FROM", 30), ("POLICY_FROM", 7)):
+            text = text.replace("{{%s}}" % name, blank[1].format(days)).replace("{{%s_TEXT}}" % name, blank[1].format(days))
+        return text.replace("{{POSTED}}", blank[0])
+    posted = date.fromisoformat(POSTED)
+    for name, days in (("TERMS_FROM", 30), ("POLICY_FROM", 7)):
+        day = posted + timedelta(days=days)
+        words = {"ko": f"{day.year}년 {day.month}월 {day.day}일", "ja": f"{day.year}年{day.month}月{day.day}日"}.get(lang, f"{day:%B} {day.day}, {day.year}")
+        text = text.replace("{{%s}}" % name, day.isoformat()).replace("{{%s_TEXT}}" % name, words)
+    return text.replace("{{POSTED}}", POSTED)
+
+
 def build_doc(doc: dict) -> None:
     src = ROOT / "content" / doc["source"]
     md_text = apply_launch(src.read_text(encoding="utf-8"), doc["source"])
+    md_text = apply_dates(md_text, doc["lang"], doc["source"])
     body_html = render_body(md_text)
 
     lang = doc["lang"]
@@ -355,6 +377,8 @@ STORE_URLS = {"ko": APP_STORE_URL.replace("/app/", "/kr/app/"), "en": APP_STORE_
 # 시행일이 되고, 지원 페이지의 얼리 사용자 공지도 이때 같이 나간다(apply_launch).
 # LAUNCHED가 True인데 비어 있으면 빌드가 멈춘다.
 LAUNCH_DATE = "2026-11-06"
+# 약관 · 방침의 이번 판을 게시하는 날(apply_dates). 게시하는 그날 채운다.
+POSTED = ""
 
 # ── 랜딩 ─────────────────────────────────────────────────────────
 #

@@ -15,7 +15,7 @@ Copyright 2010 NHN Corporation. デザイン FONTRIX.
 **Noto Serif KR**: 韓国語の文章の標準の書体。
 Copyright 2017–2024 Adobe.
 
-**IBM Plex Mono**: 文字数や日付などの数字。
+**IBM Plex Mono**: 同期画面と画像のページ番号の数字。
 Copyright 2017 IBM Corp.
 
 日本語の文章は、デバイスに入っているヒラギノ明朝で表示します。このウェブサイトでは**Bodoni Moda**(ワードマーク)と**Nanum Myeongjo**(韓国語と英語のページ)を使用しています。ライセンスの原文: [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt)
@@ -25,7 +25,3 @@ Copyright 2017 IBM Corp.
 日本語など、韓国語以外の文章はデバイスの中で確認し、外には送りません。
 
 韓国語の校正には**bareun.ai**のAPIを利用しています。文章がどのような経路で送られるかは、[プライバシーポリシー](/ja/privacy/)の第3項に記載しています。
-
-## Threads
-
-RaptはThreads APIを通じて、利用者ご自身のアカウントに投稿します。RaptはMetaおよびThreadsと提携関係にありません。ThreadsはMeta Platforms, Inc.の商標です。

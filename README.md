@@ -1,6 +1,6 @@
 # rapt.kr
 
-Rapt(Threads 특화 미니멀 글쓰기 앱)의 공개 웹사이트. GitHub Pages로 배포하며 커스텀 도메인은 `rapt.kr`. 네 가지 일을 한다 — 제품 소개(랜딩), 출시에 필요한 공개 문서 게시, 앱 안에서 링크로 닿을 문서 제공, Threads OAuth 리디렉션 중계.
+Rapt(몰입을 위한 미니멀 글쓰기 앱)의 공개 웹사이트. GitHub Pages로 배포하며 커스텀 도메인은 `rapt.kr`. 네 가지 일을 한다 — 제품 소개(랜딩), 출시에 필요한 공개 문서 게시, 앱 안에서 링크로 닿을 문서 제공, 1.2.1 이하 버전의 Threads OAuth 리디렉션 중계(1.3에서 Threads에 올리기를 뺐다, 2026-12-28).
 
 ## 페이지와 그 페이지가 존재하는 이유
 
@@ -14,7 +14,7 @@ Rapt(Threads 특화 미니멀 글쓰기 앱)의 공개 웹사이트. GitHub Page
 | `/privacy/` | 개인정보처리방침. Meta App Review 제출물이기도 하다 |
 | `/data-deletion/` | **Meta 앱 Basic Settings가 "데이터 삭제 콜백 URL" 또는 "데이터 삭제 안내 URL" 중 하나를 요구**한다. Rapt는 운영자 서버에 아무것도 저장하지 않아 콜백을 만들 이유가 없어서 안내 URL로 간다 |
 | `/licenses/` | 번들 서체 4종이 전부 SIL OFL이라 고지가 의무. 이 웹사이트도 Bodoni를 직접 서빙하므로 웹 자신에게도 필요하다 |
-| `/threads-callback/` | Meta OAuth 중계. `noindex` |
+| `/threads-callback/` | Meta OAuth 중계. `noindex`. 1.2.1 이하 앱만 쓴다 — 적어도 약관 새 판의 시행일까지 둔다 |
 | `/en/`, `/en/*` | 랜딩과 위 문서 5종의 영문판. **Meta App Review 제출용이 1차 목적이었다** — 소명문은 영문인데 제출하는 URL이 한국어 전용이면, 심사관이 권한 요청의 근거를 읽지 못한다. 지금은 영어로 뜬 앱과 영문 스토어 페이지도 이 주소를 연다(아래 표) |
 
 ### ⚠️ 이 경로들은 이제 앱과 콘솔이 들고 있는 계약이다

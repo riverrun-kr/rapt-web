@@ -44,10 +44,6 @@ The numbers may change depending on how the service is running.
 
 I recommend keeping important writing in files too. On iPhone and iPad, open the menu at the top right of the list; on Mac, open the File menu; then choose **Export All**. You get one zip file with a Markdown file for each note and draft and a backup file for restoring. Later, choose that file with **Restore Backup** and only the writing not already on this device goes back in.
 
-## Posting from a different Threads account
-
-**Connect Account** continues with the Threads account already signed in to your browser. To post from another account, open the ⋯ menu on the **Post to Threads** screen (top right on iPhone and iPad, at the top on Mac) and choose **Use a Different Account**. It opens from an empty sign-in page.
-
 ## When your writing seems to be missing
 
 Deleting something in the app does not remove it immediately — it goes to the **trash**, and you can restore it from the trash in the list. The trash does not appear on screen while it is empty.
@@ -56,13 +52,13 @@ If you use more than one device, check that both are signed in to the **same iCl
 
 Turning off iCloud sync does not take away what you wrote on a device — it stays on that device.
 
-## When Threads will not connect
+## Post to Threads was removed in 1.3
 
-Connecting signs you in to your Threads account directly. If the sign-in window does not open, or the app does not come back after you connect, quit the app completely, launch it again, and retry.
+From Rapt 1.3 the app no longer posts to Threads, so it can focus on writing. When a draft is finished, choose **Copy** in **Export** and paste it into Threads.
 
-If you see a notice that the connection has expired, simply connect the account again. You can disconnect at any time from inside the app.
+- What you already posted stays on Threads, and your writing in Rapt stays as it is.
+- When you update to 1.3, the app deletes the Threads connection information stored on your device. There is nothing you need to do.
+- To revoke the permission on the Threads side as well, remove Rapt under **Settings → Account → Website permissions** in the Threads app.
+- If you need the address of something you posted, look in the files from **Export All**. It is on the **threads:** line at the top of that draft's Markdown file.
 
-From March 22, 2027, Threads lets other apps connect only to accounts of people 18 or older with a public profile. A private profile cannot be newly connected, and one already connected is disconnected that day. If connecting again does not work, check in Threads that Private profile is turned off.
-
-Posting cannot be undone — to remove a post already on Threads, delete it in Threads directly.
-
+Version 1.2.1 and earlier can still post for the time being. To disconnect there, open the ⋯ menu on the **Post to Threads** screen and choose **Disconnect Account**. From March 22, 2027, only public Threads accounts of people 18 or older can be connected.
