@@ -45,7 +45,7 @@ The operator has no server that stores your writing, and cannot access your writ
 
 **Posting to Threads** — When you post, your draft is sent directly from the app to Threads (Meta) and posted to your account. A long draft is split at the places you confirm and posted as several posts in one thread. This is a posting action you intended, and Threads (Meta) policy governs posted content. Posting does not pass through the relay server.
 
-**Copying, sending to another app, saving to a file** — Your writing goes where you choose: the clipboard, another app or a file. This does not pass through the operator's servers, and the policies of the place you move it to apply there.
+**Copying, sending to another app, saving to a file, saving as an image** — Your writing, or an image of it, goes where you choose: the clipboard, another app, a file or Photos. Images are made on your device. When you save to Photos, the app only adds the new image and never sees the photos you already have. None of this passes through the operator's servers, and the policies of the place you move it to apply there.
 
 ## 4. Outsourced Processing
 
