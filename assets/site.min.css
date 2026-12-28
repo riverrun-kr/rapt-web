@@ -7,14 +7,14 @@
 }
 @font-face {
   font-family: "Rapt Label";
-  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=0a9a6e7aee") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=cb9113121b") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=7cd94c8915") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=7bf230a30f") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -66,6 +66,9 @@
 }
 @media (prefers-contrast: more) { :root { --ink-3: var(--ink-2); } }
 html:lang(en) { --measure: 620px; }
+:lang(ja) { --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif; }
+html:lang(ja) body { font-size: 16px; line-height: 1.9; word-break: normal; line-break: strict; }
+html:lang(ja) .opening h2, html:lang(ja) .cell h2, html:lang(ja) main.doc h2 { font-family: var(--serif); }
 * { box-sizing: border-box; }
 ::selection { background: var(--selection); }
 html, body {
@@ -115,9 +118,10 @@ a { color: inherit; }
 }
 .site-header .lang .lang-on {
   color: var(--ink);
-  border-right: 1px solid var(--rule);
 }
+.site-header .lang > * + * { border-left: 1px solid var(--rule); }
 .site-header .lang a {
+  font-family: var(--serif);
   color: var(--ink-2);
   text-decoration: none;
   transition: color 0.16s ease-in-out;
@@ -204,6 +208,14 @@ body.landing .site-footer { max-width: var(--wide); }
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--ink-3);
+}
+.intro .notice {
+  max-width: 34em;
+  margin: 22px auto 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
 .stage {
   position: relative;

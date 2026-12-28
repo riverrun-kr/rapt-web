@@ -11,6 +11,10 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
+    <loc>https://rapt.kr/ja/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://rapt.kr/terms/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
@@ -24,7 +28,7 @@
   </url>
   <url>
     <loc>https://rapt.kr/data-deletion/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://rapt.kr/licenses/</loc>
@@ -44,10 +48,30 @@
   </url>
   <url>
     <loc>https://rapt.kr/en/data-deletion/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://rapt.kr/en/licenses/</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://rapt.kr/ja/terms/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://rapt.kr/ja/privacy/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://rapt.kr/ja/support/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://rapt.kr/ja/data-deletion/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://rapt.kr/ja/licenses/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
