@@ -50,13 +50,16 @@ def page_text(markup: str) -> str:
 def site_chars() -> set:
     chars = set(ALWAYS)
     for md in sorted((ROOT / "content").rglob("*.md")):
+        if "ja" in md.relative_to(ROOT).parts:   # 일본어는 기기의 명조가 그린다(site.css :lang(ja))
+            continue
         chars |= set(md.read_text(encoding="utf-8"))
     for page in sorted(ROOT.rglob("*.html")):
-        if SKIP_DIRS & set(page.relative_to(ROOT).parts):
+        if (SKIP_DIRS | {"ja"}) & set(page.relative_to(ROOT).parts):
             continue
         chars |= set(page_text(page.read_text(encoding="utf-8")))
     # 공백 두 가지는 꼭 남긴다 — strip()으로 거르면 띄어쓰기까지 빠져, 띄어쓰기만 대체 서체
     # (AppleMyungjo, 0.4em)로 그려져 줄이 넓어졌다(2026-11-05 실측). 줄바꿈·탭만 버린다.
+    chars -= set("日本語")   # 언어 전환의 이름 — 역시 기기의 명조가 그린다
     return {c for c in chars if c in (" ", "\u00a0") or (c.strip() and ord(c) >= 0x20)}
 
 

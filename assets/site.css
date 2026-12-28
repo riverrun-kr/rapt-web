@@ -185,6 +185,12 @@
  * 머리·본문·푸터가 같은 변수를 써서 가장자리가 함께 움직인다. */
 html:lang(en) { --measure: 620px; }
 
+/* 일본어(2026-12-28) — 나눔명조에는 가나가 없다. 기기의 명조(Apple은 히라기노)로 말하고, 어절이 없는 말이라
+ * 줄은 글자 사이에서 끊되 구두점 · 작은 가나가 줄 머리에 오지 않게 한다(line-break: strict). */
+:lang(ja) { --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif; }
+html:lang(ja) body { font-size: 16px; line-height: 1.9; word-break: normal; line-break: strict; }
+html:lang(ja) .opening h2, html:lang(ja) .cell h2, html:lang(ja) main.doc h2 { font-family: var(--serif); }
+
 * { box-sizing: border-box; }
 
 ::selection { background: var(--selection); }
@@ -283,11 +289,14 @@ a { color: inherit; }
 /* 현재 언어 — 잉크. 누를 수 없다는 걸 형태로 말한다(링크가 아니다). */
 .site-header .lang .lang-on {
   color: var(--ink);
-  border-right: 1px solid var(--rule);
 }
+
+/* 언어 사이의 금 — 셋이 되면서 지금 언어의 오른쪽이 아니라 이름 사이에 둔다. */
+.site-header .lang > * + * { border-left: 1px solid var(--rule); }
 
 /* 누를 수 있는 것은 ink-2 — 푸터 링크에 세운 규칙을 여기에도. ink-3(3.5:1)은 AA에 못 미쳤다(2026-11-05). */
 .site-header .lang a {
+  font-family: var(--serif);    /* 일본어 이름이 자기 글자로 서게(:lang(ja)) */
   color: var(--ink-2);
   text-decoration: none;
   transition: color 0.16s ease-in-out;   /* RaptMotion.dim */

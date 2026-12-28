@@ -26,7 +26,9 @@ SITE = "https://rapt.kr"
 # iPad를 넣으며 og-v11 → og-v12로 이름을 바꿨다 — 옛 파일은 이미 올라간 글의 미리보기를 위해 남겨 둔다. 대체 텍스트는 카드에
 # 적힌 글과 그림을 그대로 옮긴다 — 스크린리더와, 그림을 못 불러온 미리보기가 읽는다.
 OG_IMAGES = {"ko": ("og-paper-1200x630.png", "og-v12-1200x630.jpg"),
-             "en": ("og-paper-en-1200x630.png", "og-v12-en-1200x630.jpg")}
+             "en": ("og-paper-en-1200x630.png", "og-v12-en-1200x630.jpg"),
+             # 일본어 카드는 일본어 화면을 찍은 뒤 만든다(web_assets.py) — 그때까지 영문 카드를 빌려 쓴다.
+             "ja": ("og-paper-en-1200x630.png", "og-v12-en-1200x630.jpg")}
 OG_ALTS = {
     "ko": ("Rapt 워드마크와 「주변이 작아질수록 글이 커집니다.」, 옆에 Rapt의 읽기 화면",
            "Rapt 워드마크와 「주변이 작아질수록 글이 커집니다」, 아래에 iPhone · iPad · Mac · App Store, "
@@ -36,7 +38,8 @@ OG_ALTS = {
            "The Rapt wordmark, “The less there is around it, the more the writing grows.” and "
            "“iPhone · iPad · Mac · App Store” beside Rapt’s reading screen"),
 }
-OG_LOCALES = {"ko": "ko_KR", "en": "en_US"}
+OG_ALTS["ja"] = OG_ALTS["en"]
+OG_LOCALES = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP"}
 TEMPLATE = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
 LANDING_TEMPLATE = (ROOT / "scripts" / "landing.html").read_text(encoding="utf-8")
 
@@ -69,6 +72,18 @@ DOCS = [
      "source": "en/data-deletion.md", "alt": "data-deletion"},
     {"slug": "en/licenses", "lang": "en", "title": "Open Source Licenses",
      "source": "en/licenses.md", "alt": "licenses"},
+
+    # 일본어판(2026-12-28) — 일본어 앱이 /ja/ 주소를 연다(Rapt의 Localizable.xcstrings `url.*`).
+    {"slug": "ja/terms", "lang": "ja", "title": "利用規約",
+     "source": "ja/terms.md", "alt": "terms"},
+    {"slug": "ja/privacy", "lang": "ja", "title": "プライバシーポリシー",
+     "source": "ja/privacy.md", "alt": "privacy"},
+    {"slug": "ja/support", "lang": "ja", "title": "サポート",
+     "source": "ja/support.md", "alt": "support"},
+    {"slug": "ja/data-deletion", "lang": "ja", "title": "データの削除",
+     "source": "ja/data-deletion.md", "alt": "data-deletion"},
+    {"slug": "ja/licenses", "lang": "ja", "title": "オープンソースライセンス",
+     "source": "ja/licenses.md", "alt": "licenses"},
 ]
 
 # 푸터 문서 목록. 같은 언어 안에서만 이동한다 — 영문 페이지에서 한국어 문서로
@@ -81,11 +96,15 @@ FOOTER = {
            ("/en/privacy/", "Privacy Policy"),
            ("/en/data-deletion/", "Data Deletion"),
            ("/en/licenses/", "Open Source Licenses")],
+    "ja": [("/ja/support/", "サポート"), ("/ja/terms/", "利用規約"),
+           ("/ja/privacy/", "プライバシーポリシー"),
+           ("/ja/data-deletion/", "データの削除"),
+           ("/ja/licenses/", "オープンソースライセンス")],
 }
 
 # 언어 전환 링크에 붙는 라벨 — 항상 **가려는 쪽 언어로** 적는다. 읽지 못하는
 # 언어로 쓰인 "English"는 출구가 되지 못한다.
-SWITCH_LABEL = {"ko": "한국어", "en": "English"}
+SWITCH_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
 
 # 랜딩과 404. 랜딩은 2026-09-23까지 손수 쓴 index.html이었는데, 영문 홈이
 # 생기면서 **손으로 관리하는 페이지가 4개**가 될 참이었다. 푸터가 이미 세 곳에서
@@ -105,6 +124,10 @@ LANDINGS = [
      "title": "Rapt — Focused Writing",
      "description": "The less there is around it, the more the writing grows. "
                     "A minimal writing app built for focus."},
+    {"slug": "ja", "lang": "ja", "source": "ja/home.md", "alt": "",
+     "title": "Rapt — 書くことに、没頭する",
+     "description": "まわりが静かになるほど、文章は大きくなる。"
+                    "書くことに集中するためのミニマルな執筆アプリ、Rapt。"},
 ]
 
 NOT_FOUND = {"lang": "ko", "title": "찾을 수 없는 페이지",
@@ -128,7 +151,12 @@ BUSINESS = ("카인드닷츠 (KIND_DOTS)<br>\n"
 
 
 def home(lang: str) -> str:
-    return "/en/" if lang == "en" else "/"
+    return "/" if lang == "ko" else f"/{lang}/"
+
+
+def path_in(lang: str, ko_path: str) -> str:
+    """한국어판 경로(빈 문자열이면 루트) → 그 언어의 주소."""
+    return home(lang) + (f"{ko_path}/" if ko_path else "")
 
 
 def header_html(lang: str, alt: str, wordmark: bool) -> str:
@@ -140,17 +168,15 @@ def header_html(lang: str, alt: str, wordmark: bool) -> str:
     **둘 다 적고 현재 언어를 잉크로** 둔다 — 앱이 상태를 색이 아니라 형태·농도로
     말하는 것과 같다. 랜딩에는 큰 워드마크가 히어로 안에 있으므로 여기선 뺀다.
     """
-    alt_lang = "en" if lang == "ko" else "ko"
+    ko_path = re.sub(r"^(en|ja)(/|$)", "", alt)
     parts = []
     if wordmark:
         parts.append(f'  <a class="wordmark" href="{home(lang)}">Rapt</a>')
-    here = SWITCH_LABEL[lang]
-    there = SWITCH_LABEL[alt_lang]
-    parts.append(
-        f'  <p class="lang"><span class="lang-on">{here}</span>'
-        f'<a href="/{alt}/" hreflang="{alt_lang}" lang="{alt_lang}">{there}</a></p>'
-        .replace("//", "/")
-    )
+    links = "".join(
+        f'<span class="lang-on">{label}</span>' if code == lang else
+        f'<a href="{path_in(code, ko_path)}" hreflang="{code}" lang="{code}">{label}</a>'
+        for code, label in SWITCH_LABEL.items())
+    parts.append(f'  <p class="lang">{links}</p>')
     return '<header class="site-header">\n' + "\n".join(parts) + "\n</header>"
 
 
@@ -161,7 +187,7 @@ def footer_html(lang: str) -> str:
         return f'    <a href="{href}"{mark}>{label}</a>'
     nav = "\n".join(nav_link(href, label) for href, label in FOOTER[lang])
     # 영문 페이지에서 한국어 사업자 정보는 한국어로 읽히게(스크린리더·서체 선택).
-    business_lang = ' lang="ko"' if lang == "en" else ""
+    business_lang = ' lang="ko"' if lang != "ko" else ""
     return (
         '<footer class="site-footer">\n'
         f'  <a class="wordmark" href="{home(lang)}">Rapt</a>\n'
@@ -174,13 +200,9 @@ def footer_html(lang: str) -> str:
 
 def alternates_html(ko_path: str) -> str:
     """ko_path는 한국어판 경로(빈 문자열이면 루트)."""
-    ko = f"{SITE}/{ko_path}/".replace("//", "/").replace("https:/", "https://")
-    en = f"{SITE}/en/{ko_path}/".replace("//", "/").replace("https:/", "https://")
-    return "\n".join([
-        f'<link rel="alternate" hreflang="ko" href="{ko}" />',
-        f'<link rel="alternate" hreflang="en" href="{en}" />',
-        f'<link rel="alternate" hreflang="x-default" href="{ko}" />',
-    ])
+    return "\n".join(
+        [f'<link rel="alternate" hreflang="{code}" href="{SITE}{path_in(code, ko_path)}" />' for code in SWITCH_LABEL]
+        + [f'<link rel="alternate" hreflang="x-default" href="{SITE}{path_in("ko", ko_path)}" />'])
 
 
 def inline(text: str) -> str:
@@ -327,7 +349,8 @@ APP_STORE_URL = "https://apps.apple.com/app/id6815147495"
 # 나라를 박지 않은 주소는 iPhone·Mac에서는 방문자의 스토어로 열리지만, 데스크톱 브라우저에서는
 # 미국 스토어 웹 페이지로 간다(2026-11-05 검토 A6). 한국어 페이지는 한국 스토어로 못 박는다.
 # 영문 페이지는 그대로 둔다 — 판매 지역이 EU를 뺀 전부라 미국 스토어에도 있다.
-STORE_URLS = {"ko": APP_STORE_URL.replace("/app/", "/kr/app/"), "en": APP_STORE_URL}
+STORE_URLS = {"ko": APP_STORE_URL.replace("/app/", "/kr/app/"), "en": APP_STORE_URL,
+              "ja": APP_STORE_URL.replace("/app/", "/jp/app/")}
 # 출시일 — LAUNCHED와 **함께** 채운다("YYYY-MM-DD", 2026-10-04). 약관·방침 머리말의
 # 시행일이 되고, 지원 페이지의 얼리 사용자 공지도 이때 같이 나간다(apply_launch).
 # LAUNCHED가 True인데 비어 있으면 빌드가 멈춘다.
@@ -476,6 +499,7 @@ BADGE_HEIGHT = 44
 BADGE_ART = {  # 언어 → (높이 40일 때 너비 = SVG viewBox, 배지에 적힌 문구 그대로 = 대체 텍스트)
     "ko": (129.70071, "App Store에서 다운로드 하기"),
     "en": (119.66407, "Download on the App Store"),
+    "ja": (108.85157, "App Storeからダウンロード"),
 }
 
 
