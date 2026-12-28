@@ -17,7 +17,7 @@ Copyright 2010 NHN Corporation. Designed by FONTRIX. Distributed by Naver under 
 **Noto Serif KR** — the default typeface for what you write.
 Copyright 2017–2024 Adobe.
 
-**IBM Plex Mono** — numerals such as character counts and dates.
+**IBM Plex Mono** — numbers on the sync screen and image pages.
 Copyright 2017 IBM Corp.
 
 This website serves two of them directly: **Bodoni Moda** (the wordmark) and **Nanum Myeongjo** (body text and section labels). The full license text sits beside each font file — [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt)
@@ -27,7 +27,3 @@ This website serves two of them directly: **Bodoni Moda** (the wordmark) and **N
 Korean proofreading (spelling and spacing checks) uses the **bareun.ai** API. The path by which submitted text travels is described in section 3 of the [Privacy Policy](/en/privacy/).
 
 Writing in other languages is checked on your device and never leaves it.
-
-## Threads
-
-Rapt posts to a user's own account through the Threads API. Rapt is not affiliated with Meta or Threads, and Threads is a trademark of Meta Platforms, Inc.
