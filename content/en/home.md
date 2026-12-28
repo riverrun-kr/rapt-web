@@ -49,9 +49,9 @@ Listen reads your draft aloud, so you can hear the sentences your eyes skipped o
 
 CAPTION: Anywhere it needs to go
 
-SHOT: en-export | Export — choose Copy, Post to Threads, Send to Another App or Save as File
+SHOT: en-export | Export — choose Copy, Post to Threads, Save as Image, Send to Another App or Save as File
 
-Copy a finished draft, send it to another app, or save it as a file. Connect your Threads account to post straight from the app: a draft over 500 characters is split where you choose and posted as one thread.
+Copy a finished draft, send it to another app, or save it as a file. You can also save the whole draft, or just the lines you select, as an image that looks like a page from a book. Connect your Threads account to post straight from the app: a draft over 500 characters is split where you choose and posted as one thread.
 
 ## iPhone, iPad and Mac
 
