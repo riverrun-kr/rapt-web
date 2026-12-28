@@ -28,7 +28,7 @@ Posting to Threads does require connecting your own Threads account (see section
 
 You hold full copyright in everything you write in Rapt, including notes and drafts. Rapt does not collect or read what you write, and claims no rights whatsoever in the content you create.
 
-Your writing leaves your device and your own iCloud only when you run one of these features yourself: spell checking, posting to Threads, sending to another app, or saving to a file. When you run a Korean spell check, the text is sent to the checking service to the extent the check requires. The details are set out in the [Privacy Policy](/en/privacy/).
+Your writing leaves your device and your own iCloud only when you run one of these features yourself: spell checking, posting to Threads, sending to another app, saving to a file, or saving as an image. When you run a Korean spell check, the text is sent to the checking service to the extent the check requires. The details are set out in the [Privacy Policy](/en/privacy/).
 
 ## 4. Storage and Sync
 

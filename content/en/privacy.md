@@ -65,7 +65,7 @@ When you run a spell check or connect a Threads account, the information below i
 - Items: the text you ask to check; the Threads authorization code, access token and user ID; your connecting IP address; the converted address value with word and request counts
 - When and how: sent over an encrypted network connection (HTTPS) each time you use one of these features
 - Purpose and retention: running the relay server and preventing abuse. Text, codes, tokens and IP addresses disappear as soon as they are processed; the converted value is kept only for the period in section 6
-- How to refuse, and the effect: if you do not use Korean spell checking or Threads account connection, nothing is transferred. Only Korean spell checking and posting to Threads become unavailable; writing, copying, spell checking of text not in Korean, sending to another app and saving to a file all keep working.
+- How to refuse, and the effect: if you do not use Korean spell checking or Threads account connection, nothing is transferred. Only Korean spell checking and posting to Threads become unavailable; writing, copying, spell checking of text not in Korean, sending to another app, saving to a file and saving as an image all keep working.
 
 ## 6. Retention and Destruction
 
