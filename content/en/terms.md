@@ -1,46 +1,42 @@
 # Terms of Service
 
-> Effective 2026-11-21 · Last revised 2026-11-21
+> Effective {{TERMS_FROM}} · Last revised {{POSTED}}
 >
 > This English text is provided for the reader's convenience. The [Korean version](/terms/) is the governing text.
 
-> **Notice of revision** — These terms take effect on November 21, 2026, when Rapt 1.1 is released. Until the day before, the version effective November 6, 2026 applies. The changes are below; none is unfavorable to you.
+> **Notice of revision** — These terms take effect on {{TERMS_FROM_TEXT}}. Until the day before, the version effective November 21, 2026 applies. The changes are below. Earlier versions are available on request at support@rapt.kr.
 >
-> **About the service** (section 1) — &ldquo;a minimal writing app built for Threads&rdquo; now reads &ldquo;a minimal writing app built for focus&rdquo;, and notes, drafts and exporting are described.
+> **Posting to Threads** (sections 1 to 5) — From Rapt 1.3 the app no longer has this feature. I am sorry that I could not announce this 30 days ahead. It keeps working in version 1.2.1 and earlier until at least {{TERMS_FROM_TEXT}}, and what you already posted stays on Threads.
 >
-> **Ways your writing leaves the app** (section 3) — Besides spell checking and posting to Threads, sending to another app and saving to a file are now listed.
->
-> **Posting to Threads** (section 5) — It now says that a long draft is split into several posts in one thread, and &ldquo;character count and copy&rdquo; now reads &ldquo;copy&rdquo;.
->
-> **Feature names** (throughout) — To match the app, &ldquo;publishing&rdquo; now reads &ldquo;posting&rdquo;.
+> **Saving as an image** (sections 1 and 3) — This feature, new in 1.3, is added to the ways your writing leaves the app.
 
 ## 1. About the Service
 
-Rapt is a minimal writing app built for focus. You jot thoughts down as notes, write drafts from them, and copy finished drafts or export them to Threads and elsewhere. It is developed and operated by 카인드닷츠 (KIND_DOTS, the &ldquo;operator&rdquo;), and is not affiliated with Meta (which operates Threads) or with any other company or institution.
+Rapt is a minimal writing app built for focus. You jot thoughts down as notes, write drafts from them, and copy finished drafts, save them as images or files, or send them to another app. It is developed and operated by 카인드닷츠 (KIND_DOTS, the &ldquo;operator&rdquo;), and is not affiliated with any other company or institution.
 
 ## 2. Accounts
 
 Rapt does not create accounts of its own. No sign-up and no sign-in are required to use the app.
 
-Posting to Threads does require connecting your own Threads account (see section 5), but that is optional. Every writing feature works without connecting it.
+Only posting to Threads in version 1.2.1 and earlier requires connecting your own Threads account (see section 5), and that is optional.
 
 ## 3. Ownership of Your Content
 
 You hold full copyright in everything you write in Rapt, including notes and drafts. Rapt does not collect or read what you write, and claims no rights whatsoever in the content you create.
 
-Your writing leaves your device and your own iCloud only when you run one of these features yourself: spell checking, posting to Threads, sending to another app, or saving to a file. When you run a Korean spell check, the text is sent to the checking service to the extent the check requires. The details are set out in the [Privacy Policy](/en/privacy/).
+Your writing leaves your device and your own iCloud only when you run one of these features yourself: spell checking, sending to another app, saving to a file, saving as an image, or, in version 1.2.1 and earlier, posting to Threads. When you run a Korean spell check, the text is sent to the checking service to the extent the check requires. The details are set out in the [Privacy Policy](/en/privacy/).
 
 ## 4. Storage and Sync
 
 What you write is stored locally on your device and synced, through your own Apple iCloud account, to your other devices signed in to that same account. Apple's iCloud terms apply to the storage and transmission that happen in the course of that sync.
 
-Rapt keeps no server that stores your writing, and the operator cannot access your writing, including what is in iCloud. Apple keeps and protects what is stored in iCloud. The relay server used for spell checking and for connecting a Threads account only forwards requests and does not store their content (see section 3 of the [Privacy Policy](/en/privacy/)).
+Rapt keeps no server that stores your writing, and the operator cannot access your writing, including what is in iCloud. Apple keeps and protects what is stored in iCloud. The relay server used for spell checking, and for connecting a Threads account in version 1.2.1 and earlier, only forwards requests and does not store their content (see section 3 of the [Privacy Policy](/en/privacy/)).
 
-## 5. Posting to Threads
+## 5. Posting to Threads (Version 1.2.1 and Earlier)
 
-You may connect a Threads account to Rapt and post what you have written directly from the app. A long draft is split at the places you confirm and posted as several posts in one thread. Connecting an account is optional; you may instead copy your writing and post from the Threads app yourself.
+From Rapt 1.3 the app does not post to Threads. You may copy a finished draft and post it from the Threads app yourself.
 
-When you post, the selected writing is posted to your Threads account, and **posting cannot be undone** — to remove a post you must delete it in Threads. You may disconnect the account from inside the app at any time.
+In version 1.2.1 and earlier you may connect your Threads account and post what you have written directly from the app. When you post, the selected writing is posted to your Threads account; a long draft is split at the places you confirm and posted as several posts in one thread. **Posting cannot be undone** — to remove a post you must delete it in Threads. You may disconnect the account from inside the app at any time, and when you update to 1.3 the app deletes the connection information stored on your device. Before this feature ends in version 1.2.1 and earlier, it will be announced on this page.
 
 Content posted to Threads is separately governed by the Threads (Meta) terms of service. Rapt is not affiliated with Meta or Threads, and is not responsible for posting that fails or stops because of policy changes or outages in the Threads service.
 
