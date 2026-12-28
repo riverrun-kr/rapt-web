@@ -34,7 +34,7 @@
  */
 @font-face {
   font-family: "Rapt Label";
-  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=a775689e5e") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=d4a1f8e286") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -48,7 +48,7 @@
  * --serif가 그대로 이 face를 고른다. 페이지 머리의 preload와 주소·해시가 같아야 두 번 받지 않는다. */
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=a601f220a4") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=66005f4cd7") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -449,6 +449,17 @@ body.landing .site-footer { max-width: var(--wide); }
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--ink-3);
+}
+
+/* 그 언어의 앱이 아직 없다는 안내(2026-12-29, 일본어판 — 앱보다 웹을 먼저 연다). 받기 전에 읽혀야 하니
+ * 플랫폼 표기보다 한 톤 짙고, 배지보다 눈에 띄지는 않게 한다. */
+.intro .notice {
+  max-width: 34em;
+  margin: 22px auto 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 /* ── 무대 ──

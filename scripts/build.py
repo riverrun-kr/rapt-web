@@ -498,7 +498,7 @@ def parse_landing(md_text: str):
             key, value = line.split(":", 1)
             # LEDE·QUOTE는 여러 줄 = 여러 행(<br />). 인용은 마디마다 직접 끊는다 —
             # 브라우저에 맡기면 "주변이 아무리 / 고요해도"처럼 구절 한가운데서 갈렸다.
-            if key in ("LEDE", "QUOTE"):
+            if key in ("LEDE", "QUOTE", "NOTICE"):
                 meta.setdefault(key, []).append(value.strip())
             else:
                 meta[key] = value.strip()
@@ -659,6 +659,10 @@ def build_landing(page: dict) -> None:
         .replace("{{LEDE}}", "<br />".join(meta["LEDE"]))
         .replace("{{BADGE}}", badge_html(meta, page["lang"]))
         .replace("{{PLATFORMS}}", meta.get("PLATFORMS", ""))
+        # 그 언어의 앱이 아직 없을 때의 안내(2026-12-29, 일본어 — 앱보다 웹을 먼저 연다). 없으면 줄째 비운다.
+        .replace("  {{NOTICE}}\n", (
+            f'  <p class="notice">{"<br />".join(inline(n) for n in meta["NOTICE"])}</p>\n'
+            if meta.get("NOTICE") else ""))
         .replace("{{STAGE}}", stage_html(meta, items))
         .replace("{{OPENING}}", opening)
         .replace("{{DETAILS}}", details)
