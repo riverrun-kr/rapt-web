@@ -27,8 +27,7 @@ SITE = "https://rapt.kr"
 # 적힌 글과 그림을 그대로 옮긴다 — 스크린리더와, 그림을 못 불러온 미리보기가 읽는다.
 OG_IMAGES = {"ko": ("og-paper-1200x630.png", "og-v12-1200x630.jpg"),
              "en": ("og-paper-en-1200x630.png", "og-v12-en-1200x630.jpg"),
-             # 일본어 카드는 일본어 화면을 찍은 뒤 만든다(web_assets.py) — 그때까지 영문 카드를 빌려 쓴다.
-             "ja": ("og-paper-en-1200x630.png", "og-v12-en-1200x630.jpg")}
+             "ja": ("og-paper-ja-1200x630.png", "og-v12-ja-1200x630.jpg")}
 OG_ALTS = {
     "ko": ("Rapt 워드마크와 「주변이 작아질수록 글이 커집니다.」, 옆에 Rapt의 읽기 화면",
            "Rapt 워드마크와 「주변이 작아질수록 글이 커집니다」, 아래에 iPhone · iPad · Mac · App Store, "
@@ -37,8 +36,10 @@ OG_ALTS = {
            "beside Rapt’s reading screen",
            "The Rapt wordmark, “The less there is around it, the more the writing grows.” and "
            "“iPhone · iPad · Mac · App Store” beside Rapt’s reading screen"),
+    "ja": ("Raptのワードマークと「まわりが静かになるほど、文章は大きくなる。」、その隣にRaptで文章を読む画面",
+           "Raptのワードマークと「まわりが静かになるほど、文章は大きくなる」、「iPhone · iPad · Mac · App Store」、"
+           "その隣にRaptで文章を読む画面"),
 }
-OG_ALTS["ja"] = OG_ALTS["en"]
 OG_LOCALES = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP"}
 TEMPLATE = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
 LANDING_TEMPLATE = (ROOT / "scripts" / "landing.html").read_text(encoding="utf-8")
@@ -322,7 +323,7 @@ def apply_dates(text: str, lang: str, source: str) -> str:
         if "--draft" not in sys.argv:
             raise SystemExit(f"{source} — 게시일(POSTED)을 'YYYY-MM-DD'로 채울 것. 초안만 보려면 --draft")
         blank = {"ko": ("(게시일)", "(게시 {}일 뒤)"), "en": ("(posting date)", "({} days after posting)"),
-                 "ja": ("(掲載日)", "(掲載の{}日後)")}[lang]
+                 "ja": ("（掲載日）", "（掲載の{}日後）")}[lang]
         for name, days in (("TERMS_FROM", 30), ("POLICY_FROM", 7)):
             text = text.replace("{{%s}}" % name, blank[1].format(days)).replace("{{%s_TEXT}}" % name, blank[1].format(days))
         return text.replace("{{POSTED}}", blank[0])
@@ -628,8 +629,9 @@ def details_html(meta: dict, items: list) -> tuple:
     # 흘러나가지 않는다.
     if meta.get("QUOTE"):
         by = meta.get("QUOTE_BY", "")
+        marks = meta.get("QUOTE_MARKS", "“”")   # 일본어 원고는 「」
         closing += (
-            f'<figure class="epigraph"><blockquote><p>“{"<br />".join(inline(q) for q in meta["QUOTE"])}”</p></blockquote>'
+            f'<figure class="epigraph"><blockquote><p>{marks[0]}{"<br />".join(inline(q) for q in meta["QUOTE"])}{marks[1]}</p></blockquote>'
             + (f'<figcaption>— {inline(by)}</figcaption>' if by else "")
             + "</figure>"
         )

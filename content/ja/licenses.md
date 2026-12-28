@@ -1,6 +1,6 @@
 # オープンソースライセンス
 
-> Rapt(アプリ)とこのウェブサイトが使用している第三者の著作物に関する表示です。アプリ自体の著作権については、[利用規約](/ja/terms/)の第8条をご覧ください。
+> Rapt（アプリ）とこのウェブサイトが使用している第三者の著作物に関する表示です。アプリ自体の著作権については、[利用規約](/ja/terms/)の第8条をご覧ください。
 
 ## 書体
 
@@ -18,7 +18,7 @@ Copyright 2017–2024 Adobe.
 **IBM Plex Mono**: 同期画面と画像のページ番号の数字。
 Copyright 2017 IBM Corp.
 
-日本語の文章は、デバイスに入っているヒラギノ明朝で表示します。このウェブサイトでは**Bodoni Moda**(ワードマーク)と**Nanum Myeongjo**(韓国語と英語のページ)を使用しています。ライセンスの原文: [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt)
+日本語の文章は、デバイスに入っているヒラギノ明朝で表示します。このウェブサイトでは**Bodoni Moda**（ワードマーク）と**Nanum Myeongjo**（韓国語と英語のページ）を使用しています。ライセンスの原文: [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt)
 
 ## 校正
 

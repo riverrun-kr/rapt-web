@@ -3,7 +3,7 @@
 <!-- launch -->
 ## 早くから使ってくださっている方へ
 
-Rapt Pro(一度の購入で使える有料版)ができる前にRaptをインストールした方には、Rapt Proをずっと無料でお使いいただけます。
+Rapt Pro（一度の購入で使える有料版）ができる前にRaptをインストールした方には、Rapt Proをずっと無料でお使いいただけます。
 
 - お申し込みは必要ありません。Rapt Proが加わるアップデートで自動的に使えるようになります。
 - Rapt Proを含むアップデートがApp Storeに公開される前に、Raptを初めてダウンロードしたApple Accountが対象です。同じApple Accountでお使いのiPhone、iPad、Macのすべてに適用されます。
@@ -23,7 +23,7 @@ Rapt Pro(一度の購入で使える有料版)ができる前にRaptをインス
 
 ## お知らせいただくと早く解決できること
 
-- お使いのデバイスとOSのバージョン(例: iPhone 15 Pro · iOS 26.5、MacBook Air · macOS 26.2)
+- お使いのデバイスとOSのバージョン（例: iPhone 15 Pro · iOS 26.5、MacBook Air · macOS 26.2）
 - 何をしたときに何が起きたか、順番に
 - 画面がおかしいときは、スクリーンショット
 
