@@ -4,11 +4,13 @@
 >
 > This English text is provided for the reader's convenience. The [Korean version](/privacy/) is the governing text.
 
-> **Notice of revision** — This policy takes effect on {{POLICY_FROM_TEXT}}, for Rapt 1.3. Until the day before, the version effective November 21, 2026 applies. There are two changes, below. Earlier versions are available on request at support@rapt.kr.
+> **Notice of revision** — This policy takes effect on {{POLICY_FROM_TEXT}}, for Rapt 1.3. Until the day before, the version effective November 21, 2026 applies. There are three changes, below. Earlier versions are available on request at support@rapt.kr.
 >
 > **Posting to Threads** (throughout) — This feature was removed in Rapt 1.3. Information related to Threads is processed only while you use version 1.2.1 or earlier, and the policy now says so. When you update to 1.3, the app deletes the connection information stored on your device.
 >
 > **Saving as an image** (sections 3 and 5) — Saving your writing as an image to Photos, a file or another app is now listed. Images are made on your device, and none of this passes through the operator's servers.
+>
+> **How long the spell-checking service keeps error records** (section 3) — From January 4, 2027, Baikal AI, which provides Korean spell checking, keeps the body of a failed request for up to 30 days instead of three years. The policy now says so.
 
 카인드닷츠 (KIND_DOTS, the &ldquo;operator&rdquo;) runs the Rapt app and the website rapt.kr, and handles your personal information as set out below.
 
@@ -35,7 +37,7 @@ The operator has no server that stores your writing, and cannot access your writ
 
 ## 3. Information That Leaves Only When You Run a Feature
 
-**Spell checking** — The Korean text you ask to check is sent through the operator's relay server to the spell-checking service of Baikal AI, Inc. (bareun.ai). The relay server only forwards the text and does not store it, and the operator does not read it. Requests sent to Baikal AI carry nothing that identifies you (no IP address, device or account). Baikal AI's rule is not to keep the content of check requests, but from November 12, 2026 it may keep the body of a failed request in its error logs to diagnose the fault. It deletes that body once the review is finished, and at the latest three years after recording it (Baikal AI terms of use, Article 9). The relay server exists so that the access key the check requires never has to sit inside the app. Spell checking of text that is not in Korean happens on your device, and that text does not leave the device.
+**Spell checking** — The Korean text you ask to check is sent through the operator's relay server to the spell-checking service of Baikal AI, Inc. (bareun.ai). The relay server only forwards the text and does not store it, and the operator does not read it. Requests sent to Baikal AI carry nothing that identifies you (no IP address, device or account). Baikal AI's rule is not to keep the content of check requests, but from November 12, 2026 it may keep the body of a failed request in its error logs to diagnose the fault. It deletes that body within 30 days of recording it. The 30-day limit applies from January 4, 2027; until the day before, the limit is three years (Baikal AI terms of use, Article 9 and supplementary provisions). The relay server exists so that the access key the check requires never has to sit inside the app. Spell checking of text that is not in Korean happens on your device, and that text does not leave the device.
 
 **Connecting a Threads account (version 1.2.1 and earlier)** — When you connect an account, the step that exchanges the authorization code Threads issues for an access token passes through the operator's relay server, so that the secret key this exchange requires never has to sit inside the app. The relay server only forwards the code and the token; it does not store them.
 

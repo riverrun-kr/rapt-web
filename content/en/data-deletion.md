@@ -41,7 +41,7 @@ Spell checking sends the text to check, and connecting a Threads account in vers
 
 ## Error records at the spell-checking service
 
-From November 12, 2026, Baikal AI (bareun.ai), which provides Korean spell checking, may keep the body of a failed request to diagnose the fault. It deletes that body once the review is finished, and at the latest three years after recording it. If you want it deleted sooner, write to support@rapt.kr with part of the text and the date you checked it, and the operator will ask Baikal AI to delete it.
+From November 12, 2026, Baikal AI (bareun.ai), which provides Korean spell checking, may keep the body of a failed request to diagnose the fault. It deletes that body within 30 days of recording it. The 30-day limit applies from January 4, 2027; until the day before, the limit is three years. If you want it deleted sooner, write to support@rapt.kr with part of the text and the date you checked it, and the operator will ask Baikal AI to delete it.
 
 ## Other inquiries
 
