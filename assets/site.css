@@ -34,7 +34,7 @@
  */
 @font-face {
   font-family: "Rapt Label";
-  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=803eb72640") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=b3a14f6f1e") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -48,7 +48,7 @@
  * --serif가 그대로 이 face를 고른다. 페이지 머리의 preload와 주소·해시가 같아야 두 번 받지 않는다. */
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=3d4bd47bc3") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=36b25105b6") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -58,13 +58,13 @@
  * 나눔명조에는 중국 한자도 악센트가 붙은 로마자도 없다. 앱에 든 것과 같은 본명조에서 그 페이지들이 쓰는 글자만 남겼다
  * (scripts/subset_language_fonts.py). 그 말의 페이지를 열 때만 받는다. 「names」는 언어 전환의 이름 여섯 글자뿐이라 어느
  * 페이지에서나 받는다. */
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=e6a051fb49") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=dc039ce2fa") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=752895b807") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=e03ec438cc") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=c0fcb5a068") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=ce852a38b9") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=f044018739") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=9c1405c812") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=6cb02cad5b") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=cf5f2cf28d") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=88d5053c60") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=19e0b17854") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=e2c0225ecf") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=df2ad7dc47") format("woff2"); font-weight: 400; font-display: swap; }
 
 /* Rapt 웹사이트 공용 스타일
  *
