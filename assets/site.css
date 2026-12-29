@@ -54,6 +54,18 @@
   font-display: swap;
 }
 
+/* ── 중국어 · 스페인어 페이지의 명조(2026-12-30, 앱 1.4) ─────────────────
+ * 나눔명조에는 중국 한자도 악센트가 붙은 로마자도 없다. 앱에 든 것과 같은 본명조에서 그 페이지들이 쓰는 글자만 남겼다
+ * (scripts/subset_language_fonts.py). 그 말의 페이지를 열 때만 받는다. 「names」는 언어 전환의 이름 여섯 글자뿐이라 어느
+ * 페이지에서나 받는다. */
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=e6a051fb49") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=dc039ce2fa") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=752895b807") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=e03ec438cc") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=c0fcb5a068") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=ce852a38b9") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=f044018739") format("woff2"); font-weight: 400; font-display: swap; }
+
 /* Rapt 웹사이트 공용 스타일
  *
  * 토큰 이름과 값은 앱의 디자인 언어를 그대로 따라온다
@@ -197,6 +209,18 @@ html:lang(ja) main.doc h1 { word-break: keep-all; overflow-wrap: anywhere; }
 /* 한국어 페이지 안의 일본어 줄(404, 2026-12-30) — 변수는 바뀌어도 물려받은 서체는 그대로라 다시 건다. */
 main.doc [lang="ja"] { font-family: var(--serif); }
 
+/* 중국어 · 스페인어(2026-12-30) — 서체는 맨 위 @font-face. 한글(상호 · 이름)은 스페인어 파일에 함께 들어 있다.
+ * 중국어는 낱말 사이가 붙은 말이라 줄은 글자 사이에서 끊되 부호가 줄 머리에 오지 않게 한다. */
+:lang(zh-Hans) { --serif: "Rapt Serif SC", "Rapt Serif ES", "Songti SC", "Noto Serif SC", SimSun, serif; }
+:lang(zh-Hant) { --serif: "Rapt Serif TC", "Rapt Serif ES", "Songti TC", "Noto Serif TC", PMingLiU, serif; }
+:lang(es) { --serif: "Rapt Serif ES", Georgia, serif; }
+html:lang(zh) body { font-size: 16px; line-height: 1.9; word-break: normal; line-break: strict; }
+html:lang(zh) .intro p.lede, html:lang(zh) .intro .notice, html:lang(zh) main.doc h1 { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(es) { --measure: 620px; }
+html:lang(zh) .opening h2, html:lang(zh) .cell h2, html:lang(zh) main.doc h2,
+html:lang(es) .opening h2, html:lang(es) .cell h2, html:lang(es) main.doc h2 { font-family: var(--serif); }
+main.doc [lang|="zh"], main.doc [lang="es"] { font-family: var(--serif); }
+
 * { box-sizing: border-box; }
 
 ::selection { background: var(--selection); }
@@ -309,6 +333,9 @@ a { color: inherit; }
 }
 
 .site-header .lang a:hover { color: var(--ink); }
+
+/* 중국어 이름은 작은 파일(Rapt Names)로 — 다른 말의 페이지가 이름 네 글자 때문에 중국어 본문 서체를 받지 않게. */
+.site-header .lang [hreflang|="zh"], .site-header .lang [hreflang="es"] { font-family: "Rapt Names", "Songti SC", Georgia, serif; }
 
 /* ── 푸터 ─────────────────────────────────────────────────────────────
  * 한글 링크가 들어가는 자리다 — 서체 블록의 모노 관련 주석 참고.
@@ -885,6 +912,12 @@ main.doc blockquote.note + p { margin-top: 24px; }
 
 @media (max-width: 560px) {
   .site-header { padding-top: 32px; }
+  /* 언어가 여섯이 되면서(2026-12-30) 폰에서는 워드마크 옆 한 줄에 들지 않는다 — 이름들을 워드마크 아래 줄로 내린다. */
+  .site-header { flex-wrap: wrap; row-gap: 14px; }
+  .site-header .lang { flex: 1 0 100%; margin: 0 -6px; display: flex; flex-wrap: wrap; row-gap: 4px; overflow: hidden; }
+  .site-header .lang:only-child { justify-content: center; }
+  /* 여백 5px이면 360px 폰까지 여섯이 한 줄에 든다. 더 좁아 꺾이면 1px 당겨 둔 금이 줄 앞에서 잘려, 새 줄이 금으로 시작하지 않는다. */
+  .site-header .lang a, .site-header .lang .lang-on { padding: 2px 5px; margin-left: -1px; white-space: nowrap; }
 }
 
 /* 사업자 정보 — 푸터에서 가장 낮은 층위라 한 단계 더 물러나 앉힌다.

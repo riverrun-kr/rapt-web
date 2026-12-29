@@ -28,6 +28,10 @@ FONT_ASSETS = [
     "/assets/fonts/BodoniModa11pt-Medium-latin.woff2",
     "/assets/fonts/NanumMyeongjo-Bold-labels.woff2",
     "/assets/fonts/NanumMyeongjo-Regular-site.woff2",
+    # 중국어 · 스페인어 페이지(subset_language_fonts.py)
+    "/assets/fonts/NotoSerifSC-site.woff2", "/assets/fonts/NotoSerifSC-labels.woff2", "/assets/fonts/NotoSerifSC-names.woff2",
+    "/assets/fonts/NotoSerifTC-site.woff2", "/assets/fonts/NotoSerifTC-labels.woff2",
+    "/assets/fonts/NotoSerifKR-site.woff2", "/assets/fonts/NotoSerifKR-labels.woff2",
 ]
 FONT_HOSTS = ["assets/site.css"]
 

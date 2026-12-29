@@ -38,30 +38,34 @@ ALWAYS |= set("·—–…“”‘’«»→←↑↓›‹•°×±§¶©®™
 
 # 빌드 산출물이 아닌 곳은 건너뛴다.
 SKIP_DIRS = {"scripts", ".git", "node_modules", "_site"}
+# 나눔명조로 그리지 않는 말의 폴더 — 일본어는 기기의 명조, 중국어 · 스페인어는 본명조(subset_language_fonts.py).
+OTHER_FONTS = {"ja", "zh-hans", "zh-hant", "es"}
 
 
 def page_text(markup: str) -> str:
     """HTML에서 화면에 그려지는 글만 남긴다."""
     markup = re.sub(r"<(script|style)\b.*?</\1>", " ", markup, flags=re.S | re.I)
     markup = re.sub(r"<!--.*?-->", " ", markup, flags=re.S)
-    # 404의 일본어 줄 — 일본어는 기기의 명조가 그린다(site.css, 2026-12-30).
-    markup = re.sub(r'<span lang="ja">.*?</span>', " ", markup, flags=re.S)
+    # 404의 다른 말 줄 — 일본어는 기기의 명조가, 중국어 · 스페인어는 저마다의 서체가 그린다(site.css, 2026-12-30).
+    markup = re.sub(r'<span lang="(ja|zh-Hans|zh-Hant|es)">.*?</span>', " ", markup, flags=re.S)
+    # 언어 전환의 이름도 자기 글자로 선다.
+    markup = re.sub(r'<p class="lang">.*?</p>', " ", markup, flags=re.S)
     return html.unescape(re.sub(r"<[^>]+>", " ", markup))
 
 
 def site_chars() -> set:
     chars = set(ALWAYS)
     for md in sorted((ROOT / "content").rglob("*.md")):
-        if "ja" in md.relative_to(ROOT).parts:   # 일본어는 기기의 명조가 그린다(site.css :lang(ja))
+        if OTHER_FONTS & set(md.relative_to(ROOT).parts):   # 나눔명조로 그리지 않는 말
             continue
         chars |= set(md.read_text(encoding="utf-8"))
     for page in sorted(ROOT.rglob("*.html")):
-        if (SKIP_DIRS | {"ja"}) & set(page.relative_to(ROOT).parts):
+        if (SKIP_DIRS | OTHER_FONTS) & set(page.relative_to(ROOT).parts):
             continue
         chars |= set(page_text(page.read_text(encoding="utf-8")))
     # 공백 두 가지는 꼭 남긴다 — strip()으로 거르면 띄어쓰기까지 빠져, 띄어쓰기만 대체 서체
     # (AppleMyungjo, 0.4em)로 그려져 줄이 넓어졌다(2026-11-05 실측). 줄바꿈·탭만 버린다.
-    chars -= set("日本語")   # 언어 전환의 이름 — 역시 기기의 명조가 그린다
+    chars |= set("한국어English")   # 언어 전환의 이름
     return {c for c in chars if c in (" ", "\u00a0") or (c.strip() and ord(c) >= 0x20)}
 
 

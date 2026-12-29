@@ -27,7 +27,11 @@ SITE = "https://rapt.kr"
 # 적힌 글과 그림을 그대로 옮긴다 — 스크린리더와, 그림을 못 불러온 미리보기가 읽는다.
 OG_IMAGES = {"ko": ("og-paper-1200x630.png", "og-v12-1200x630.jpg"),
              "en": ("og-paper-en-1200x630.png", "og-v12-en-1200x630.jpg"),
-             "ja": ("og-paper-ja-1200x630.png", "og-v12-ja-1200x630.jpg")}
+             "ja": ("og-paper-ja-1200x630.png", "og-v12-ja-1200x630.jpg"),
+             # 앱 1.4의 세 언어(2026-12-30) — 출시한 뒤에 생긴 말이라 출시 전 카드는 없다.
+             "zh-Hans": ("og-v12-zh-hans-1200x630.jpg",) * 2,
+             "zh-Hant": ("og-v12-zh-hant-1200x630.jpg",) * 2,
+             "es": ("og-v12-es-1200x630.jpg",) * 2}
 OG_ALTS = {
     "ko": ("Rapt 워드마크와 「주변이 작아질수록 글이 커집니다.」, 옆에 Rapt의 읽기 화면",
            "Rapt 워드마크와 「주변이 작아질수록 글이 커집니다」, 아래에 iPhone · iPad · Mac · App Store, "
@@ -39,8 +43,12 @@ OG_ALTS = {
     "ja": ("Raptのワードマークと「まわりが静かになるほど、文章は大きくなる。」、その隣にRaptで文章を読む画面",
            "Raptのワードマークと「まわりが静かになるほど、文章は大きくなる」、「iPhone · iPad · Mac · App Store」、"
            "その隣にRaptで文章を読む画面"),
+    "zh-Hans": ("Rapt 文字标志和“四周越安静，文字越辽阔”、“iPhone · iPad · Mac · App Store”，旁边是用 Rapt 阅读文章的画面",) * 2,
+    "zh-Hant": ("Rapt 文字標誌和「四周越安靜，文字越遼闊」、「iPhone · iPad · Mac · App Store」，旁邊是用 Rapt 閱讀文章的畫面",) * 2,
+    "es": ("El nombre Rapt, “Cuanto menos hay alrededor, más crece el texto.” y “iPhone · iPad · Mac · App Store”, "
+           "junto a la pantalla de lectura de Rapt",) * 2,
 }
-OG_LOCALES = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP"}
+OG_LOCALES = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", "es": "es_MX"}
 TEMPLATE = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
 LANDING_TEMPLATE = (ROOT / "scripts" / "landing.html").read_text(encoding="utf-8")
 
@@ -85,6 +93,38 @@ DOCS = [
      "source": "ja/data-deletion.md", "alt": "data-deletion"},
     {"slug": "ja/licenses", "lang": "ja", "title": "オープンソースライセンス",
      "source": "ja/licenses.md", "alt": "licenses"},
+
+    # 중국어 간체 · 번체와 스페인어(2026-12-30, 앱 1.4) — 그 말의 앱이 이 주소를 연다(Localizable.xcstrings `url.*`).
+    {"slug": "zh-hans/terms", "lang": "zh-Hans", "title": "使用条款",
+     "source": "zh-hans/terms.md", "alt": "terms"},
+    {"slug": "zh-hans/privacy", "lang": "zh-Hans", "title": "隐私政策",
+     "source": "zh-hans/privacy.md", "alt": "privacy"},
+    {"slug": "zh-hans/support", "lang": "zh-Hans", "title": "支持",
+     "source": "zh-hans/support.md", "alt": "support"},
+    {"slug": "zh-hans/data-deletion", "lang": "zh-Hans", "title": "数据删除",
+     "source": "zh-hans/data-deletion.md", "alt": "data-deletion"},
+    {"slug": "zh-hans/licenses", "lang": "zh-Hans", "title": "开源许可",
+     "source": "zh-hans/licenses.md", "alt": "licenses"},
+    {"slug": "zh-hant/terms", "lang": "zh-Hant", "title": "使用條款",
+     "source": "zh-hant/terms.md", "alt": "terms"},
+    {"slug": "zh-hant/privacy", "lang": "zh-Hant", "title": "隱私權政策",
+     "source": "zh-hant/privacy.md", "alt": "privacy"},
+    {"slug": "zh-hant/support", "lang": "zh-Hant", "title": "支援",
+     "source": "zh-hant/support.md", "alt": "support"},
+    {"slug": "zh-hant/data-deletion", "lang": "zh-Hant", "title": "資料刪除",
+     "source": "zh-hant/data-deletion.md", "alt": "data-deletion"},
+    {"slug": "zh-hant/licenses", "lang": "zh-Hant", "title": "開放原始碼授權",
+     "source": "zh-hant/licenses.md", "alt": "licenses"},
+    {"slug": "es/terms", "lang": "es", "title": "Términos de uso",
+     "source": "es/terms.md", "alt": "terms"},
+    {"slug": "es/privacy", "lang": "es", "title": "Política de privacidad",
+     "source": "es/privacy.md", "alt": "privacy"},
+    {"slug": "es/support", "lang": "es", "title": "Soporte",
+     "source": "es/support.md", "alt": "support"},
+    {"slug": "es/data-deletion", "lang": "es", "title": "Eliminación de datos",
+     "source": "es/data-deletion.md", "alt": "data-deletion"},
+    {"slug": "es/licenses", "lang": "es", "title": "Licencias de código abierto",
+     "source": "es/licenses.md", "alt": "licenses"},
 ]
 
 # 푸터 문서 목록. 같은 언어 안에서만 이동한다 — 영문 페이지에서 한국어 문서로
@@ -101,11 +141,27 @@ FOOTER = {
            ("/ja/privacy/", "プライバシーポリシー"),
            ("/ja/data-deletion/", "データの削除"),
            ("/ja/licenses/", "オープンソースライセンス")],
+    "zh-Hans": [("/zh-hans/support/", "支持"),
+           ("/zh-hans/terms/", "使用条款"),
+           ("/zh-hans/privacy/", "隐私政策"),
+           ("/zh-hans/data-deletion/", "数据删除"),
+           ("/zh-hans/licenses/", "开源许可")],
+    "zh-Hant": [("/zh-hant/support/", "支援"),
+           ("/zh-hant/terms/", "使用條款"),
+           ("/zh-hant/privacy/", "隱私權政策"),
+           ("/zh-hant/data-deletion/", "資料刪除"),
+           ("/zh-hant/licenses/", "開放原始碼授權")],
+    "es": [("/es/support/", "Soporte"),
+           ("/es/terms/", "Términos de uso"),
+           ("/es/privacy/", "Política de privacidad"),
+           ("/es/data-deletion/", "Eliminación de datos"),
+           ("/es/licenses/", "Licencias de código abierto")],
 }
 
 # 언어 전환 링크에 붙는 라벨 — 항상 **가려는 쪽 언어로** 적는다. 읽지 못하는
 # 언어로 쓰인 "English"는 출구가 되지 못한다.
-SWITCH_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
+SWITCH_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語",
+                "zh-Hans": "简体中文", "zh-Hant": "繁體中文", "es": "Español"}
 
 # 랜딩과 404. 랜딩은 2026-09-23까지 손수 쓴 index.html이었는데, 영문 홈이
 # 생기면서 **손으로 관리하는 페이지가 4개**가 될 참이었다. 푸터가 이미 세 곳에서
@@ -129,6 +185,16 @@ LANDINGS = [
      "title": "Rapt — 書くことに、没頭する",
      "description": "まわりが静かになるほど、文章は大きくなる。"
                     "書くことに集中するためのミニマルな執筆アプリ、Rapt。"},
+    {"slug": "zh-hans", "lang": "zh-Hans", "source": "zh-hans/home.md", "alt": "",
+     "title": "Rapt — 沉浸写作",
+     "description": "四周越安静，文字越辽阔。一款让人沉浸于写作的极简写作 App。"},
+    {"slug": "zh-hant", "lang": "zh-Hant", "source": "zh-hant/home.md", "alt": "",
+     "title": "Rapt — 沉浸寫作",
+     "description": "四周越安靜，文字越遼闊。一款讓人沉浸於寫作的極簡寫作 App。"},
+    {"slug": "es", "lang": "es", "source": "es/home.md", "alt": "",
+     "title": "Rapt — escribir sin distracción",
+     "description": "Cuanto menos hay alrededor, más crece el texto. "
+                    "Una app minimalista para escribir con concentración."},
 ]
 
 NOT_FOUND = {"lang": "ko", "title": "찾을 수 없는 페이지",
@@ -138,7 +204,10 @@ NOT_FOUND = {"lang": "ko", "title": "찾을 수 없는 페이지",
                       # 영문 방문자에게도 출구 하나(2026-11-05 검토) — /en/ 아래 없는 주소도 이 404가 받는다.
                       '<span lang="en">Nothing here. <a href="/en/">Back to Rapt →</a></span>',
                       # 일본어도 같은 까닭(2026-12-30) — 일본어 페이지를 연 뒤에도 이 줄이 빠져 있었다.
-                      '<span lang="ja">ページが見つかりません。<a href="/ja/">Raptに戻る →</a></span>']}
+                      '<span lang="ja">ページが見つかりません。<a href="/ja/">Raptに戻る →</a></span>',
+                      '<span lang="zh-Hans">找不到这个页面。<a href="/zh-hans/">返回 Rapt →</a></span>',
+                      '<span lang="zh-Hant">找不到這個頁面。<a href="/zh-hant/">返回 Rapt →</a></span>',
+                      '<span lang="es">Aquí no hay nada. <a href="/es/">Volver a Rapt →</a></span>']}
 
 # 사업자 정보 — Meta 비즈니스 인증이 "법적 상호가 웹사이트에 없어 이 사이트가
 # 그 사업자의 것인지 확인할 수 없다"로 거절한 자리다(2026-09-23). **상호는
@@ -154,7 +223,8 @@ BUSINESS = ("카인드닷츠 (KIND_DOTS)<br>\n"
 
 
 def home(lang: str) -> str:
-    return "/" if lang == "ko" else f"/{lang}/"
+    # 주소는 모두 소문자다 — zh-Hans의 페이지는 /zh-hans/ 아래에 선다.
+    return "/" if lang == "ko" else f"/{lang.lower()}/"
 
 
 def path_in(lang: str, ko_path: str) -> str:
@@ -171,7 +241,7 @@ def header_html(lang: str, alt: str, wordmark: bool) -> str:
     **둘 다 적고 현재 언어를 잉크로** 둔다 — 앱이 상태를 색이 아니라 형태·농도로
     말하는 것과 같다. 랜딩에는 큰 워드마크가 히어로 안에 있으므로 여기선 뺀다.
     """
-    ko_path = re.sub(r"^(en|ja)(/|$)", "", alt)
+    ko_path = re.sub(r"^(en|ja|zh-hans|zh-hant|es)(/|$)", "", alt)
     parts = []
     if wordmark:
         parts.append(f'  <a class="wordmark" href="{home(lang)}">Rapt</a>')
@@ -331,6 +401,9 @@ def apply_launch(md_text: str, source: str) -> str:
     return text
 
 
+SPANISH_MONTHS = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+
 def apply_dates(text: str, lang: str, source: str) -> str:
     """약관 · 방침 새 판의 날짜 — 게시하는 날(POSTED) 하나에서 셈한다. 방침은 7일 뒤(14항), 약관은 30일 뒤(9조 — 불리한 변경)다.
     게시일이 비어 있으면 빌드를 멈춘다: 빈 날짜가 게시되는 것이 가장 나쁜 실패다. 초안을 눈으로 볼 때만 `--draft`."""
@@ -340,14 +413,17 @@ def apply_dates(text: str, lang: str, source: str) -> str:
         if "--draft" not in sys.argv:
             raise SystemExit(f"{source} — 게시일(POSTED)을 'YYYY-MM-DD'로 채울 것. 초안만 보려면 --draft")
         blank = {"ko": ("(게시일)", "(게시 {}일 뒤)"), "en": ("(posting date)", "({} days after posting)"),
-                 "ja": ("（掲載日）", "（掲載の{}日後）")}[lang]
+                 "ja": ("（掲載日）", "（掲載の{}日後）"), "zh-Hans": ("（发布日）", "（发布 {} 天后）"),
+                 "zh-Hant": ("（發布日）", "（發布 {} 天後）"), "es": ("(fecha de publicación)", "({} días después de publicarse)")}[lang]
         for name, days in (("TERMS_FROM", 30), ("POLICY_FROM", 7)):
             text = text.replace("{{%s}}" % name, blank[1].format(days)).replace("{{%s_TEXT}}" % name, blank[1].format(days))
         return text.replace("{{POSTED}}", blank[0])
     posted = date.fromisoformat(POSTED)
     for name, days in (("TERMS_FROM", 30), ("POLICY_FROM", 7)):
         day = posted + timedelta(days=days)
-        words = {"ko": f"{day.year}년 {day.month}월 {day.day}일", "ja": f"{day.year}年{day.month}月{day.day}日"}.get(lang, f"{day:%B} {day.day}, {day.year}")
+        words = {"ko": f"{day.year}년 {day.month}월 {day.day}일", "ja": f"{day.year}年{day.month}月{day.day}日",
+                 "zh-Hans": f" {day.year} 年 {day.month} 月 {day.day} 日", "zh-Hant": f" {day.year} 年 {day.month} 月 {day.day} 日",
+                 "es": f"{day.day} de {SPANISH_MONTHS[day.month - 1]} de {day.year}"}.get(lang, f"{day:%B} {day.day}, {day.year}")
         text = text.replace("{{%s}}" % name, day.isoformat()).replace("{{%s_TEXT}}" % name, words)
     return text.replace("{{POSTED}}", POSTED)
 
@@ -374,7 +450,7 @@ def build_doc(doc: dict) -> None:
         .replace("{{FOOTER}}", footer_html(lang))
         .replace("{{BODY}}", body_html)
     )
-    page = og_meta(page, lang)
+    page = body_preload(og_meta(page, lang), lang)
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     print(f"wrote {out_dir / 'index.html'}")
 
@@ -390,7 +466,9 @@ APP_STORE_URL = "https://apps.apple.com/app/id6815147495"
 # 미국 스토어 웹 페이지로 간다(2026-11-05 검토 A6). 한국어 페이지는 한국 스토어로 못 박는다.
 # 영문 페이지는 그대로 둔다 — 판매 지역이 EU를 뺀 전부라 미국 스토어에도 있다.
 STORE_URLS = {"ko": APP_STORE_URL.replace("/app/", "/kr/app/"), "en": APP_STORE_URL,
-              "ja": APP_STORE_URL.replace("/app/", "/jp/app/")}
+              "ja": APP_STORE_URL.replace("/app/", "/jp/app/"),
+              "zh-Hans": APP_STORE_URL.replace("/app/", "/cn/app/"), "zh-Hant": APP_STORE_URL.replace("/app/", "/tw/app/"),
+              "es": APP_STORE_URL.replace("/app/", "/mx/app/")}
 # 출시일 — LAUNCHED와 **함께** 채운다("YYYY-MM-DD", 2026-10-04). 약관·방침 머리말의
 # 시행일이 되고, 지원 페이지의 얼리 사용자 공지도 이때 같이 나간다(apply_launch).
 # LAUNCHED가 True인데 비어 있으면 빌드가 멈춘다.
@@ -542,6 +620,9 @@ BADGE_ART = {  # 언어 → (높이 40일 때 너비 = SVG viewBox, 배지에 �
     "ko": (129.70071, "App Store에서 다운로드 하기"),
     "en": (119.66407, "Download on the App Store"),
     "ja": (108.85157, "App Storeからダウンロード"),
+    "zh-Hans": (108.85157, "App Store 下载"),
+    "zh-Hant": (108.85157, "App Store 下載"),
+    "es": (119.66407, "Descárgalo en el App Store"),
 }
 
 
@@ -549,7 +630,7 @@ def store_badge(lang: str) -> str:
     width, alt = BADGE_ART[lang]
     return (
         f'<a class="store-badge" href="{STORE_URLS[lang]}">'
-        f'<img src="{asset_url(f"/assets/badges/app-store-{lang}-black.svg")}" alt="{alt}" '
+        f'<img src="{asset_url(f"/assets/badges/app-store-{lang.lower()}-black.svg")}" alt="{alt}" '
         f'width="{round(width * BADGE_HEIGHT / 40)}" height="{BADGE_HEIGHT}" /></a>'
     )
 
@@ -581,6 +662,16 @@ def app_banner_html() -> str:
         return ""
     app_id = APP_STORE_URL.rsplit("/id", 1)[1]
     return f'<meta name="apple-itunes-app" content="app-id={app_id}" />\n'
+
+
+# 본문 서체 미리 받기 — 나눔명조를 쓰지 않는 말의 페이지는 자기 서체를 받는다(scripts/subset_language_fonts.py).
+PRELOAD = {"zh-Hans": "NotoSerifSC-site.woff2", "zh-Hant": "NotoSerifTC-site.woff2", "es": "NotoSerifKR-site.woff2"}
+
+
+def body_preload(html: str, lang: str) -> str:
+    if lang not in PRELOAD:
+        return html
+    return re.sub(r"/assets/fonts/NanumMyeongjo-Regular-site\.woff2\?v=[0-9a-f]+", asset_url(f"/assets/fonts/{PRELOAD[lang]}"), html)
 
 
 def og_meta(html: str, lang: str) -> str:
@@ -691,7 +782,7 @@ def build_landing(page: dict) -> None:
             f'  <p class="get"><a href="{STORE_URLS[page["lang"]]}">{meta["DOWNLOAD"]}</a></p>\n'
             if LAUNCHED else ""))
     )
-    html = strip_comments(og_meta(html, page["lang"]))
+    html = body_preload(strip_comments(og_meta(html, page["lang"])), page["lang"])
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out}")
 

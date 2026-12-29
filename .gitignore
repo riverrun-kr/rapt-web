@@ -3,3 +3,5 @@
 .DS_Store
 # subset_body_font.py 가 내려받는 원본. 서브셋 결과만 저장소에 둔다.
 .cache-NanumMyeongjo-Regular.ttf
+# subset_language_fonts.py 가 내려받는 원본.
+.cache-NotoSerif*.otf

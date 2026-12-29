@@ -38,7 +38,7 @@ def label_chars() -> set:
     """content/*.md 의 '## ' 제목 + index.html 의 <dt> 에서 글자를 모은다."""
     chars = set(ALWAYS)
     for md in sorted((ROOT / "content").rglob("*.md")):
-        if "ja" in md.relative_to(ROOT).parts:   # 일본어 라벨은 기기의 명조가 그린다
+        if {"ja", "zh-hans", "zh-hant", "es"} & set(md.relative_to(ROOT).parts):   # 나눔명조로 그리지 않는 말
             continue
         for line in md.read_text(encoding="utf-8").splitlines():
             if line.startswith("## "):

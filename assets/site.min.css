@@ -19,6 +19,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=e6a051fb49") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=dc039ce2fa") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=752895b807") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=e03ec438cc") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=c0fcb5a068") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=ce852a38b9") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=f044018739") format("woff2"); font-weight: 400; font-display: swap; }
 :root {
   --canvas: #F6F3EE;
   --recess: #F2F0EC;
@@ -72,6 +79,15 @@ html:lang(ja) .intro p.lede, html:lang(ja) .intro .notice { word-break: keep-all
 html:lang(ja) .opening h2, html:lang(ja) .cell h2, html:lang(ja) main.doc h2 { font-family: var(--serif); }
 html:lang(ja) main.doc h1 { word-break: keep-all; overflow-wrap: anywhere; }
 main.doc [lang="ja"] { font-family: var(--serif); }
+:lang(zh-Hans) { --serif: "Rapt Serif SC", "Rapt Serif ES", "Songti SC", "Noto Serif SC", SimSun, serif; }
+:lang(zh-Hant) { --serif: "Rapt Serif TC", "Rapt Serif ES", "Songti TC", "Noto Serif TC", PMingLiU, serif; }
+:lang(es) { --serif: "Rapt Serif ES", Georgia, serif; }
+html:lang(zh) body { font-size: 16px; line-height: 1.9; word-break: normal; line-break: strict; }
+html:lang(zh) .intro p.lede, html:lang(zh) .intro .notice, html:lang(zh) main.doc h1 { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(es) { --measure: 620px; }
+html:lang(zh) .opening h2, html:lang(zh) .cell h2, html:lang(zh) main.doc h2,
+html:lang(es) .opening h2, html:lang(es) .cell h2, html:lang(es) main.doc h2 { font-family: var(--serif); }
+main.doc [lang|="zh"], main.doc [lang="es"] { font-family: var(--serif); }
 * { box-sizing: border-box; }
 ::selection { background: var(--selection); }
 html, body {
@@ -130,6 +146,7 @@ a { color: inherit; }
   transition: color 0.16s ease-in-out;
 }
 .site-header .lang a:hover { color: var(--ink); }
+.site-header .lang [hreflang|="zh"], .site-header .lang [hreflang="es"] { font-family: "Rapt Names", "Songti SC", Georgia, serif; }
 .site-footer {
   max-width: var(--measure);
   margin: 0 auto;
@@ -479,6 +496,10 @@ main.doc blockquote.note p:last-child { margin-bottom: 0; }
 main.doc blockquote.note + p { margin-top: 24px; }
 @media (max-width: 560px) {
   .site-header { padding-top: 32px; }
+  .site-header { flex-wrap: wrap; row-gap: 14px; }
+  .site-header .lang { flex: 1 0 100%; margin: 0 -6px; display: flex; flex-wrap: wrap; row-gap: 4px; overflow: hidden; }
+  .site-header .lang:only-child { justify-content: center; }
+  .site-header .lang a, .site-header .lang .lang-on { padding: 2px 5px; margin-left: -1px; white-space: nowrap; }
 }
 .footer-business {
   margin: 16px 0 0;
