@@ -3,8 +3,6 @@ LEDE: 一文に、まっすぐ向き合うために。
 BADGE: 近日公開
 DOWNLOAD: App Storeからダウンロード
 PLATFORMS: iPhone · iPad · Mac
-NOTICE: 日本語に対応したバージョン1.3は、まもなく公開します。
-NOTICE: それまでのRaptは、画面が英語で表示されます。
 STAGE_LABEL: Raptの画面
 HERO_SHOT: ja-writing | 執筆中の画面。いま書いている段落だけがくっきりと残り、ほかの段落は淡く見えます
 HERO_LABEL: 没頭するための画面
