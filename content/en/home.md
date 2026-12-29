@@ -51,7 +51,7 @@ CAPTION: Like a page from a book
 
 SHOT: en-image | Save as Image — a selected line set like a page from a book, with style, background and size to choose below
 
-Turn your writing into a beautiful image, set like a page from a book. Save the whole draft, or just the lines you love. Short lines are set in large type, and longer drafts are split between paragraphs or sentences into several images.
+Turn your writing into a beautiful image, set like a page from a book. Save the whole draft, or just the lines you love. Short lines are set in large type, and longer drafts are split between paragraphs or sentences into as many as ten images.
 
 ## Export
 
