@@ -136,7 +136,9 @@ NOT_FOUND = {"lang": "ko", "title": "찾을 수 없는 페이지",
              "body": ["주소를 다시 확인해 주세요.",
                       '<a href="/">Rapt로 돌아가기 →</a>',
                       # 영문 방문자에게도 출구 하나(2026-11-05 검토) — /en/ 아래 없는 주소도 이 404가 받는다.
-                      '<span lang="en">Nothing here. <a href="/en/">Back to Rapt →</a></span>']}
+                      '<span lang="en">Nothing here. <a href="/en/">Back to Rapt →</a></span>',
+                      # 일본어도 같은 까닭(2026-12-30) — 일본어 페이지를 연 뒤에도 이 줄이 빠져 있었다.
+                      '<span lang="ja">ページが見つかりません。<a href="/ja/">Raptに戻る →</a></span>']}
 
 # 사업자 정보 — Meta 비즈니스 인증이 "법적 상호가 웹사이트에 없어 이 사이트가
 # 그 사업자의 것인지 확인할 수 없다"로 거절한 자리다(2026-09-23). **상호는
@@ -218,8 +220,18 @@ def inline(text: str) -> str:
     # 떨어지지 않게, 가운뎃점이 줄 머리에 와서 글머리표처럼 보이지 않게 붙임 공백(U+00A0)을 쓴다.
     text = re.sub(r"(?<=[가-힣]) 수 (?=[있없])", "\u00a0수\u00a0", text)
     text = text.replace(" · ", "\u00a0· ")
+    # 「글로 쓰기」 같은 짧은 이름과 「한 번」도 두 줄로 갈라지지 않게(2026-12-30) — 첫 화면에서 「글로 / 쓰기」,
+    # 「한 / 번에」로 끊겼다. 긴 인용(법 이름 등)은 그대로 둔다.
+    text = re.sub(r"「([^」]{1,12})」", lambda m: "「" + m[1].replace(" ", "\u00a0") + "」", text)
+    text = re.sub(r"(?<![가-힣])한 번(?=[에으\s])", "한\u00a0번", text)
     # 영문 아포스트로피는 둥근 것으로 — 나눔명조 라틴의 곧은 ' 는 따옴표처럼 서 있다.
     return re.sub(r"(?<=[A-Za-z])'(?=[A-Za-z])", "\u2019", text)
+
+
+def strip_comments(html: str) -> str:
+    """템플릿의 주석은 고치는 사람을 위한 것이라 페이지로 내보내지 않는다(2026-12-30). 그동안 첫 화면의 소스에
+    「출시 교체 지점」 같은 내부 메모가 그대로 실려 누구나 볼 수 있었다."""
+    return re.sub(r"[ \t]*<!--.*?-->\n?", "", html, flags=re.S)
 
 
 def render_body(md_text: str) -> str:
@@ -404,8 +416,8 @@ POSTED = "2026-12-30"
 #   ## 라벨 아래 CAPTION: 문구              그 화면 아래 캡션(없으면 라벨)
 #
 # 무대의 순서는 원고의 기능 순서 그대로이고, 한가운데에 HERO_SHOT이 끼어든다.
-# 지금 원고로는 글감 → 글 → **읽기** → 맞춤법 → 발행 — 쓰고, 읽어보고,
-# 다듬고, 올리는 흐름이 왼쪽에서 오른쪽으로 흐른다.
+# 지금 원고로는 메모 → 짜임 → **쓰는 중** → 교정 → 이미지로 저장 — 적고, 짜고, 쓰고,
+# 다듬고, 내보내는 흐름이 왼쪽에서 오른쪽으로 흐른다.
 #
 # 이미지 파일은 앱 저장소의 `tools/web_assets.py`가 스크린샷 원본에서 만든다
 # (`assets/screens/<이름>-<light|dark>-<400|800>.webp`). 배색은 <picture>의
@@ -674,7 +686,7 @@ def build_landing(page: dict) -> None:
             f'  <p class="get"><a href="{STORE_URLS[page["lang"]]}">{meta["DOWNLOAD"]}</a></p>\n'
             if LAUNCHED else ""))
     )
-    html = og_meta(html, page["lang"])
+    html = strip_comments(og_meta(html, page["lang"]))
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out}")
 

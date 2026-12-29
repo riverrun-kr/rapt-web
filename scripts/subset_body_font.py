@@ -44,6 +44,8 @@ def page_text(markup: str) -> str:
     """HTML에서 화면에 그려지는 글만 남긴다."""
     markup = re.sub(r"<(script|style)\b.*?</\1>", " ", markup, flags=re.S | re.I)
     markup = re.sub(r"<!--.*?-->", " ", markup, flags=re.S)
+    # 404의 일본어 줄 — 일본어는 기기의 명조가 그린다(site.css, 2026-12-30).
+    markup = re.sub(r'<span lang="ja">.*?</span>', " ", markup, flags=re.S)
     return html.unescape(re.sub(r"<[^>]+>", " ", markup))
 
 

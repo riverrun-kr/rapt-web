@@ -48,7 +48,7 @@
  * --serif가 그대로 이 face를 고른다. 페이지 머리의 preload와 주소·해시가 같아야 두 번 받지 않는다. */
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=5aac99f9f4") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=71248b1293") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -192,6 +192,8 @@ html:lang(ja) body { font-size: 16px; line-height: 1.9; word-break: normal; line
 /* 일본어 첫 문장과 안내 줄은 읽점(、)에서만 줄을 바꾼다 — 390px 폭에서 「ほ / ど、」처럼 낱말 가운데서 갈렸다(2026-12-30). */
 html:lang(ja) .intro p.lede, html:lang(ja) .intro .notice { word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ja) .opening h2, html:lang(ja) .cell h2, html:lang(ja) main.doc h2 { font-family: var(--serif); }
+/* 한국어 페이지 안의 일본어 줄(404, 2026-12-30) — 변수는 바뀌어도 물려받은 서체는 그대로라 다시 건다. */
+main.doc [lang="ja"] { font-family: var(--serif); }
 
 * { box-sizing: border-box; }
 
