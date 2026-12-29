@@ -70,6 +70,7 @@ html:lang(en) { --measure: 620px; }
 html:lang(ja) body { font-size: 16px; line-height: 1.9; word-break: normal; line-break: strict; }
 html:lang(ja) .intro p.lede, html:lang(ja) .intro .notice { word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ja) .opening h2, html:lang(ja) .cell h2, html:lang(ja) main.doc h2 { font-family: var(--serif); }
+html:lang(ja) main.doc h1 { word-break: keep-all; overflow-wrap: anywhere; }
 main.doc [lang="ja"] { font-family: var(--serif); }
 * { box-sizing: border-box; }
 ::selection { background: var(--selection); }
