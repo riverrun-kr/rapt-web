@@ -6,7 +6,7 @@
 
 ## 書体
 
-Raptのアプリには、次の四つの書体が入っています。いずれも**SIL Open Font License, Version 1.1**で配布されており、ライセンスの原文は[openfontlicense.org](https://openfontlicense.org)でご覧いただけます。
+Raptのアプリには、次の書体が入っています。いずれも**SIL Open Font License, Version 1.1**で配布されており、ライセンスの原文は[openfontlicense.org](https://openfontlicense.org)でご覧いただけます。
 
 **Bodoni Moda**: ワードマークとアプリアイコンの文字。
 Copyright 2020 The Bodoni Moda Project Authors.
@@ -17,10 +17,16 @@ Copyright 2010 NHN Corporation. デザイン FONTRIX. NAVERがSIL OFL 1.1で配�
 **Noto Serif KR**: 韓国語の文章の標準の書体。
 Copyright 2017–2024 Adobe.
 
+**Noto Serif SC**: 中国語（簡体字）の文章の標準の書体。バージョン1.4から入っています。
+Copyright 2017–2024 Adobe.
+
+**Noto Serif TC**: 中国語（繁体字）の文章の標準の書体。バージョン1.4から入っています。
+Copyright 2017–2024 Adobe.
+
 **IBM Plex Mono**: 同期画面と画像のページ番号の数字。
 Copyright 2017 IBM Corp.
 
-日本語の文章は、デバイスに入っているヒラギノ明朝で表示します。このウェブサイトでは**Bodoni Moda**（ワードマーク）と**Nanum Myeongjo**（韓国語と英語のページ）を使用しています。ライセンスの原文: [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt)
+日本語の文章は、デバイスに入っているヒラギノ明朝で表示します。このウェブサイトでは**Bodoni Moda**（ワードマーク）、**Nanum Myeongjo**（韓国語と英語のページ）、**Noto Serif**（中国語とスペイン語のページ）を使用しています。ライセンスの原文: [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
 
 ## 校正
 

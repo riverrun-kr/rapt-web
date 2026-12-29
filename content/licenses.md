@@ -4,7 +4,7 @@
 
 ## 서체
 
-Rapt 앱에는 아래 네 서체가 들어 있습니다. 모두 **SIL Open Font License, Version 1.1**로 배포되며, 라이선스 원문은 [openfontlicense.org](https://openfontlicense.org)에서 볼 수 있습니다.
+Rapt 앱에는 아래 서체가 들어 있습니다. 모두 **SIL Open Font License, Version 1.1**로 배포되며, 라이선스 원문은 [openfontlicense.org](https://openfontlicense.org)에서 볼 수 있습니다.
 
 **Bodoni Moda** — 워드마크와 앱 아이콘의 활자.
 Copyright 2020 The Bodoni Moda Project Authors.
@@ -15,10 +15,16 @@ Copyright 2010 NHN Corporation. 디자인 FONTRIX. 네이버가 SIL OFL 1.1로 �
 **Noto Serif KR** — 이용자가 쓰는 글의 기본 서체.
 Copyright 2017–2024 Adobe.
 
+**Noto Serif SC** — 중국어(간체) 글의 기본 서체. 1.4부터 들어 있습니다.
+Copyright 2017–2024 Adobe.
+
+**Noto Serif TC** — 중국어(번체) 글의 기본 서체. 1.4부터 들어 있습니다.
+Copyright 2017–2024 Adobe.
+
 **IBM Plex Mono** — 동기화 화면과 이미지 쪽 번호의 숫자.
 Copyright 2017 IBM Corp.
 
-이 웹사이트도 그중 **Bodoni Moda**(워드마크)와 **나눔명조**(본문과 소제목)를 씁니다. 라이선스 원문: [Bodoni Moda](/assets/fonts/OFL.txt) · [나눔명조](/assets/fonts/OFL-NanumMyeongjo.txt)
+이 웹사이트도 그중 **Bodoni Moda**(워드마크)와 **나눔명조**(본문과 소제목)를 쓰고, 중국어와 스페인어 페이지에는 **Noto Serif**를 씁니다. 라이선스 원문: [Bodoni Moda](/assets/fonts/OFL.txt) · [나눔명조](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
 
 ## 교정
 

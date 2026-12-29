@@ -6,7 +6,7 @@
 
 ## Typefaces
 
-Rapt bundles the four typefaces below. All are distributed under the **SIL Open Font License, Version 1.1**, whose full text is available at [openfontlicense.org](https://openfontlicense.org).
+Rapt bundles the typefaces below. All are distributed under the **SIL Open Font License, Version 1.1**, whose full text is available at [openfontlicense.org](https://openfontlicense.org).
 
 **Bodoni Moda** — the type of the wordmark and the app icon.
 Copyright 2020 The Bodoni Moda Project Authors.
@@ -17,10 +17,16 @@ Copyright 2010 NHN Corporation. Designed by FONTRIX. Distributed by Naver under 
 **Noto Serif KR** — the default typeface for what you write.
 Copyright 2017–2024 Adobe.
 
+**Noto Serif SC** — the default typeface for writing in Simplified Chinese, included from version 1.4.
+Copyright 2017–2024 Adobe.
+
+**Noto Serif TC** — the default typeface for writing in Traditional Chinese, included from version 1.4.
+Copyright 2017–2024 Adobe.
+
 **IBM Plex Mono** — numbers on the sync screen and image pages.
 Copyright 2017 IBM Corp.
 
-This website serves two of them directly: **Bodoni Moda** (the wordmark) and **Nanum Myeongjo** (body text and section labels). The full license text sits beside each font file — [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt)
+This website serves some of them directly: **Bodoni Moda** (the wordmark), **Nanum Myeongjo** (body text and section labels), and **Noto Serif** (the Chinese and Spanish pages). The full license text sits beside each font file — [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
 
 ## Spelling
 
