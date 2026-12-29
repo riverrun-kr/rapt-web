@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3ee" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1713" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f1ee" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171614" />
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESCRIPTION}}" />
 {{APP_BANNER}}
@@ -28,35 +28,36 @@
 <link rel="icon" href="/assets/favicon-32.png?v=58ad18c546" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png?v=3f5dd816bf" />
 <link rel="manifest" href="/manifest.json" />
-<link rel="preload" href="/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=7ed303f45e" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=4066007dde" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/BodoniModa11pt-Medium-latin.woff2?v=e632832146" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/site.min.css?v=60912447ed" />
+<link rel="preload" href="{{HEAD_FONT}}" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.min.css?v=d2345d3ba7" />
 </head>
 <body class="landing">
 {{HEADER}}
 <main>
-<section class="intro">
-  <h1><span class="wordmark">Rapt</span></h1>
-  <p class="lede">{{LEDE}}</p>
-  <!-- 출시 교체 지점 ① — 준비해 뒀다(2026-09-30). build.py의 LAUNCHED를 True로
-       바꾸면 원고의 BADGE(채움 없는 잉크 테두리의 "출시 준비 중")가 Apple 공식
-       App Store 배지가 된다(2026-11-05 검토 A6 — 직접 만든 잉크 캡슐에서 바꿨다).
-       맺음 인용 아래의 받기 링크(원고의 DOWNLOAD)도 같은 때 켜진다. 플랫폼 표기는
-       맺음에 있다가 배지 밑으로 올라왔다 — 받기 전에 무엇에서 되는지가 먼저 보이게. -->
-  {{BADGE}}
-  <p class="platforms">{{PLATFORMS}}</p>
-  {{NOTICE}}
-</section>
-
-<!-- 출시 교체 지점 ② — 채웠다(2026-09-28). 화면은 머리 바로 아래 "무대"에
-     다섯 장이 가로로 선다(build.py stage_html). 원고의 HERO_SHOT·SHOT 줄이 정한다. -->
-{{STAGE}}
-
-{{OPENING}}
-
-<section class="details">
-{{DETAILS}}
-</section>
+<!-- 페이지를 잇는 선(2026-12-30, 스토어 표지 2-1). 갓과 목은 이 그림이, 왼쪽 여백을 따라 내려가 책 한 쪽까지 가는 선은
+     site.css의 .desk::before가 그린다. 두 선의 굵기가 같아야 하므로 크기는 site.css의 .lamp만 고칠 것. -->
+<div class="desk">
+  <svg class="lamp" viewBox="0 0 340 228" aria-hidden="true" focusable="false"><path class="stem" d="M2 116V114A112 112 0 0 1 226 114" /><path class="shade" d="M117 224A109 109 0 0 1 335 224Z" /></svg>
+  <section class="hero">
+    <div class="intro">
+    <h1>{{HEADLINE}}</h1>
+    <p class="lede">{{LEDE}}</p>
+    <div class="about">{{ABOUT}}</div>
+    <!-- 출시 교체 지점 ① — build.py의 LAUNCHED가 원고의 BADGE(출시 전 상태 배지)와 Apple 공식 App Store 배지를 고른다. -->
+    {{BADGE}}
+    <p class="platforms">{{PLATFORMS}}</p>
+    {{NOTICE}}
+    </div>
+    {{HERO}}
+  </section>
+{{FEATURES}}
+  <section class="cells">
+{{CELLS}}
+  </section>
+  {{FINALE}}
+</div>
 
 <section class="closing">
   {{CLOSING}}

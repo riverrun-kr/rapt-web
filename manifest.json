@@ -5,8 +5,8 @@
   "description": "주변이 작아질수록 글이 커집니다. 오롯하게 문장에 몰입하세요.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f3ee",
-  "theme_color": "#f6f3ee",
+  "background_color": "#f2f1ee",
+  "theme_color": "#f2f1ee",
   "icons": [
     {
       "src": "/assets/site-icon-192.png",

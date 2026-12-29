@@ -33,7 +33,7 @@ def chars(folder: str, labels_only: bool) -> set:
     out = set(PUNCTUATION) | ALWAYS
     for md in sorted((ROOT / "content" / folder).glob("*.md")):
         for line in md.read_text(encoding="utf-8").splitlines():
-            if not labels_only or line.startswith("#"):
+            if not labels_only or line.startswith(("#", "TITLE:", "HEAD:")):   # 라벨 파일이 큰 제목도 맡는다
                 out |= set(line)
     if not labels_only:
         builder = (ROOT / "scripts" / "build.py").read_text(encoding="utf-8")

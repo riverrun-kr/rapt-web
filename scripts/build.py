@@ -16,37 +16,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://rapt.kr"
-# 링크 미리보기 카드는 언어마다 따로 둔다(2026-10-01 영문판) — 영문 페이지를 공유했는데
-# 한국어 문장이 박힌 카드가 뜨면 안 된다. 두 장 모두 앱 저장소의 tools/web_assets.py가
-# 만든다(영문은 `web_assets.py <이 저장소> en`). 카드 내용을 바꾸면 파일 이름도 바꿀 것 —
-# 스크래퍼가 URL 기준으로 오래 캐시한다(README의 OG 이미지 항목).
-#
-# 언어마다 (출시 전, 출시 날) 두 장이다. 출시 날 카드(2026-11-05 검토 D5)는 홍보 표지의 짜임에
-# 「iPhone · iPad · Mac · App Store」를 적은 JPEG라 LAUNCHED일 때만 고른다(og_meta). 1.2(2026-12-16)에
-# iPad를 넣으며 og-v11 → og-v12로 이름을 바꿨다 — 옛 파일은 이미 올라간 글의 미리보기를 위해 남겨 둔다. 대체 텍스트는 카드에
-# 적힌 글과 그림을 그대로 옮긴다 — 스크린리더와, 그림을 못 불러온 미리보기가 읽는다.
-OG_IMAGES = {"ko": ("og-paper-1200x630.png", "og-v12-1200x630.jpg"),
-             "en": ("og-paper-en-1200x630.png", "og-v12-en-1200x630.jpg"),
-             "ja": ("og-paper-ja-1200x630.png", "og-v12-ja-1200x630.jpg"),
-             # 앱 1.4의 세 언어(2026-12-30) — 출시한 뒤에 생긴 말이라 출시 전 카드는 없다.
-             "zh-Hans": ("og-v12-zh-hans-1200x630.jpg",) * 2,
-             "zh-Hant": ("og-v12-zh-hant-1200x630.jpg",) * 2,
-             "es": ("og-v12-es-1200x630.jpg",) * 2}
+# 링크 미리보기 카드는 언어마다 따로 둔다 — 영문 페이지를 공유했는데 한국어 문장이 박힌 카드가 뜨면 안 된다.
+# 2026-12-30에 스토어 표지 2-1(한 줄에 검은 갓)을 가로로 눕힌 그림으로 바꿨다. 만드는 스크립트는 rapt-promo의
+# store_redesign_1230/og.py. **그림을 바꾸면 파일 이름도 바꿀 것** — 메신저와 SNS가 주소 기준으로 오래 기억한다(README의
+# OG 이미지 항목). 옛 파일(og-v12 등)은 이미 올라간 글의 미리보기를 위해 남겨 둔다. 대체 텍스트는 카드에 적힌 글과 그림을
+# 그대로 옮긴다 — 스크린리더와, 그림을 못 불러온 미리보기가 읽는다.
+OG_IMAGES = {"ko": "og-lamp-1200x630.png", "en": "og-lamp-en-1200x630.png", "ja": "og-lamp-ja-1200x630.png",
+             "zh-Hans": "og-lamp-zh-hans-1200x630.png", "zh-Hant": "og-lamp-zh-hant-1200x630.png", "es": "og-lamp-es-1200x630.png"}
 OG_ALTS = {
-    "ko": ("Rapt 워드마크와 「주변이 작아질수록 글이 커집니다.」, 옆에 Rapt의 읽기 화면",
-           "Rapt 워드마크와 「주변이 작아질수록 글이 커집니다」, 아래에 iPhone · iPad · Mac · App Store, "
-           "옆에 Rapt의 읽기 화면"),
-    "en": ("The Rapt wordmark and “The less there is around it, the more the writing grows.” "
-           "beside Rapt’s reading screen",
-           "The Rapt wordmark, “The less there is around it, the more the writing grows.” and "
-           "“iPhone · iPad · Mac · App Store” beside Rapt’s reading screen"),
-    "ja": ("Raptのワードマークと「まわりが静かになるほど、文章は大きくなる。」、その隣にRaptで文章を読む画面",
-           "Raptのワードマークと「まわりが静かになるほど、文章は大きくなる」、「iPhone · iPad · Mac · App Store」、"
-           "その隣にRaptで文章を読む画面"),
-    "zh-Hans": ("Rapt 文字标志和“四周越安静，文字越辽阔”、“iPhone · iPad · Mac · App Store”，旁边是用 Rapt 阅读文章的画面",) * 2,
-    "zh-Hant": ("Rapt 文字標誌和「四周越安靜，文字越遼闊」、「iPhone · iPad · Mac · App Store」，旁邊是用 Rapt 閱讀文章的畫面",) * 2,
-    "es": ("El nombre Rapt, “Cuanto menos hay alrededor, más crece el texto.” y “iPhone · iPad · Mac · App Store”, "
-           "junto a la pantalla de lectura de Rapt",) * 2,
+    "ko": "선 하나로 그린 검은 갓의 스탠드 아래 「글쓰기로의 몰입」과 「주변이 작아질수록 글이 커집니다」, 왼쪽 아래에 Rapt 워드마크",
+    "en": "A black desk lamp drawn in a single line above “Focused Writing” and “The less there is around it, the more the writing grows”, with the Rapt wordmark below",
+    "ja": "一本の線で描いた黒い笠のスタンドの下に「執筆に没頭する」と「まわりが静かになるほど、文章は大きくなる」、左下にRaptのワードマーク",
+    "zh-Hans": "一条线画成的黑色台灯，灯下写着“沉浸写作”和“四周越安静，文字越辽阔”，左下角是 Rapt 文字标志",
+    "zh-Hant": "一條線畫成的黑色檯燈，燈下寫著「沉浸寫作」和「四周越安靜，文字越遼闊」，左下角是 Rapt 文字標誌",
+    "es": "Una lámpara negra dibujada con una sola línea sobre “Escribir sin distracción” y “Cuanto menos hay alrededor, más crece el texto”, con el nombre Rapt debajo",
 }
 OG_LOCALES = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", "es": "es_MX"}
 TEMPLATE = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
@@ -294,6 +277,7 @@ def inline(text: str) -> str:
     # 「한 / 번에」로 끊겼다. 긴 인용(법 이름 등)은 그대로 둔다.
     text = re.sub(r"「([^」]{1,12})」", lambda m: "「" + m[1].replace(" ", "\u00a0") + "」", text)
     text = re.sub(r"(?<![가-힣])한 번(?=[에으\s])", "한\u00a0번", text)
+    text = text.replace("열 장까지", "열\u00a0장까지")
     # 닫는 괄호 · 낫표 뒤의 조사가 줄 머리에 혼자 떨어지지 않게(2026-12-30) — 폰에서 「…운영자”) / 가 개발·운영하며」로
     # 끊겼다. 보이지 않는 붙임 글자(U+2060)로 잇는다.
     text = re.sub(r"(?<=[)」”])(?=[가-힣])", "\u2060", text)
@@ -450,7 +434,7 @@ def build_doc(doc: dict) -> None:
         .replace("{{FOOTER}}", footer_html(lang))
         .replace("{{BODY}}", body_html)
     )
-    page = body_preload(og_meta(page, lang), lang)
+    page = head_preload(body_preload(og_meta(page, lang), lang), lang)
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     print(f"wrote {out_dir / 'index.html'}")
 
@@ -478,31 +462,25 @@ POSTED = "2026-12-30"
 
 # ── 랜딩 ─────────────────────────────────────────────────────────
 #
-# 2026-09-28 재설계. 페이지 전체가 **가운데 축 하나**로 대칭이고, 앱 화면
-# 다섯 장이 첫 화면의 주인공이다:
+# 2026-12-30 재설계 — 스토어 이미지의 새 표지(오너가 고른 2-1 「한 줄에 검은 갓」)에 맞췄다. 페이지 전체를 **선 하나**가
+# 잇는다: 스탠드의 갓을 매단 선이 왼쪽 여백을 따라 끝까지 내려가고, 마지막에 꺾여 책 한 쪽의 테두리를 그리며 끝난다.
 #
-#   머리(워드마크·리드·배지) → 무대(화면 다섯 장) → 서문 → 설명(2×2) → 맺음
+#   스탠드 · 제목 · 배지 + 쓰는 화면 → 기능 셋(두 줄 제목 + 화면) → 작은 기능 넷 → 책 한 쪽 → 맺음 인용
 #
-# 그 전 두 판은 둘 다 넓은 화면에서 휑했다 — 화면을 기능 설명마다 끼워 넣어도,
-# 한 줄로 모아도, 결국 **글 칼럼(680px)이 주인공이고 화면이 곁다리**라 칼럼
-# 리듬에 끌려가 오른쪽이 비었다. 게다가 사이트가 왼쪽 정렬 문서라 무게가 늘
-# 왼쪽으로 쏠렸다. 네 가지 배치를 실제로 만들어 같은 폭에서 비교한 끝에 오너가
-# 고른 구조다.
+# 그 전 판(2026-09-28, 가운데 축과 화면 다섯 장의 무대)은 git 기록에 있다.
 #
 # 원고(home.md)와의 계약:
-#   HERO_SHOT: 이름 | 대체 텍스트   무대 한가운데 화면
-#   HERO_LABEL: 읽기 모드           그 화면 아래 캡션
-#   OPENING: 라벨                   이 라벨의 절은 격자가 아니라 무대 아래 서문이 된다
-#   CLOSING: 라벨                   이 라벨의 절은 격자가 아니라 맺음 문장이 된다
-#   QUOTE: 문장 / QUOTE_BY: 출처     맺음 자리의 인용(한국어 랜딩은 이걸 쓴다)
-#   ## 라벨 아래 SHOT: 이름 | 대체 텍스트   그 기능의 화면(무대에 선다)
-#   ## 라벨 아래 CAPTION: 문구              그 화면 아래 캡션(없으면 라벨)
+#   TITLE: 첫 줄 / TITLE: 둘째 줄    첫 화면의 큰 제목(스토어 표지와 같은 말)
+#   LEDE: 문장                      제목 아래 한 문장(여러 줄 = 좁은 화면에서도 거기서 줄을 바꾼다)
+#   HERO_SHOT: 이름 | 대체 텍스트    제목 옆 화면,  HERO_LABEL: 그 화면 아래 한 줄
+#   OPENING: 라벨                   이 라벨의 절은 첫 화면의 소개 문장이 된다
+#   QUOTE: 문장 / QUOTE_BY: 출처     맺음 자리의 인용
+#   ## 라벨 아래 HEAD: 앞줄 | 뒷줄   두 줄 제목(스토어 이미지의 제목과 같은 말). 화면이나 카드가 있는 절에만 쓴다
+#   ## 라벨 아래 SHOT: 이름 | 대체 텍스트   그 기능의 화면
+#   ## 라벨 아래 CARD: 이름 | 대체 텍스트   선이 테두리를 그리는 책 한 쪽(assets/cards) — 하나뿐이고 맨 끝에 선다
+#   HEAD가 없는 절은 작은 칸이 된다.
 #
-# 무대의 순서는 원고의 기능 순서 그대로이고, 한가운데에 HERO_SHOT이 끼어든다.
-# 지금 원고로는 메모 → 짜임 → **쓰는 중** → 교정 → 이미지로 저장 — 적고, 짜고, 쓰고,
-# 다듬고, 내보내는 흐름이 왼쪽에서 오른쪽으로 흐른다.
-#
-# 이미지 파일은 앱 저장소의 `tools/web_assets.py`가 스크린샷 원본에서 만든다
+# 화면 파일은 앱 저장소의 `tools/web_assets.py`가 스크린샷 원본에서 만든다
 # (`assets/screens/<이름>-<light|dark>-<400|800>.webp`). 배색은 <picture>의
 # media가 방문자 설정을 따라 고른다 — 사이트 CSS가 prefers-color-scheme만
 # 보므로 정확히 같은 조건이다. URL에는 내용 해시를 여기서 직접 붙인다 — 이
@@ -511,8 +489,9 @@ SCREEN_DIR = "/assets/screens"
 # 원본은 전부 6.9인치(1320×2868). 800px 폭이면 높이 1738 — width/height를
 # 박아둬야 이미지가 오기 전에 자리가 잡혀 글이 밀려 내려가지 않는다.
 SCREEN_WH = (800, 1738)
-# 그려지는 폭은 site.css의 .phone과 맞춘다(넓은 화면 최대 300px, 좁은 화면 64vw).
-PHONE_SIZES = "(max-width: 599px) 64vw, (max-width: 899px) 320px, 300px"
+# 그려지는 폭은 site.css의 .phone과 맞춘다(어느 화면에서나 300px, 더 좁은 폰에서는 줄어든다).
+PHONE_SIZES = "300px"
+CARD_DIR = "/assets/cards"
 
 
 def asset_url(path: str) -> str:
@@ -520,11 +499,16 @@ def asset_url(path: str) -> str:
     return f"{path}?v={hashlib.sha256(data).hexdigest()[:10]}"
 
 
-def phone_html(spec: str, rank: str, caption: str) -> str:
-    """무대에 서는 화면 한 장. rank는 center/inner/outer — 가운데서 멀수록 작다."""
+def split_spec(spec: str) -> tuple:
     name, _, alt = (part.strip() for part in spec.partition("|"))
     if not alt:
         raise SystemExit(f"화면 '{name}'에 대체 텍스트가 없다 — `이름 | 설명` 꼴로 쓸 것")
+    return name, alt
+
+
+def phone_html(spec: str, caption: str = "", first: bool = False) -> str:
+    """앱 화면 한 장. 기기 틀 없이 옅은 선으로만 가장자리를 세운다(site.css .phone)."""
+    name, alt = split_spec(spec)
 
     def srcset(scheme: str) -> str:
         urls = []
@@ -536,34 +520,49 @@ def phone_html(spec: str, rank: str, caption: str) -> str:
             urls.append(f"{asset_url(path)} {w}w")
         return ", ".join(urls)
 
-    # 넓은 화면에선 다섯 장이 전부 첫 화면에 들어오므로 lazy가 사실상 즉시 로드다.
-    # 좁은 화면에선 가로 띠의 뒤쪽 장들이 실제로 미뤄진다. 한가운데만 바로 받는다.
-    loading = "" if rank == "center" else ' loading="lazy"'
+    loading = "" if first else ' loading="lazy"'   # 첫 화면의 한 장만 바로 받는다
     return (
-        f'    <figure class="phone {rank}">'
+        f'<figure class="phone">'
         f'<picture>'
         f'<source media="(prefers-color-scheme: dark)" srcset="{srcset("dark")}" sizes="{PHONE_SIZES}" />'
         f'<img src="{asset_url(f"{SCREEN_DIR}/{name}-light-800.webp")}" srcset="{srcset("light")}" '
         f'sizes="{PHONE_SIZES}" width="{SCREEN_WH[0]}" height="{SCREEN_WH[1]}" alt="{alt}"{loading} decoding="async" />'
         f'</picture>'
-        f'<figcaption>{inline(caption)}</figcaption>'
-        f'</figure>'
+        + (f'<figcaption>{inline(caption)}</figcaption>' if caption else "")
+        + '</figure>'
     )
 
 
-def parse_landing(md_text: str):
-    """랜딩 원고 → (머리 값들, [(라벨, 문단들, 화면 지정)]).
+def card_html(spec: str) -> str:
+    """책 한 쪽 — 이미지로 저장한 진짜 결과물이다. 테두리는 이미지가 아니라 페이지의 선이 그린다(site.css .page)."""
+    name, alt = split_spec(spec)
+    path = f"{CARD_DIR}/{name}-900.webp"
+    if not (ROOT / path.lstrip("/")).exists():
+        raise SystemExit(f"{path}가 없다")
+    return (f'<figure class="page"><img src="{asset_url(path)}" width="900" height="1125" alt="{alt}" '
+            f'loading="lazy" decoding="async" /></figure>')
 
-    형식은 두 부분이다. 머리는 `KEY: 값` 줄(LEDE는 여러 줄 = 여러 행),
-    그 아래는 문서와 같은 `## 라벨` + 문단. 앞의 일반 마크다운으로는 히어로
-    리드·배지·플랫폼 표기를 표현할 방법이 없어서 머리만 따로 뒀다.
+
+def head_html(spec: str) -> str:
+    """두 줄 제목 — 앞줄은 흐리게, 뒷줄은 잉크로(스토어 이미지와 같다). 두 줄 사이의 띄어쓰기는 소리로 읽을 때를 위한 것이다."""
+    first, _, second = (part.strip() for part in spec.partition("|"))
+    if not second:
+        raise SystemExit(f"HEAD는 `앞줄 | 뒷줄` 꼴로 쓸 것: {spec}")
+    return f'<h2 class="head"><span class="far">{inline(first)}</span> <span>{inline(second)}</span></h2>'
+
+
+def parse_landing(md_text: str):
+    """랜딩 원고 → (머리 값들, 절 목록). 절은 {label, paras, head, shot, card}.
+
+    형식은 두 부분이다. 머리는 `KEY: 값` 줄(TITLE · LEDE · QUOTE · NOTICE는 여러 줄 = 여러 행),
+    그 아래는 문서와 같은 `## 라벨` + 문단. 앞의 일반 마크다운으로는 큰 제목 · 배지 · 플랫폼 표기를
+    표현할 방법이 없어서 머리만 따로 뒀다.
     """
     def paragraphs(lines):
         """빈 줄로 갈린 덩어리를 문단 목록으로. 설명이 길어지면 한 덩어리로
         쏟아내는 대신 문단을 나눌 수 있어야 한다(오너 요청, 2026-09-23).
 
-        문단 안의 원고 줄바꿈은 "\n"으로 남겨 둔다 — 격자 칸·맺음은 공백으로
-        이어 붙이고(예전과 같다), 서문만 그 줄을 구절의 끝으로 쓴다(details_html)."""
+        문단 안의 원고 줄바꿈은 "\n"으로 남겨 둔다 — 소개 문장만 그 줄을 구절의 끝으로 쓴다."""
         out, cur = [], []
         for line in lines:
             if line.strip():
@@ -575,30 +574,28 @@ def parse_landing(md_text: str):
             out.append("\n".join(cur))
         return out
 
-    meta, items, label, buf, shot, cap = {"LEDE": []}, [], None, [], None, None
+    meta, items, item, buf = {"TITLE": [], "LEDE": []}, [], None, []
     for line in md_text.splitlines():
+        key = line.split(":", 1)[0]
         if line.startswith("## "):
-            if label is not None:
-                items.append((label, paragraphs(buf), shot, cap or label))
-            label, buf, shot, cap = line[3:].strip(), [], None, None
-        elif label is not None and line.startswith("SHOT:"):
-            shot = line.split(":", 1)[1].strip()
-        # 무대 화면 아래 캡션. 없으면 절 라벨을 쓴다. 캡션은 화면의 한 줄 소개이고
-        # 라벨은 설명 격자의 제목이라 역할이 달라, 따로 줄 수 있게 했다(2026-09-30).
-        elif label is not None and line.startswith("CAPTION:"):
-            cap = line.split(":", 1)[1].strip()
-        elif label is not None:
+            if item:
+                item["paras"] = paragraphs(buf)
+            item, buf = {"label": line[3:].strip(), "head": "", "shot": "", "card": ""}, []
+            items.append(item)
+        elif item is not None and ":" in line and key in ("HEAD", "SHOT", "CARD"):
+            item[key.lower()] = line.split(":", 1)[1].strip()
+        elif item is not None:
             buf.append(line)
-        elif ":" in line and line.split(":", 1)[0].isupper():
-            key, value = line.split(":", 1)
-            # LEDE·QUOTE는 여러 줄 = 여러 행(<br />). 인용은 마디마다 직접 끊는다 —
-            # 브라우저에 맡기면 "주변이 아무리 / 고요해도"처럼 구절 한가운데서 갈렸다.
-            if key in ("LEDE", "QUOTE", "NOTICE"):
-                meta.setdefault(key, []).append(value.strip())
+        elif ":" in line and key.isupper():
+            value = line.split(":", 1)[1].strip()
+            # 여러 줄 = 여러 행. 마디마다 직접 끊는다 — 브라우저에 맡기면 "주변이 아무리 / 고요해도"처럼
+            # 구절 한가운데서 갈렸다.
+            if key in ("TITLE", "LEDE", "QUOTE", "NOTICE"):
+                meta.setdefault(key, []).append(value)
             else:
-                meta[key] = value.strip()
-    if label is not None:
-        items.append((label, paragraphs(buf), shot, cap or label))
+                meta[key] = value
+    if item:
+        item["paras"] = paragraphs(buf)
     return meta, items
 
 
@@ -674,82 +671,63 @@ def body_preload(html: str, lang: str) -> str:
     return re.sub(r"/assets/fonts/NanumMyeongjo-Regular-site\.woff2\?v=[0-9a-f]+", asset_url(f"/assets/fonts/{PRELOAD[lang]}"), html)
 
 
+# 큰 제목의 서체(본명조 SemiBold, scripts/subset_head_font.py) — 첫 화면의 제목이라 같이 미리 받는다. 중국어 · 스페인어는 라벨 파일이 제목도 맡는다.
+HEAD_FONT = {"ko": "NotoSerifKR-heads.woff2", "en": "NotoSerifKR-heads.woff2", "ja": "NotoSerifJP-heads.woff2",
+             "zh-Hans": "NotoSerifSC-labels.woff2", "zh-Hant": "NotoSerifTC-labels.woff2", "es": "NotoSerifKR-labels.woff2"}
+
+
+def head_preload(html: str, lang: str) -> str:
+    return html.replace("{{HEAD_FONT}}", asset_url(f"/assets/fonts/{HEAD_FONT[lang]}"))
+
+
 def og_meta(html: str, lang: str) -> str:
-    """링크 미리보기 카드와 그 대체 텍스트·언어 — 출시 날 카드는 LAUNCHED일 때(맨 위 OG_IMAGES)."""
-    pick = 1 if LAUNCHED else 0
-    return (html.replace("{{OG_IMAGE}}", OG_IMAGES[lang][pick])
-                .replace("{{OG_IMAGE_ALT}}", OG_ALTS[lang][pick])
+    """링크 미리보기 카드와 그 대체 텍스트 · 언어."""
+    return (html.replace("{{OG_IMAGE}}", OG_IMAGES[lang])
+                .replace("{{OG_IMAGE_ALT}}", OG_ALTS[lang])
                 .replace("{{OG_LOCALE}}", OG_LOCALES[lang]))
 
 
-def stage_html(meta: dict, items: list) -> str:
-    """화면 다섯 장. 원고의 기능 순서대로 세우고 한가운데에 HERO_SHOT을 끼운다.
-    가운데서 한 칸이면 inner, 그 너머는 outer. 화면이 없는 원고(영문)면 무대가 없다."""
-    shots = [(shot, cap) for _, _, shot, cap in items if shot]
-    if not meta.get("HERO_SHOT"):
-        return ""
-    mid = len(shots) // 2
-    row = shots[:mid] + [(meta["HERO_SHOT"], meta.get("HERO_LABEL", ""))] + shots[mid:]
-    center = mid
-
-    def rank(i):
-        d = abs(i - center)
-        return "center" if d == 0 else "inner" if d == 1 else "outer"
-
-    phones = "\n".join(phone_html(s, rank(i), cap) for i, (s, cap) in enumerate(row))
-    return (f'<section class="stage" aria-label="{meta.get("STAGE_LABEL", "Rapt 화면")}">\n'
-            f'  <div class="spread">\n{phones}\n  </div>\n</section>')
+def paras_html(paras: list) -> str:
+    return "".join(f"<p>{inline(p.replace(chr(10), ' '))}</p>" for p in paras)
 
 
-def details_html(meta: dict, items: list) -> tuple:
-    """(서문, 설명 격자, 맺음 문단). OPENING·CLOSING으로 지정된 절은 격자에서 빠져
-    각각 서문과 맺음이 된다.
+def phrases_html(paras: list) -> str:
+    """원고의 한 줄 = 한 구절. 구절마다 줄을 바꾼다 — 브라우저에 맡기면 구절 한가운데서 갈렸다."""
+    return "".join("<p>" + " ".join(f'<span class="phrase">{inline(l)}</span>' for l in p.split("\n")) + "</p>" for p in paras)
 
-    서문(2026-10-10, 오너 제안) — 격자의 여섯 칸은 전부 "무엇을 하는가"였고, 이
-    도구가 **왜 이렇게 생겼는지**(몰입을 위해 기능을 덜어냈다)를 말하는 문장이
-    페이지 어디에도 없었다. 무대 한가운데 가장 큰 화면(HERO_LABEL)만 짝이 되는
-    설명 칸이 없던 자리이기도 하다. 기능 칸과 같은 무게로 격자에 넣지 않고,
-    페이지의 가운데 축 위에 따로 세워 아래 여섯 칸을 거느리는 서문으로 둔다."""
-    opening_label = meta.get("OPENING")
-    closing_label = meta.get("CLOSING")
-    cells, opening, closing = [], "", ""
-    for label, paras, _, _ in items:
-        body = "".join(f"<p>{inline(p.replace(chr(10), ' '))}</p>" for p in paras)
-        if label == opening_label:
-            # 원고의 한 줄 = 한 구절. 넓은 화면에선 구절마다 줄을 바꾸고(맺음 인용을
-            # 마디마다 직접 끊는 것과 같은 이유 — 브라우저에 맡기면 「기능을 더하기보다 /
-            # 덜어내는」처럼 구절 한가운데서 갈렸다), 좁은 화면에선 이어 흐르게 둔다(site.css).
-            lines = "".join(
-                "<p>" + " ".join(f'<span class="phrase">{inline(l)}</span>' for l in p.split("\n")) + "</p>"
-                for p in paras)
-            opening = f'<section class="opening">\n  <h2>{inline(label)}</h2>\n  {lines}\n</section>'
-        elif label == closing_label:
-            closing = body
+
+def sections_html(meta: dict, items: list) -> dict:
+    """절 목록 → 자리마다의 마크업(about · features · cells · finale · closing)."""
+    out = {"about": "", "features": [], "cells": [], "finale": ""}
+    for item in items:
+        label, paras = item["label"], item["paras"]
+        if label == meta.get("OPENING"):
+            out["about"] = phrases_html(paras)
+        elif item["card"]:
+            out["finale"] = (f'<section class="finale">\n    <div class="say">{head_html(item["head"])}{paras_html(paras)}</div>\n'
+                             f'    {card_html(item["card"])}\n  </section>')
+        elif item["shot"]:
+            out["features"].append(f'  <section class="feature">\n    <div class="say">{head_html(item["head"])}{paras_html(paras)}</div>\n'
+                                   f'    {phone_html(item["shot"])}\n  </section>')
         else:
-            cells.append(f'  <div class="cell">\n    <h2>{inline(label)}</h2>\n    {body}\n  </div>')
-    if opening_label and not opening:
-        raise SystemExit(f"OPENING: {opening_label} — 그런 라벨(## )이 원고에 없다")
-    if closing_label and not closing:
-        raise SystemExit(f"CLOSING: {closing_label} — 그런 라벨(## )이 원고에 없다")
-    # 맺음 인용(2026-09-29). 한국어 랜딩의 동기화 문장을 오너가 빼고 격언으로
-    # 바꿨다. 인용문과 출처를 한 덩어리로 묶는 표준 마크업(figure > blockquote +
-    # figcaption)을 쓴다 — 스크린리더가 "인용"으로 읽고, 출처가 인용 밖 본문으로
-    # 흘러나가지 않는다.
-    if meta.get("QUOTE"):
-        by = meta.get("QUOTE_BY", "")
-        marks = meta.get("QUOTE_MARKS", "“”")   # 일본어 원고는 「」
-        closing += (
-            f'<figure class="epigraph"><blockquote><p>{marks[0]}{"<br />".join(inline(q) for q in meta["QUOTE"])}{marks[1]}</p></blockquote>'
-            + (f'<figcaption>— {inline(by)}</figcaption>' if by else "")
-            + "</figure>"
-        )
-    return opening, "\n".join(cells), closing
+            out["cells"].append(f'    <div class="cell"><h2>{inline(label)}</h2>{paras_html(paras)}</div>')
+    for name, found in (("OPENING", out["about"]), ("CARD", out["finale"])):
+        if not found:
+            raise SystemExit(f"{name} 절이 원고에 없다")
+    # 맺음 인용 — 인용문과 출처를 한 덩어리로 묶는 표준 마크업(figure > blockquote + figcaption)이라 스크린리더가
+    # "인용"으로 읽고, 출처가 본문으로 흘러나가지 않는다.
+    marks = meta.get("QUOTE_MARKS", "“”")   # 일본어 원고는 「」
+    out["closing"] = (f'<figure class="epigraph"><blockquote><p>{marks[0]}{"<br />".join(inline(q) for q in meta["QUOTE"])}{marks[1]}</p></blockquote>'
+                      f'<figcaption>— {inline(meta["QUOTE_BY"])}</figcaption></figure>')
+    return out
 
 
 def build_landing(page: dict) -> None:
     md_text = (ROOT / "content" / page["source"]).read_text(encoding="utf-8")
     meta, items = parse_landing(md_text)
-    opening, details, closing = details_html(meta, items)
+    parts = sections_html(meta, items)
+    # 중국어 · 일본어는 줄이 바뀌는 자리에 띄어쓰기가 없다.
+    gap = "" if page["lang"] in ("ja", "zh-Hans", "zh-Hant") else " "
 
     out = ROOT / page["slug"] / "index.html" if page["slug"] else ROOT / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -762,19 +740,22 @@ def build_landing(page: dict) -> None:
         .replace("{{PATH}}", page["slug"] + "/" if page["slug"] else "")
         .replace("{{LANG}}", page["lang"])
         .replace("{{ALTERNATES}}", alternates_html(""))
-        .replace("{{HEADER}}", header_html(page["lang"], page["alt"], wordmark=False))
+        .replace("{{HEADER}}", header_html(page["lang"], page["alt"], wordmark=True))
         .replace("{{FOOTER}}", footer_html(page["lang"]))
-        .replace("{{LEDE}}", "<br />".join(meta["LEDE"]))
+        .replace("{{HEADLINE}}", gap.join(f'<span class="phrase">{inline(t)}</span>' for t in meta["TITLE"]))
+        .replace("{{LEDE}}", gap.join(f'<span class="phrase">{inline(t)}</span>' for t in meta["LEDE"]))
+        .replace("{{ABOUT}}", parts["about"])
         .replace("{{BADGE}}", badge_html(meta, page["lang"]))
         .replace("{{PLATFORMS}}", meta.get("PLATFORMS", ""))
         # 그 언어의 앱이 아직 없을 때의 안내(2026-12-29, 일본어 — 앱보다 웹을 먼저 연다). 없으면 줄째 비운다.
-        .replace("  {{NOTICE}}\n", (
-            f'  <p class="notice">{"<br />".join(inline(n) for n in meta["NOTICE"])}</p>\n'
+        .replace("    {{NOTICE}}\n", (
+            f'    <p class="notice">{"<br />".join(inline(n) for n in meta["NOTICE"])}</p>\n'
             if meta.get("NOTICE") else ""))
-        .replace("{{STAGE}}", stage_html(meta, items))
-        .replace("{{OPENING}}", opening)
-        .replace("{{DETAILS}}", details)
-        .replace("{{CLOSING}}", closing)
+        .replace("{{HERO}}", phone_html(meta["HERO_SHOT"], meta["HERO_LABEL"], first=True))
+        .replace("{{FEATURES}}", "\n".join(parts["features"]))
+        .replace("{{CELLS}}", "\n".join(parts["cells"]))
+        .replace("{{FINALE}}", parts["finale"])
+        .replace("{{CLOSING}}", parts["closing"])
         # 맺음 인용 아래에 받기 링크를 한 번 더 둔다 — 페이지 끝까지 읽은 사람이 맨 위로
         # 돌아가지 않아도 되게(2026-11-05 검토 A6). 배지는 한 화면에 하나뿐이라(위 BADGE_ART
         # 주석) 여기는 글 링크이고, 문구는 원고의 DOWNLOAD. 출시 전에는 비운다.
@@ -782,7 +763,7 @@ def build_landing(page: dict) -> None:
             f'  <p class="get"><a href="{STORE_URLS[page["lang"]]}">{meta["DOWNLOAD"]}</a></p>\n'
             if LAUNCHED else ""))
     )
-    html = body_preload(strip_comments(og_meta(html, page["lang"])), page["lang"])
+    html = head_preload(body_preload(strip_comments(og_meta(html, page["lang"])), page["lang"]), page["lang"])
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out}")
 
@@ -803,7 +784,7 @@ def build_404() -> None:
         .replace("{{FOOTER}}", footer_html(NOT_FOUND["lang"]))
         .replace("{{BODY}}", body)
     )
-    page = og_meta(page, NOT_FOUND["lang"])
+    page = head_preload(og_meta(page, NOT_FOUND["lang"]), NOT_FOUND["lang"])
     # 404는 자기 주소가 없다 — canonical 대신 검색 제외(2026-11-05 검토).
     page = page.replace('<link rel="canonical" href="https://rapt.kr/404.html" />',
                         '<meta name="robots" content="noindex" />')
@@ -891,6 +872,21 @@ def check_body_font() -> None:
                          "\n→ python3 scripts/subset_body_font.py → stamp_assets.py → build.py")
 
 
+def check_head_font() -> None:
+    """큰 제목의 글자가 제목 서체에 다 있는지 — 빠지면 그 글자만 다른 서체의 가짜 굵기로 선다(2026-12-30)."""
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        return
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from subset_head_font import head_chars
+    for lang, font in HEAD_FONT.items():
+        have = set(TTFont(ROOT / "assets" / "fonts" / font).getBestCmap())
+        missing = sorted(c for c in head_chars("" if lang == "ko" else lang.lower()) if ord(c) not in have)
+        if missing:
+            raise SystemExit(f"제목 서체({font})에 없는 글자: {' '.join(missing)}\n→ README의 「글을 고친 뒤」 순서대로 서체를 다시 만들 것")
+
+
 def main() -> None:
     if LAUNCHED and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", LAUNCH_DATE):
         raise SystemExit("LAUNCHED = True면 LAUNCH_DATE도 'YYYY-MM-DD'로 채울 것 — 약관·방침의 시행일이 된다")
@@ -901,6 +897,7 @@ def main() -> None:
     build_404()
     build_sitemap()
     check_body_font()
+    check_head_font()
 
 
 if __name__ == "__main__":

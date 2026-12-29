@@ -34,7 +34,7 @@
  */
 @font-face {
   font-family: "Rapt Label";
-  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=89a87e37d0") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=6bcec58ba7") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -48,7 +48,7 @@
  * --serif가 그대로 이 face를 고른다. 페이지 머리의 preload와 주소·해시가 같아야 두 번 받지 않는다. */
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=7ed303f45e") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=4066007dde") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -58,19 +58,28 @@
  * 나눔명조에는 중국 한자도 악센트가 붙은 로마자도 없다. 앱에 든 것과 같은 본명조에서 그 페이지들이 쓰는 글자만 남겼다
  * (scripts/subset_language_fonts.py). 그 말의 페이지를 열 때만 받는다. 「names」는 언어 전환의 이름 여섯 글자뿐이라 어느
  * 페이지에서나 받는다. */
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=9c1405c812") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=6cb02cad5b") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=cf5f2cf28d") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=88d5053c60") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=19e0b17854") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=e2c0225ecf") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=df2ad7dc47") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=63b901b4f6") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=0783f8545b") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=55298d5483") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=7d0a6132cb") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=a659ad7155") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=b338f46e20") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=4bec4bb0df") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* ── 큰 제목(2026-12-30) ────────────────────────────────────────────
+ * 스토어 이미지의 제목과 같은 본명조 SemiBold(scripts/subset_head_font.py). 중국어 · 스페인어는 위의 라벨 파일이 제목도 맡는다. */
+@font-face { font-family: "Rapt Head"; src: url("/assets/fonts/NotoSerifKR-heads.woff2?v=c2c0fdadaa") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Head JA"; src: url("/assets/fonts/NotoSerifJP-heads.woff2?v=06974fb294") format("woff2"); font-weight: 700; font-display: swap; }
 
 /* Rapt 웹사이트 공용 스타일
  *
  * 토큰 이름과 값은 앱의 디자인 언어를 그대로 따라온다
  * (Rapt/Rapt/Assets.xcassets/*.colorset, Rapt/Rapt/DesignTokens.swift).
  * 여기서 값을 새로 정하지 않는다 — 앱이 바뀌면 앱을 보고 여기를 맞춘다.
+ *
+ * **색만은 예외다(2026-12-30, 오너).** 스토어 이미지가 흑백으로 바뀌면서(표지 2-1 「한 줄에 검은 갓」) 사이트도 그 색을
+ * 쓴다 — 종이 #F2F1EE, 잉크 #171614. 앱의 종이(#F6F3EE)와 잉크(#2D2823)에서 누런 기를 뺀 값이다. 스토어 이미지의 색을
+ * 바꾸면 여기를 맞춘다.
  */
 
 /* ── 색 (앱 컬러셋의 sRGB 값을 16진수로) ───────────────────────────────
@@ -92,37 +101,17 @@
  * 아니다. 쓸 자리가 생기면 그때 위 값을 그대로 가져올 것.
  */
 :root {
-  --canvas: #F6F3EE;   /* RaptCanvas — 종이 */
-  --recess: #F2F0EC;   /* RaptRecess */
-  --sunken: #E9E6E2;   /* RaptSurfaceSunken — 한 단 가라앉은 면 */
-  --rule:   #DDDAD6;   /* RaptRule — 구분선 */
-  --ink:    #2D2823;   /* RaptInk — 본문 잉크 (= AccentColor) */
-  --ink-2:  #625C58;   /* RaptInk2 */
-  --ink-3:  #85807C;   /* RaptInk3 — 앱이 2026-09-30에 #96918D에서 진하게 바꿨다(2.82→3.5:1) */
+  --canvas: #F2F1EE;   /* 종이 */
+  --sunken: #E8E6E1;   /* 한 단 가라앉은 면(문서의 안내 상자) */
+  --rule:   #DAD8D3;   /* 구분선 */
+  --ink:    #171614;   /* 제목 · 선 */
+  --ink-2:  #5F5C57;   /* 본문 */
+  --ink-3:  #7F7C76;   /* 두 줄 제목의 앞줄, 작은 표기 */
   --overflow-bg:     rgba(226, 73, 71, 0.16);   /* RaptOverflowBg — 밑칠 */
-
-  /* 무대의 앱 화면(.phone) — 기기 틀 없이 화면 한 장을 종이 위에 세운다(2026-09-30
-   * 오너 선택, 마감 C). 화면의 **모양**(연속 곡선 모서리 · 옅은 안쪽 가장자리)은 이미지에
-   * 구워져 있고(앱 저장소 tools/web_frame.swift, 2026-10-11) 여기서는 그 모양을 따라
-   * 드리우는 그림자만 정한다. 예전엔 CSS가 원호 모서리에 불투명 1px 윤곽선을 그었는데
-   * "거칠고 아마추어 같다"(오너)는 지적으로 바꿨다 — 경위는 web_frame.swift 머리 주석.
-   * 앱에는 대응 컬러셋이 없다(앱 화면을 "보여줄" 때만 생기는 물건이라).
-   *
-   * 그림자는 두 겹: 바로 밑에 짧게 붙는 것과 멀리 넓게 번지는 것. 다크에서 그림자는
-   * 검정 위 검정이라 안 보이므로, 먼 쪽은 뒤에서 번지는 따뜻한 빛이 맡는다.
-   * 오프셋·번짐은 화면 폭(--w)에 곱하는 비율이다(.phone img). */
-  --shot-near:          rgba(40, 34, 28, 0.20);
-  --shot-near-y:        0.006;
-  --shot-near-blur:     0.016;
-  --shot-far:           rgba(60, 50, 40, 0.20);
-  --shot-far-y:         0.045;
-  --shot-far-blur:      0.11;
-  /* 랜딩 무대 뒤 종이 띠. 라이트는 sunken — recess는 캔버스와 너무 붙어서
-   * 의도가 아니라 얼룩처럼 보였다(시안 비교, 2026-09-28). */
-  --stage-bg:      var(--sunken);
+  --shot-edge: rgba(23, 22, 20, 0.45);          /* 앱 화면의 가장자리(.phone img) */
   /* 글자를 끌어 고를 때의 칠 — 사이트에 들어오는 유일한 바깥 색(OS 파랑)이었다. 앱도 AccentColor가
    * 잉크라 선택 칠이 잉크 계열이다(2026-11-05 검토). */
-  --selection:     rgba(45, 40, 35, 0.14);
+  --selection:     rgba(23, 22, 20, 0.13);
 
   /* 조판 */
   --measure: 680px;
@@ -162,6 +151,16 @@
    */
   --serif: "Nanum Myeongjo", AppleMyungjo, Batang, serif;
   --wordmark: "Rapt Wordmark", "Times New Roman", serif;
+  --head: "Rapt Head", var(--serif);
+  --head-track: -0.045em;   /* 스토어 이미지와 같은 자간 — 말마다 아래에서 바꾼다 */
+  /* 두 줄 제목에서 가장 긴 줄의 너비(글자 크기의 몇 배인가, 자간까지) + 여유. 좁은 화면에서는 이 줄이 한 줄에 드는
+   * 크기로 줄인다 — 말마다 크기 하나다. 제목(HEAD)을 고치면 가장 긴 줄을 보고 맞춘다. */
+  --head-fit: 9.1;
+
+  /* 페이지를 잇는 선(2026-12-30) — 굵기 · 꺾이는 둥글기 · 선에서 글까지 */
+  --line: 4px;
+  --turn: 28px;
+  --inset: 60px;
 }
 
 /* 한때 영문 페이지만 측정 폭을 560px로 좁혔다. 본문 라틴이 Bodoni였을 때
@@ -170,40 +169,33 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --canvas: #1A1713;
-    --recess: #110E0B;
-    --sunken: #221F1C;
-    --rule:   #2B2825;
-    --ink:    #CFCDC9;
-    --ink-2:  #9A9894;
-    --ink-3:  #767471;
+    --canvas: #171614;
+    --sunken: #211F1D;
+    --rule:   #2E2C29;
+    --ink:    #E4E2DD;
+    --ink-2:  #A6A39D;
+    --ink-3:  #86837D;
     --overflow-bg:     rgba(189, 65, 63, 0.22);
-    --shot-near:          rgba(0, 0, 0, 0.55);
-    --shot-near-y:        0.010;
-    --shot-near-blur:     0.030;
-    --shot-far:           rgba(210, 170, 120, 0.12);   /* 뒤에서 번지는 따뜻한 빛 */
-    --shot-far-y:         0;
-    --shot-far-blur:      0.16;
-    --stage-bg:      var(--recess);   /* 다크는 recess가 이미 캔버스보다 확실히 짙다 */
-    --selection:     rgba(207, 205, 201, 0.22);
+    --shot-edge: rgba(228, 226, 221, 0.34);
+    --selection:     rgba(228, 226, 221, 0.22);
   }
 }
 
-/* 고대비 설정을 켠 사람에게는 작은 회색 글자(ink-3: 무대 캡션·플랫폼 표기·인용 출처)를 ink-2로
+/* 고대비 설정을 켠 사람에게는 작은 회색 글자(ink-3: 화면 아래 한 줄 · 플랫폼 표기 · 인용 출처)를 ink-2로
  * 올린다. 장식으로 둔 낮은 대비는 기본 모습에서만 지킨다(2026-11-05 검토). */
 @media (prefers-contrast: more) { :root { --ink-3: var(--ink-2); } }
 
 /* 영문 문서는 680px 칼럼에서 한 줄이 약 90자로 길었다. 620px면 약 74자다(2026-11-05 검토).
  * 머리·본문·푸터가 같은 변수를 써서 가장자리가 함께 움직인다. */
-html:lang(en) { --measure: 620px; }
+html:lang(en) { --measure: 620px; --head-track: -0.03em; --head-fit: 11.3; }
 
 /* 일본어(2026-12-28) — 나눔명조에는 가나가 없다. 기기의 명조(Apple은 히라기노)로 말하고, 어절이 없는 말이라
  * 줄은 글자 사이에서 끊되 구두점 · 작은 가나가 줄 머리에 오지 않게 한다(line-break: strict). */
-:lang(ja) { --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif; }
+:lang(ja) { --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif; --head: "Rapt Head JA", var(--serif); --head-track: -0.02em; --head-fit: 10; }
 html:lang(ja) body { font-size: 16px; line-height: 1.9; word-break: normal; line-break: strict; }
-/* 일본어 첫 문장과 안내 줄은 읽점(、)에서만 줄을 바꾼다 — 390px 폭에서 「ほ / ど、」처럼 낱말 가운데서 갈렸다(2026-12-30). */
-html:lang(ja) .intro p.lede, html:lang(ja) .intro .notice { word-break: keep-all; overflow-wrap: anywhere; }
-html:lang(ja) .opening h2, html:lang(ja) .cell h2, html:lang(ja) main.doc h2 { font-family: var(--serif); }
+/* 큰 제목과 첫 문장, 안내 줄은 읽점(、)에서만 줄을 바꾼다 — 390px 폭에서 「ほ / ど、」처럼 낱말 가운데서 갈렸다(2026-12-30). */
+html:lang(ja) .hero h1, html:lang(ja) .hero .lede, html:lang(ja) .head, html:lang(ja) .hero .notice { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ja) .cell h2, html:lang(ja) main.doc h2 { font-family: var(--serif); }
 /* 문서 제목도 낱말에서만 끊는다 — 폰에서 「オープンソー / スライセンス」로 갈렸다(2026-12-30, 끊을 자리는 build.py의 <wbr>). */
 html:lang(ja) main.doc h1 { word-break: keep-all; overflow-wrap: anywhere; }
 /* 한국어 페이지 안의 일본어 줄(404, 2026-12-30) — 변수는 바뀌어도 물려받은 서체는 그대로라 다시 건다. */
@@ -211,14 +203,14 @@ main.doc [lang="ja"] { font-family: var(--serif); }
 
 /* 중국어 · 스페인어(2026-12-30) — 서체는 맨 위 @font-face. 한글(상호 · 이름)은 스페인어 파일에 함께 들어 있다.
  * 중국어는 낱말 사이가 붙은 말이라 줄은 글자 사이에서 끊되 부호가 줄 머리에 오지 않게 한다. */
-:lang(zh-Hans) { --serif: "Rapt Serif SC", "Rapt Serif ES", "Songti SC", "Noto Serif SC", SimSun, serif; }
-:lang(zh-Hant) { --serif: "Rapt Serif TC", "Rapt Serif ES", "Songti TC", "Noto Serif TC", PMingLiU, serif; }
-:lang(es) { --serif: "Rapt Serif ES", Georgia, serif; }
+:lang(zh-Hans) { --serif: "Rapt Serif SC", "Rapt Serif ES", "Songti SC", "Noto Serif SC", SimSun, serif; --head: var(--serif); --head-track: 0.01em; --head-fit: 9.3; }
+:lang(zh-Hant) { --serif: "Rapt Serif TC", "Rapt Serif ES", "Songti TC", "Noto Serif TC", PMingLiU, serif; --head: var(--serif); --head-track: 0.01em; --head-fit: 9.3; }
+:lang(es) { --serif: "Rapt Serif ES", Georgia, serif; --head: var(--serif); --head-track: -0.03em; --head-fit: 13.5; }
 html:lang(zh) body { font-size: 16px; line-height: 1.9; word-break: normal; line-break: strict; }
-html:lang(zh) .intro p.lede, html:lang(zh) .intro .notice, html:lang(zh) main.doc h1 { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(zh) .hero h1, html:lang(zh) .hero .lede, html:lang(zh) .head, html:lang(zh) .hero .notice, html:lang(zh) main.doc h1 { word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(es) { --measure: 620px; }
-html:lang(zh) .opening h2, html:lang(zh) .cell h2, html:lang(zh) main.doc h2,
-html:lang(es) .opening h2, html:lang(es) .cell h2, html:lang(es) main.doc h2 { font-family: var(--serif); }
+html:lang(zh) .cell h2, html:lang(zh) main.doc h2,
+html:lang(es) .cell h2, html:lang(es) main.doc h2 { font-family: var(--serif); }
 main.doc [lang|="zh"], main.doc [lang="es"] { font-family: var(--serif); }
 
 * { box-sizing: border-box; }
@@ -301,8 +293,6 @@ a { color: inherit; }
  * **둘 다 적고 현재 언어를 잉크로** 둔다. 앱이 상태를 색이 아니라 형태·농도로
  * 말하는 것과 같은 방식이고, 클릭할 수 있는 쪽이 어디인지도 분명해진다.
  *
- * margin-left:auto 로 오른쪽에 붙인다 — 랜딩에는 워드마크가 없어서(히어로에 큰
- * 워드마크가 있다) space-between으로는 왼쪽에 붙어버린다.
  */
 .site-header .lang {
   margin: 0 -8px 0 auto;        /* 링크의 좌우 여백 8px만큼 — 글자 오른끝을 단 오른끝에 맞춘다 */
@@ -353,7 +343,7 @@ a { color: inherit; }
 /* 푸터 구분선은 **글자 폭에만** 긋는다(2026-09-30). 예전엔 border-top이라 좌우
  * 여백(--gutter)까지 뻗어서, 바로 위 본문 절의 구분선보다 양쪽으로 24px씩 길었다 —
  * 같은 페이지에서 선의 시작점이 둘이었다. 여백 안쪽 블록으로 그으면 본문 구분선·
- * 랜딩 설명 격자와 가장자리가 맞는다. */
+ * 첫 화면의 선과 가장자리가 맞는다. */
 .site-footer::before {
   content: "";
   display: block;
@@ -364,7 +354,7 @@ a { color: inherit; }
 /* 푸터 링크는 ink-3(2.82:1)이라 AA(4.5:1)에 못 미쳤다. 앱이 2026-09-19에
  * "못 읽는 색은 쓰지 않는다"를 기준으로 삼고 경고 잉크를 4.70:1로 눌러
  * 만든 것과 같은 기준을 여기에도 적용한다 — ink-2는 5.95:1.
- * 누를 수 있는 것과 장식성 라벨(.cell h2, .intro .platforms)을 가르는
+ * 누를 수 있는 것과 장식성 라벨(.hero .platforms)을 가르는
  * 선이기도 하다: 저쪽은 조용한 채로 둔다. */
 .site-footer a {
   text-decoration: none;
@@ -402,57 +392,91 @@ a { color: inherit; }
  * (2026-09-23). 이메일과 사업자 정보 뒤에 놓여 있어서 페이지에서 가장 마지막에
  * 보이는 자리였다. */
 
-/* ── 랜딩 ─────────────────────────────────────────────────────────── */
-/*
- * 2026-09-28 재설계 — 페이지 전체가 **가운데 축 하나**로 대칭이다.
+/* ── 첫 화면(랜딩) ─────────────────────────────────────────────────────
  *
- *   머리(워드마크·리드·배지) → 무대(앱 화면 다섯 장) → 설명(2×2) → 맺음
+ * 2026-12-30 재설계 — 스토어 이미지의 새 표지(2-1 「한 줄에 검은 갓」)와 한 벌이다.
  *
- * 그 전에는 문서 페이지와 같은 왼쪽 정렬 680px 칼럼이었고, 화면을 기능 설명마다
- * 끼워 넣었다. 넓은 화면에서 칼럼 오른쪽이 스크롤 내내 비어 휑했다(오너 지적) —
- * 화면이 글 칼럼의 곁다리인 한 어디에 끼워도 같은 문제가 났다(네 가지 배치를
- * 같은 폭에서 비교했다). 그래서 화면을 첫 화면의 주인공으로 올리고 축을
- * 가운데로 옮겼다. 문서 페이지(약관 등)는 여전히 왼쪽 정렬 칼럼이다 — 읽는
- * 페이지와 보여주는 페이지의 조형이 다른 게 맞다.
+ * 페이지를 잇는 **선 하나**: 스탠드의 갓을 매단 선이 왼쪽 여백을 따라 내려가, 맨 끝에서 꺾여 책 한 쪽의 테두리를
+ * 그리고 끝난다. 갓과 목은 .lamp(그림), 내려가는 선과 꺾임은 .desk::before, 테두리는 .page가 그리고 셋의 굵기는
+ * --line 하나를 쓴다. 그림자 · 배경 띠 · 색은 쓰지 않는다(검은 갓이 하나뿐인 면이다).
+ * 전부 왼쪽 맞춤이다 — 글은 선에서 --inset만큼 떨어진 한 줄에 서고, 화면은 오른쪽 끝에 맞는다.
  */
 
 body.landing .site-header,
-body.landing .site-footer { max-width: var(--wide); }
+body.landing .site-footer,
+.desk,
+.closing { max-width: var(--wide); }
 
-/* ── 머리 ── */
-.intro {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 72px var(--gutter) 0;
-  text-align: center;
+.desk {
+  position: relative;
+  margin: 56px auto 0;
+  /* 오른쪽 여백은 --gutter, 왼쪽은 그 안에 선이 서므로 선 자리만큼 더 들인다 */
+  padding: 0 var(--gutter) 0 calc(var(--gutter) + var(--inset));
 }
 
-.intro h1 {
-  margin: 0 0 30px;
-  font-weight: 400;
-}
-
-.intro .wordmark {
+/* 갓과 목. 그림의 좌표(viewBox 340×228, 선 4)를 그대로 쓰므로 크기는 이 폭 하나로만 바꾼다 —
+ * 340px이면 선이 4px, 255px이면 3px이다. */
+.lamp {
   display: block;
-  font-size: 88px;
-  line-height: 1;
+  width: 340px;
+  height: auto;
+  margin-left: calc(var(--inset) * -1);
+}
+.lamp .stem { fill: none; stroke: var(--ink); stroke-width: 4; }
+.lamp .shade { fill: var(--ink); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+
+.desk::before {
+  content: "";
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 114px;                   /* 목의 반원이 끝나는 높이 */
+  bottom: 0;
+  border: solid var(--ink);
+  border-width: 0 0 var(--line) var(--line);
+  border-bottom-left-radius: var(--turn);
+  pointer-events: none;
 }
 
-.intro p.lede {
-  font-family: var(--serif);
-  font-size: 20px;
-  line-height: 1.9;
-  color: var(--ink-2);
-  margin: 0 0 30px;
+.hero h1, .head {
+  font-family: var(--head);
+  font-weight: 700;             /* 파일은 SemiBold — @font-face에 700으로 적어 두었다 */
+  letter-spacing: var(--head-track);
+  color: var(--ink);
   text-wrap: balance;
 }
+.phrase { display: block; }     /* 원고의 한 줄 = 한 구절 */
 
-/* 출시 상태 배지. 채움 없는 잉크 테두리 — 앱의 "상태는 색이 아니라
- * 형태로 말한다"(빈 원 / 꽉 찬 원)를 그대로 따른 것. */
+/* ── 제목과 쓰는 화면 ── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  column-gap: 64px;
+  margin-top: -228px;           /* 화면이 갓과 같은 높이에서 시작한다(갓은 왼쪽 칸 위에 있다) */
+}
+.intro { padding-top: 288px; }
+
+.hero h1 {
+  margin: 0;
+  font-size: 84px;
+  line-height: 1.18;
+}
+html:lang(es) .hero h1 { font-size: 72px; }
+
+.hero .lede {
+  margin: 22px 0 0;
+  font-size: 22px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.hero .about { margin: 26px 0 32px; }
+.hero .about p { margin: 0; color: var(--ink-2); text-wrap: balance; }
+
+/* 출시 상태 배지. 채움 없는 잉크 테두리 — 앱의 "상태는 색이 아니라 형태로 말한다"를 그대로 따른 것. */
 .status {
   display: inline-block;
   font-size: 12px;              /* RaptType.uiLabel */
-  font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--ink-3);
   border: 1px solid var(--ink-3);
@@ -461,211 +485,115 @@ body.landing .site-footer { max-width: var(--wide); }
   line-height: 1.5;
 }
 
-/* 출시 뒤 — Apple 공식 App Store 배지(build.py store_badge, 2026-11-05 검토 A6).
- * 그 전 판은 이 캡슐을 잉크로 채우고 배지 문구를 직접 적었다 — Apple 가이드라인은 공식
- * 아트워크만 허용한다. 아트워크에는 손대지 않는다: hover에도 그대로 두고, 키보드 초점
- * 테두리는 전역 :focus-visible이 배지 바깥에 그린다(모서리는 배지를 따라 둥글게).
- * 높이 44px(가이드라인 최소 40px). 다크에서도 검은 배지다(build.py BADGE_ART 주석). */
+/* 출시 뒤 — Apple 공식 App Store 배지(build.py store_badge, 2026-11-05 검토 A6). Apple 가이드라인은 공식 아트워크만
+ * 허용한다. 아트워크에는 손대지 않는다: hover에도 그대로 두고, 키보드 초점 테두리는 전역 :focus-visible이 배지 바깥에
+ * 그린다. 높이 44px(가이드라인 최소 40px). 다크에서도 검은 배지다(build.py BADGE_ART 주석). */
 .store-badge {
   display: inline-block;
   vertical-align: top;
   border-radius: 9px;
 }
-
 .store-badge img { display: block; width: auto; height: 44px; }
 
-/* 플랫폼 표기 — 배지 밑의 조용한 라벨. 맺음 맨 끝에 있다가, 받기 전에 무엇에서 되는지가
- * 먼저 보이게 올라왔다(2026-11-05 검토 A6). 간격 14px은 배지 둘레에 높이의 1/4(11px)
- * 이상 빈 자리를 두라는 Apple 가이드라인을 넘긴 값이다. */
-.intro .platforms {
+/* 플랫폼 표기 — 배지 밑의 조용한 라벨. 간격 14px은 배지 둘레에 높이의 1/4(11px) 이상 빈 자리를 두라는 Apple
+ * 가이드라인을 넘긴 값이다. */
+.hero .platforms {
   margin: 14px 0 0;
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--ink-3);
 }
 
-/* 그 언어의 앱이 아직 없다는 안내(2026-12-29, 일본어판 — 앱보다 웹을 먼저 연다). 받기 전에 읽혀야 하니
- * 플랫폼 표기보다 한 톤 짙고, 배지보다 눈에 띄지는 않게 한다. */
-.intro .notice {
+/* 그 언어의 앱이 아직 없다는 안내. 받기 전에 읽혀야 하니 플랫폼 표기보다 한 톤 짙게 둔다. */
+.hero .notice {
   max-width: 34em;
-  margin: 22px auto 0;
+  margin: 18px 0 0;
   font-size: 13px;
   line-height: 1.8;
   color: var(--ink-2);
-  text-wrap: pretty;
 }
 
-/* ── 무대 ──
- * 화면 다섯 장이 가로로, 좌우대칭으로 선다. 가운데가 가장 크고 바깥으로 갈수록
- * 작아지며(0.88 · 0.77), 아랫단을 맞춰 한 줄에 선 모양이 완만한 피라미드가 된다.
- * 뒤에 한 톤 짙은 종이 띠를 깔아, 책상 위에 원고를 세운 것처럼 공간을 준다.
- *
- * 그림자는 화면 폭(--w)에 비례시킨다 — 크기가 다른 다섯 장이 같은 물건으로 보이려면
- * 번짐이 같은 **비율**이어야 한다. 모서리·가장자리는 이미지에 구워져 있어 크기를 따라
- * 저절로 같이 줄고 는다. */
-.stage {
-  position: relative;
-  isolation: isolate;           /* 아래 ::before의 z-index를 이 안에 가둔다 */
-  margin-top: 76px;
-  padding-bottom: 64px;
-}
-
-.stage::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 46%;
-  bottom: 0;
-  background: var(--stage-bg);
-  z-index: -1;
-}
-
-.spread {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-
+/* ── 앱 화면 ──
+ * 기기 틀 없이 화면 한 장을 세운다(2026-09-30 오너 선택). 둥근 모서리는 이미지에 구워져 있어(앱 저장소
+ * tools/web_frame.swift) 투명 모서리를 따라 가는 선만 두른다 — 그림자로 띄우지 않는다. */
 .phone {
-  flex: 0 0 auto;
-  width: var(--w);
+  width: 300px;
+  max-width: 100%;
   margin: 0;
 }
-
-.phone picture {
-  display: block;
-}
-
-/* 모양(연속 곡선 모서리 · 옅은 안쪽 가장자리)은 이미지에 구워져 있다 — :root의 무대 주석.
- * 그래서 border-radius·box-shadow가 아니라 drop-shadow로, 이미지의 투명 모서리를 따라 드리운다. */
+.phone picture { display: block; }
 .phone img {
   display: block;
   width: 100%;
   height: auto;
-  filter:
-    drop-shadow(0 calc(var(--w) * var(--shot-near-y)) calc(var(--w) * var(--shot-near-blur)) var(--shot-near))
-    drop-shadow(0 calc(var(--w) * var(--shot-far-y)) calc(var(--w) * var(--shot-far-blur)) var(--shot-far));
+  filter: drop-shadow(0 0 0.5px var(--shot-edge)) drop-shadow(0 0 0.5px var(--shot-edge));
 }
-
-/* 가운데 화면(작성 모드)은 글 끝까지 내려 찍은 컷이라 맨 윗줄이 글자 중간에서 잘린다 —
- * 화면 위 2.2%까지 종이색으로 덮고 5.5%에서 걷는다(2026-10-07, 앱 완성도 점검 21).
- * 처음엔 여기서 picture::after로 얹었는데, 모양이 이미지로 옮겨 가면서 덮개도 같은 곡선으로
- * 이미지 안에 굽는다(앱 저장소 tools/web_assets.py의 HERO, 2026-10-11). */
-
-/* 다이내믹 아일랜드는 그리지 않는다. 가운데 한 장("몰입을 위한 UI")에만 얹었다가
- * 어색해서 걷어냈다(오너, 2026-10-01) — 기기 틀 없는 화면에 아일랜드만 떠 있었다.
- * 그 컷도 다시 글 끝까지 내려 찍어, 화면 맨 위까지 편집기로 차 있다. */
-
 .phone figcaption {
-  margin-top: 20px;
-  text-align: center;
+  margin-top: 18px;
   font-size: 13px;
-  letter-spacing: 0.02em;
+  line-height: 1.6;
   color: var(--ink-3);
-}
-
-.phone.center figcaption { color: var(--ink-2); }
-
-/* 크기 비율은 넓은 화면 조건 안에 둔다 — 밖에 두면 뒤에 오는 이 규칙이
- * 좁은 화면의 64vw를 덮어써서, 모바일에서 다섯 장이 95px로 욱여들었다(시안에서 실제로). */
-@media (min-width: 900px) {
-  .spread {
-    --u: min(19vw, 300px);      /* 가운데 한 장의 폭. build.py PHONE_SIZES와 맞출 것 */
-    gap: calc(var(--u) * 0.10);
-  }
-  .phone.center { --w: var(--u); }
-  .phone.inner  { --w: calc(var(--u) * 0.88); }
-  .phone.outer  { --w: calc(var(--u) * 0.77); }
-}
-
-/* ── 서문 ── (2026-10-10)
- * 무대와 격자 사이, 페이지의 가운데 축 위. 아래 여섯 칸이 "무엇을 하는가"라면
- * 여기는 이 도구가 **왜 이렇게 생겼는가**(몰입을 위해 기능을 덜어냈다)를 말한다.
- * 맺음과 같은 목소리(명조 19px · ink-2)로 두어 페이지의 처음과 끝이 같은 목소리로
- * 말하게 하고, 라벨은 격자 칸 라벨(.cell h2)과 같은 서체·크기·잉크를 써서
- * 이것도 설명의 한 절임을 드러낸다. */
-.opening {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 104px var(--gutter) 0;
   text-align: center;
 }
 
-.opening h2 {
-  font-family: "Rapt Label", var(--serif);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  margin: 0 0 18px;
+/* ── 기능 ── 두 줄 제목과 화면 한 장 */
+.feature, .finale {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  column-gap: 64px;
+  align-items: center;
+  margin-top: 144px;
 }
-
-.opening p {
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.9;
+.head {
+  margin: 0;
+  font-size: min(44px, 528px / var(--head-fit));   /* 글 칸 528px(책 한 쪽 옆) */
+  line-height: 1.3;
+}
+.head span { display: block; }
+.head .far { color: var(--ink-3); }
+.say p {
+  max-width: 27em;
+  margin: 24px 0 0;
+  line-height: 1.9;             /* "말하는 자리" 행간 */
   color: var(--ink-2);
-  margin: 0 0 12px;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
-.opening p:last-child { margin-bottom: 0; }
-
-/* 원고의 한 줄이 한 구절이다(build.py details_html) — 화면 폭과 상관없이 구절마다 줄을
- * 바꾼다. 처음엔 좁은 화면에서 이어 흘리고 균형 줄바꿈에 맡겼는데, 360·390px에서
- * 「물러나고, 지금 / 쓰는」처럼 구절 한가운데서 갈렸다(2026-10-11). 가장 긴 구절도
- * 360px 폭에 한 줄로 든다. */
-.opening .phrase { display: block; }
-
-/* ── 설명 ──
- * 2×2 격자. 칸마다 AboutView의 문법(구분선 → 라벨 → 본문)을 지킨다 — 한 칼럼
- * 목록일 때 쓰던 문법을 칸 단위로 옮겨온 것이다. */
-.details {
-  max-width: var(--wide);
-  margin: 0 auto;
-  padding: 104px var(--gutter) 0;
+/* ── 작은 기능 ── */
+.cells {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 80px;
+  gap: 56px 64px;
+  margin-top: 144px;
 }
 
-.cell {
-  border-top: 1px solid var(--rule);
-  padding: 32px 0 56px;
-}
-
-/* 섹션 라벨의 크기와 잉크 — 앱은 12pt · ink-3인데 웹은 13px · ink다.
- *
- * "작은 라벨"이라는 성격은 그대로 두되(그게 이 제품의 문법이다) 잘 안 보인다는
- * 지적을 반영한 값이다(오너, 2026-09-23). 웹에서는 이 라벨이 **유일한 섹션
- * 제목**이라, 안 읽히면 뼈대가 통째로 흐려진다. 그래서 크기는 한 칸(12 → 13),
- * 잉크는 본문보다 **진하게**(ink) — 본문이 ink-2이므로 작아도 먼저 눈에 걸린다. */
+/* 라벨은 문서의 절 제목(main.doc h2)과 같은 크기 · 잉크다 — 작지만 본문보다 진하다(오너, 2026-09-23). */
 .cell h2 {
   font-family: "Rapt Label", var(--serif);
   font-size: 13px;
   font-weight: 700;             /* 진짜 볼드 — @font-face "Rapt Label" 참고 */
   letter-spacing: 0.04em;
   color: var(--ink);
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
-
 .cell p {
-  line-height: 1.9;             /* "말하는 자리" 행간 */
+  line-height: 1.9;
   color: var(--ink-2);
-  margin: 0 0 16px;
+  margin: 0;
   text-wrap: pretty;
 }
 
-.cell p:last-child { margin-bottom: 0; }
+/* ── 책 한 쪽 ── 선이 여기서 끝난다. 카드의 아랫변이 .desk의 바닥(= 선의 가로 토막)과 겹친다. */
+.finale { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 44px; }
+.finale .say { padding-bottom: 72px; }
+.page {
+  margin: 0;
+  align-self: end;              /* 글이 카드보다 길어도 카드의 아랫변은 선 위에 선다 */
+  border: var(--line) solid var(--ink);
+}
+.page img { display: block; width: 100%; height: auto; }
 
-/* 500자 초과 강조 — 앱에 남아 있는 단 하나의 색. 여기서는 그 처리를
- * 문장 안에서 그대로 보여준다.
- *
- * 테두리(box-shadow)가 있었는데 걷어냈다: 앱에서 초과분은 **글자 뒤에 까는
- * 밑칠 하나**이고 테두리가 없다. 웹에만 있던 1px 붉은 실선은 앱이 2026-09-19에
- * "테두리로 쓴 곳이 0"이라며 삭제한 컬러셋을 참조하던 것이라, 앱에 없는
- * 조형이 웹에만 있는 상태였다. 실선이 빠지니 문장도 조용해진다. */
+/* 500자 초과 강조 — 앱에 남아 있는 단 하나의 색. 테두리 없이 글자 뒤에 까는 밑칠 하나다. */
 mark.overflow {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -675,115 +603,76 @@ mark.overflow {
   padding: 0 2px;
 }
 
-/* ── 맺음 ── 페이지에서 유일하게 기능이 아니라 쓰는 방식을 말하는 자리 */
+/* ── 맺음 ── 선이 끝난 아래, 기능이 아니라 쓰는 방식을 말하는 자리 */
 .closing {
-  max-width: 640px;
   margin: 0 auto;
-  padding: 48px var(--gutter) 112px;
-  text-align: center;
+  padding: 104px var(--gutter) 112px calc(var(--gutter) + var(--inset));
 }
-
-.closing p {
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.9;
-  color: var(--ink-2);
-  margin: 0 0 24px;
-  text-wrap: balance;
-}
-
-/* 맺음 인용 — 리드와 같은 목소리(명조 19px · ink-2)로 두고, 출처만 한 단 물린다.
- * 인용 부호를 문장에 직접 둔다: 명조에는 이탤릭이 없어서 "인용임"을 모양으로
- * 드러낼 다른 방법이 없다. */
-.epigraph { margin: 0 0 44px; }
+.epigraph { margin: 0 0 40px; }
 .epigraph blockquote { margin: 0; }
-.epigraph blockquote p { margin: 0; }
+.epigraph blockquote p {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.9;
+  color: var(--ink);
+  text-indent: -0.42em;         /* 여는 따옴표를 글 줄 밖으로 — 따옴표가 아니라 글자가 줄에 맞는다 */
+}
 .epigraph figcaption {
   margin-top: 14px;
   font-size: 13px;
   letter-spacing: 0.02em;
   color: var(--ink-3);
 }
+html:lang(ja) .epigraph blockquote p, html:lang(zh) .epigraph blockquote p { text-indent: -1em; }
 
-/* 맺음의 받기 링크(출시 뒤, build.py build_landing) — 배지는 한 화면에 하나라
- * (Apple 가이드라인) 문서 본문 링크와 같은 밑줄 글로 둔다. */
-.closing p.get {
+/* 맺음의 받기 링크(build.py build_landing) — 배지는 한 화면에 하나라(Apple 가이드라인) 밑줄 글로 둔다. */
+.closing .get {
   font-size: 15px;
   line-height: 1.5;
   margin: 0;
 }
-
-.closing p.get a {
+.closing .get a {
   color: var(--ink);
   text-decoration-color: var(--ink-2);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: text-decoration-color 0.16s ease-in-out;   /* RaptMotion.dim */
 }
+.closing .get a:hover { text-decoration-color: var(--ink); }
 
-.closing p.get a:hover { text-decoration-color: var(--ink); }
-
-/* ── 좁은 화면 ──
- * 무대는 가로로 넘기는 띠가 된다. 가운데(읽기) 화면이 먼저 서고, 오른쪽에 다음
- * 장이 비쳐 넘길 수 있다는 게 보인다. 설명은 한 줄로 쌓인다. */
-@media (max-width: 899px) {
-  .intro { padding-top: 48px; }
-  .intro .wordmark { font-size: 60px; }
-  .intro p.lede { font-size: 18px; }
-
-  /* 가로 스크롤 상자는 세로로 넘치는 것도 잘라낸다 — overflow-x가 auto면 y도 auto로
-   * 계산된다(CSS 명세). 화면 윗변 바깥에 그려지는 가장자리 선·그림자·다크의 빛이
-   * 상자 윗변에서 칼같이 잘려, 화면 윗부분이 잘린 것처럼 보였다(오너 지적,
-   * 2026-09-30). 상자 안에 그만큼 여유를 두고 무대의 여백에서 같은 만큼 빼서,
-   * 화면이 서는 자리는 그대로 둔다.
-   *
-   * 여유는 화면 폭(.phone의 64vw)의 20%다. 처음엔 12%로 뒀는데 다크의 빛이 여전히
-   * 상자 윗변에서 잘려, 모서리마다 네모나게 잘린 배경으로 보였다(오너 지적,
-   * 2026-10-01). 시뮬레이터 Safari 실측: 잘린 자리에서 빛이 바탕보다 RGB 합 5 밝았다.
-   * 빛(번짐 0.16w, 퍼짐 0.009w)은 가우스 꼬리라 번짐 반경보다 멀리 가서, 합이
-   * 0.5 밑으로 떨어지려면 0.2w가 필요하다. 아래도 같은 이유로 캡션 밑에 여유를
-   * 두고, 무대의 아래 여백(40px)을 상자 안으로 옮긴다. */
-  .stage { --strip: 64vw; margin-top: max(0px, calc(56px - var(--strip) * 0.2)); padding-bottom: 0; }
-  .stage::before { top: 52%; }
-  .spread {
-    justify-content: flex-start;
-    gap: 16px;
-    padding: calc(var(--strip) * 0.2) var(--gutter) max(44px, calc(var(--strip) * 0.2 - 40px));
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 var(--gutter);
-    scrollbar-width: none;
-  }
-  .spread::-webkit-scrollbar { display: none; }
-  .phone { --w: var(--strip); scroll-snap-align: start; }
-  .phone.center { order: -1; }
-
-  /* 폰에서는 서문도 왼쪽 정렬 — 한 칼럼에서 가운데 정렬 서문 바로 밑에 왼쪽 정렬 칸이 오면
-   * 읽는 축이 한 번 흔들렸다(오너, 2026-10-11). 머리와 맺음 인용은 가운데 그대로다. */
-  .opening { padding-top: 72px; text-align: left; }
-  .opening p { font-size: 18px; }
-  .closing p { font-size: 18px; }
-  .details { grid-template-columns: 1fr; padding-top: 72px; }
+/* ── 태블릿 폭 ── */
+@media (max-width: 1039px) {
+  :root { --inset: 44px; }
+  .hero, .feature { column-gap: 40px; grid-template-columns: minmax(0, 1fr) 264px; }
+  .hero h1 { font-size: 68px; }
+  html:lang(es) .hero h1 { font-size: 54px; }
+  .head { font-size: min(36px, calc((100vw - 400px) / var(--head-fit))); }   /* 양쪽 여백 · 선 · 화면을 뺀 나머지 */
+  .finale { grid-template-columns: minmax(0, 1fr) 264px; column-gap: 40px; }
+  .cells { gap: 48px 40px; }
 }
 
-/* 태블릿 폭(600~899px) — 띠의 화면이 64vw면 820px에서 525px로 실물 폰보다 커지고 900px에서
- * 3.4배 뛰었다. 서문(640px 상자)과 설명 격자(전체 폭)의 시작선도 갈렸다(2026-11-05 검토).
- * 화면 폭을 바꾸면 build.py의 PHONE_SIZES도 같이 고친다. */
-@media (min-width: 600px) and (max-width: 899px) {
-  .stage { --strip: 320px; }
-  .details, body.landing .site-footer { max-width: 640px; }
-}
-
-/* 작은 폰(380px 이하) — 375px에서 인용 첫 마디가 1px 모자라 구절 한가운데서 갈렸다(2026-11-05). */
-@media (max-width: 380px) {
-  .opening p, .closing p { font-size: 17px; }
-}
-
-/* 폰 다크의 무대 빛 — drop-shadow의 번짐 값은 반경이 아니라 표준편차(σ)라, 위의 0.2w 여유가
- * σ=0.16w의 1.25σ밖에 안 돼 빛의 약 10%가 띠 윗변에서 직선으로 끊겼다(10-01 지적이 남아 있었다).
- * 폰 다크에서만 번짐을 0.08w로 줄이면 Chrome과 iPhone Safari 모두 계단이 사라진다(2026-11-05 실측). */
-@media (max-width: 899px) and (prefers-color-scheme: dark) {
-  :root { --shot-far-blur: 0.08; }
+/* ── 폰 폭 ── 글 아래에 화면이 온다. 선은 그대로 왼쪽 여백을 따라간다. */
+@media (max-width: 760px) {
+  :root { --line: 3px; --turn: 20px; --inset: 30px; }
+  .desk { margin-top: 36px; }
+  .desk::before { top: 85.5px; }
+  .lamp { width: 255px; }
+  .hero { display: block; margin-top: 0; }
+  .intro { padding-top: 44px; }
+  .hero h1, html:lang(es) .hero h1 { font-size: clamp(50px, 16.4vw, 72px); }
+  html:lang(es) .hero h1 { font-size: clamp(42px, 13.2vw, 64px); }
+  .hero .lede { margin-top: 18px; font-size: 18px; }
+  .hero .about { margin: 18px 0 28px; }
+  .hero .phone { margin-top: 64px; }
+  .feature, .finale { display: block; margin-top: 104px; }
+  .head { font-size: min(38px, calc((100vw - 80px) / var(--head-fit))); }
+  .say p { margin-top: 18px; }
+  .feature .phone { margin-top: 36px; }
+  .phone figcaption { text-align: left; }
+  .cells { grid-template-columns: 1fr; gap: 40px; margin-top: 104px; }
+  .finale .say { padding-bottom: 40px; }
+  .closing { padding-top: 72px; padding-bottom: 88px; }
+  .epigraph blockquote p { font-size: 18px; }
 }
 
 /* ── 법률 문서 ───────────────────────────────────────────────────── */
@@ -797,9 +686,10 @@ main.doc {
 /* 한글 제목은 마지막 한 글자만 다음 줄로 떨어지기 쉽다(조사가 붙어 어절이
  * 길어지는 탓). balance는 줄을 고르게 나눠 그 외톨이를 없앤다. */
 main.doc h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 32px;
+  font-family: var(--head);     /* 첫 화면의 제목과 같은 서체(2026-12-30) */
+  font-weight: 700;
+  letter-spacing: var(--head-track);
+  font-size: 34px;
   line-height: 1.4;
   margin: 8px 0 32px;
   text-wrap: balance;
@@ -818,7 +708,7 @@ main.doc h1 {
  * 사이에 선이 없었다. */
 main.doc h2 {
   font-family: "Rapt Label", var(--serif);
-  font-size: 13px;              /* 랜딩 .cell h2 의 크기·잉크 주석 참고 */
+  font-size: 13px;              /* 랜딩의 .cell h2와 같다 */
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.6;
@@ -915,7 +805,6 @@ main.doc blockquote.note + p { margin-top: 24px; }
   /* 언어가 여섯이 되면서(2026-12-30) 폰에서는 워드마크 옆 한 줄에 들지 않는다 — 이름들을 워드마크 아래 줄로 내린다. */
   .site-header { flex-wrap: wrap; row-gap: 14px; }
   .site-header .lang { flex: 1 0 100%; margin: 0 -6px; display: flex; flex-wrap: wrap; row-gap: 4px; overflow: hidden; }
-  .site-header .lang:only-child { justify-content: center; }
   /* 여백 5px이면 360px 폰까지 여섯이 한 줄에 든다. 더 좁아 꺾이면 1px 당겨 둔 금이 줄 앞에서 잘려, 새 줄이 금으로 시작하지 않는다. */
   .site-header .lang a, .site-header .lang .lang-on { padding: 2px 5px; margin-left: -1px; white-space: nowrap; }
 }

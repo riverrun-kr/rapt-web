@@ -32,6 +32,8 @@ FONT_ASSETS = [
     "/assets/fonts/NotoSerifSC-site.woff2", "/assets/fonts/NotoSerifSC-labels.woff2", "/assets/fonts/NotoSerifSC-names.woff2",
     "/assets/fonts/NotoSerifTC-site.woff2", "/assets/fonts/NotoSerifTC-labels.woff2",
     "/assets/fonts/NotoSerifKR-site.woff2", "/assets/fonts/NotoSerifKR-labels.woff2",
+    # 큰 제목(subset_head_font.py)
+    "/assets/fonts/NotoSerifKR-heads.woff2", "/assets/fonts/NotoSerifJP-heads.woff2",
 ]
 FONT_HOSTS = ["assets/site.css"]
 

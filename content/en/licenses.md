@@ -26,7 +26,7 @@ Copyright 2017–2024 Adobe.
 **IBM Plex Mono** — numbers on the sync screen and image pages.
 Copyright 2017 IBM Corp.
 
-This website serves some of them directly: **Bodoni Moda** (the wordmark), **Nanum Myeongjo** (body text and section labels), and **Noto Serif** (the Chinese and Spanish pages). The full license text sits beside each font file — [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
+This website serves some of them directly: **Bodoni Moda** (the wordmark), **Nanum Myeongjo** (body text and section labels), and **Noto Serif** (headings, and the Chinese and Spanish pages). The full license text sits beside each font file — [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
 
 ## Spelling
 

@@ -26,7 +26,7 @@ Copyright 2017–2024 Adobe.
 **IBM Plex Mono**: 同期画面と画像のページ番号の数字。
 Copyright 2017 IBM Corp.
 
-日本語の文章は、デバイスに入っているヒラギノ明朝で表示します。このウェブサイトでは**Bodoni Moda**（ワードマーク）、**Nanum Myeongjo**（韓国語と英語のページ）、**Noto Serif**（中国語とスペイン語のページ）を使用しています。ライセンスの原文: [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
+日本語の文章は、デバイスに入っているヒラギノ明朝で表示します。このウェブサイトでは**Bodoni Moda**（ワードマーク）、**Nanum Myeongjo**（韓国語と英語のページ）、**Noto Serif**（大きな見出しと、中国語・スペイン語のページ）を使用しています。ライセンスの原文: [Bodoni Moda](/assets/fonts/OFL.txt) · [Nanum Myeongjo](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
 
 ## 校正
 

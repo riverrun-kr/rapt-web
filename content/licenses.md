@@ -24,7 +24,7 @@ Copyright 2017–2024 Adobe.
 **IBM Plex Mono** — 동기화 화면과 이미지 쪽 번호의 숫자.
 Copyright 2017 IBM Corp.
 
-이 웹사이트도 그중 **Bodoni Moda**(워드마크)와 **나눔명조**(본문과 소제목)를 쓰고, 중국어와 스페인어 페이지에는 **Noto Serif**를 씁니다. 라이선스 원문: [Bodoni Moda](/assets/fonts/OFL.txt) · [나눔명조](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
+이 웹사이트도 그중 **Bodoni Moda**(워드마크)와 **나눔명조**(본문과 소제목)를 쓰고, 큰 제목과 중국어 · 스페인어 페이지에는 **Noto Serif**를 씁니다. 라이선스 원문: [Bodoni Moda](/assets/fonts/OFL.txt) · [나눔명조](/assets/fonts/OFL-NanumMyeongjo.txt) · [Noto Serif](/assets/fonts/OFL-NotoSerifCJK.txt)
 
 ## 교정
 
