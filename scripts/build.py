@@ -379,7 +379,7 @@ STORE_URLS = {"ko": APP_STORE_URL.replace("/app/", "/kr/app/"), "en": APP_STORE_
 # LAUNCHED가 True인데 비어 있으면 빌드가 멈춘다.
 LAUNCH_DATE = "2026-11-06"
 # 약관 · 방침의 이번 판을 게시하는 날(apply_dates). 게시하는 그날 채운다.
-POSTED = ""
+POSTED = "2026-12-30"
 
 # ── 랜딩 ─────────────────────────────────────────────────────────
 #

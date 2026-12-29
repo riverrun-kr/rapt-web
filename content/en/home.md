@@ -45,13 +45,17 @@ Check spelling right where you finish writing, title included, and accept sugges
 
 Listen reads your draft aloud, so you can hear the sentences your eyes skipped over.
 
+## Save as Image
+
+CAPTION: Like a page from a book
+
+SHOT: en-image | Save as Image — a selected line set like a page from a book, with style, background and size to choose below
+
+Turn your writing into a beautiful image, set like a page from a book. Save the whole draft, or just the lines you love. Short lines are set in large type, and longer drafts are split between paragraphs or sentences into several images.
+
 ## Export
 
-CAPTION: Anywhere it needs to go
-
-SHOT: en-export | Export — choose Copy, Save as Image, Send to Another App or Save as File
-
-Copy a finished draft, send it to another app, or save it as a file. You can also save the whole draft, or just the lines you select, as an image that looks like a page from a book.
+Copy a finished draft, send it to another app, or save it as a file.
 
 ## iPhone, iPad and Mac
 
