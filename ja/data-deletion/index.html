@@ -29,9 +29,9 @@
 <link rel="icon" href="/assets/favicon-32.png?v=58ad18c546" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png?v=3f5dd816bf" />
 <link rel="manifest" href="/manifest.json" />
-<link rel="preload" href="/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=71248b1293" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=127e7dc8e8" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/BodoniModa11pt-Medium-latin.woff2?v=e632832146" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/site.min.css?v=5bfc67c168" />
+<link rel="stylesheet" href="/assets/site.min.css?v=42ec322d59" />
 </head>
 <body>
 <header class="site-header">
@@ -40,16 +40,16 @@
 </header>
 <main class="doc">
 <h1>データの削除</h1>
-<blockquote class="note"><p>Raptの利用中に保存されたデータを削除する方法を、一か所にまとめました。何がどこに保存されるかは、<a href="/ja/privacy/">プライバシーポリシー</a>に記載しています。</p></blockquote>
+<blockquote class="note"><p>Raptの利用中に保存されたデータを削除する方法を、一か所にまとめました。何がどこに保存されるかは、<a href="/ja/privacy/">プライバシーポリシー</a>に記載しています。</p><p>この文書は韓国語版を日本語に訳したものです。内容に違いがある場合は、<a href="/data-deletion/">韓国語版</a>が優先します。</p></blockquote>
 <h2>はじめに、運営者が持っているもの</h2>
 <p>Raptには会員登録もログインもなく、文章を保管する運営者のサーバーもありません。アプリの利用中に、運営者が利用者ごとに蓄積する情報はありません。</p>
 <ul><li><strong>お問い合わせのメール</strong>: support@rapt.kr にお問い合わせいただいた場合、そのメールが残っています。同じアドレスからご依頼いただければ削除します。</li><li><strong>不正利用を防ぐための記録</strong>: 韓国語の校正の利用量を数えるために接続元アドレスを変換した値は、韓国時間の午前0時を過ぎると自動的に消えます（データベースの復旧機能には、最長30日残ります）。ご依頼は不要です。</li></ul>
 <p>以下は、ご自身のデバイスとアカウントで直接削除する方法です。</p>
 <h2>文章: アプリで削除する</h2>
-<p>アプリで文章を削除すると、<strong>ゴミ箱</strong>に移ります。ゴミ箱から完全に削除すると、デバイスとiCloudの両方から消え、同じアカウントのほかのデバイスからも消えます。バージョン1.2.1以前でThreadsに投稿した文章なら、その投稿の記録も一緒に消えます。投稿の記録には、投稿のID、リンク、投稿したアカウントのThreadsユーザーID、区切った場所、照合用の値が含まれます。</p>
+<p>アプリで文章を削除すると、<strong>ゴミ箱</strong>に移ります。ゴミ箱から完全に削除すると、デバイスとiCloudの両方から消え、同じアカウントのほかのデバイスからも消えます。バージョン1.2.1以前でThreadsに投稿した文章なら、その投稿の記録も一緒に消えます。投稿の記録には、投稿のID、リンク、投稿したアカウントのThreadsユーザーID、区切った場所、投稿のあとに文章が変わったかを調べるための照合用の値が含まれ、1.0で投稿した文章には、投稿したときの文章も含まれます。</p>
 <h2>デバイスとiCloudに残ったものをすべて消す</h2>
 <p>次の順番で行ってください。</p>
-<ul><li>バージョン1.2.1以前でThreadsアカウントを接続した場合は、まずアプリで<strong>Disconnect Account</strong>（アカウントの接続を解除）を選ぶか、1.3にアップデートしてアプリを一度開きます。そうせずにアプリを削除すると、デバイスのキーチェーンにThreadsの接続情報が残ることがあります。</li><li>お使いの<strong>すべてのデバイス</strong>からRaptを削除します。一台でもアプリが残っていると、iCloudから消したあとに、そのデバイスの文章がもう一度アップロードされることがあります。</li><li>最後に、iCloudに残ったRaptのデータを消します。iPhoneとiPadでは<strong>設定 → Apple Account → iCloud → ストレージ → Rapt</strong>を開き、データを削除します。Macではシステム設定の<strong>Apple Account → iCloud</strong>で<strong>管理</strong>をクリックし、Raptを選んで削除します。</li></ul>
+<ul><li>バージョン1.2.1以前でThreadsアカウントを接続した場合は、まずアプリで<strong>Disconnect Account</strong>（アカウントの接続を解除）を選ぶか、1.3にアップデートしてアプリを一度開きます。そうせずにアプリを削除すると、デバイスのキーチェーンにThreadsの接続情報が残ることがあります。</li><li>お使いの<strong>すべてのデバイス</strong>からRaptを削除します。一台でもアプリが残っていると、iCloudから消したあとに、そのデバイスの文章がもう一度アップロードされることがあります。</li><li>最後に、iCloudに残ったRaptのデータを消します。iPhoneとiPadでは<strong>設定 → Apple Account → iCloud → ストレージ</strong>（または<strong>アカウントのストレージを管理</strong>）でRaptを選び、データを削除します。Macではシステム設定の<strong>Apple Account → iCloud</strong>で<strong>管理</strong>をクリックし、Raptを選んで削除します。</li></ul>
 <p>ご自身で書き出したファイル（zip、Markdown、テキスト、画像）は、保存した場所で別に削除してください。</p>
 <h2>Threadsの接続を解除する</h2>
 <p>Rapt 1.3から、アプリはThreadsに接続しません。1.3にアップデートしてアプリを開くと、デバイスに保存されていたアクセストークン、ThreadsのユーザーID、ユーザーネームが消えます。バージョン1.2.1以前では、<strong>Disconnect Account</strong>（アカウントの接続を解除）を選ぶと同じ情報が消えます。運営者がこの情報を保管したことはありません。ただし、バージョン1.2.1以前で残った投稿の記録（投稿したアカウントのThreadsユーザーIDを含む）はその文章と一緒にデバイスとiCloudに残り、その文章をゴミ箱から完全に削除したときに消えます。</p>

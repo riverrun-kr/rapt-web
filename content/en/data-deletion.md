@@ -15,7 +15,7 @@ What follows is how to remove things yourself, from your own devices and account
 
 ## Your writing — deleting it in the app
 
-Deleting a piece of writing in the app moves it to the **trash**. Deleting it permanently from the trash removes it from both the device and iCloud, and it disappears on your other devices signed in to the same account. If you posted it to Threads with version 1.2.1 or earlier, its posting record (post IDs, link, the posting account's Threads user ID, where it was split and a fingerprint, plus the text as posted for pieces posted with 1.0) is deleted with it.
+Deleting a piece of writing in the app moves it to the **trash**. Deleting it permanently from the trash removes it from both the device and iCloud, and it disappears on your other devices signed in to the same account. If you posted it to Threads with version 1.2.1 or earlier, its posting record (post IDs, link, the posting account's Threads user ID, where it was split and a summary value that tells whether the writing changed after posting, plus the text as posted for pieces posted with 1.0) is deleted with it.
 
 ## Removing everything left on your devices and in iCloud
 
@@ -23,7 +23,7 @@ Do it in this order.
 
 - If you connected a Threads account in version 1.2.1 or earlier, first tap **Disconnect Account** in the app, or update to 1.3 and open it once. Otherwise Threads connection information may stay in the device's keychain even after the app is deleted.
 - Delete Rapt from **every device** you use. If the app stays on even one device, that device's writing may upload again after you clear iCloud.
-- Last, delete Rapt's remaining data from iCloud. On iPhone and iPad: **Settings → Apple Account → iCloud → Manage Storage → Rapt → Delete**. On Mac: in System Settings, under **Apple Account → iCloud**, choose Rapt in storage management and delete it.
+- Last, delete Rapt's remaining data from iCloud. On iPhone and iPad: open **Settings → your name at the top (Apple Account) → iCloud → Storage** (or **Manage Account Storage**), choose Rapt and delete its data. On Mac: in System Settings, open **Apple Account → iCloud**, click **Manage**, then choose Rapt and delete its data.
 
 Files you exported yourself (zip, Markdown, text, images) must be deleted separately from wherever you saved them.
 
