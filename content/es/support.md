@@ -61,3 +61,9 @@ Desde Rapt 1.3, la app ya no publica en Threads, para concentrarse en la escritu
 - Si necesitas el enlace de algo que publicaste, búscalo en los archivos de **Exportar todo**. Está en la línea **threads:**, al inicio del archivo Markdown de ese texto.
 
 La versión 1.2.1 y las anteriores todavía pueden publicar por ahora. Para desconectar la cuenta, abre el menú ⋯ de la pantalla **Post to Threads** (publicar en Threads) y elige **Disconnect Account** (desconectar la cuenta). Desde el 22 de marzo de 2027, solo se podrán conectar cuentas de Threads públicas de personas de 18 años o más.
+
+## Información del titular
+
+- Nombre comercial: <span lang="ko">카인드닷츠</span> (KIND_DOTS), Corea del Sur
+- Número de registro empresarial: 637-23-01474
+- Número de registro de venta a distancia: <span lang="ko">제2021-수원영통-1839호</span>

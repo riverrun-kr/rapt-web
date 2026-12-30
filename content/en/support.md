@@ -64,3 +64,9 @@ From Rapt 1.3 the app no longer posts to Threads, so it can focus on writing. Wh
 - If you need the address of something you posted, look in the files from **Export All**. It is on the **threads:** line at the top of that draft's Markdown file.
 
 Version 1.2.1 and earlier can still post for the time being. To disconnect there, open the ⋯ menu on the **Post to Threads** screen and choose **Disconnect Account**. From March 22, 2027, only public Threads accounts of people 18 or older can be connected.
+
+## Business information
+
+- Business name: <span lang="ko">카인드닷츠</span> (KIND_DOTS), South Korea
+- Business registration number: 637-23-01474
+- Mail-order business report number: <span lang="ko">제2021-수원영통-1839호</span>
