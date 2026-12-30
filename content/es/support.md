@@ -1,6 +1,6 @@
 # Soporte
 
-> La versión 1.4, en español, llegará muy pronto. Hasta entonces, Rapt se muestra en inglés.
+> Rapt ya está en español en iPhone y iPad. En Mac llegará muy pronto; hasta entonces se muestra en inglés.
 >
 > Este texto es una traducción de la versión en coreano. Si hay diferencias, prevalece la [versión en coreano](/support/).
 

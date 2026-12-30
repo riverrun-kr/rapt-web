@@ -1,6 +1,6 @@
 # Primeros pasos
 
-> La versión 1.4, en español, llegará muy pronto. Hasta entonces, Rapt se muestra en inglés.
+> Rapt ya está en español en iPhone y iPad. En Mac llegará muy pronto; hasta entonces se muestra en inglés.
 
 Lo básico para usar Rapt. Se lee en unos dos minutos.
 

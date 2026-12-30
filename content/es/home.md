@@ -5,8 +5,8 @@ LEDE: más crece el texto
 BADGE: Muy pronto
 DOWNLOAD: Descargar en el App Store
 PLATFORMS: iPhone · iPad · Mac
-NOTICE: La versión 1.4, en español, llegará muy pronto.
-NOTICE: Hasta entonces, Rapt se muestra en inglés.
+NOTICE: Rapt ya está en español en iPhone y iPad.
+NOTICE: En Mac llegará muy pronto; hasta entonces se muestra en inglés.
 HERO_SHOT: es-writing | Escritura: solo el párrafo que estás escribiendo se ve nítido; el resto del texto queda atenuado
 HERO_LABEL: Solo el párrafo que escribes se ve nítido
 QUOTE: Cuando se escribe, nunca se está

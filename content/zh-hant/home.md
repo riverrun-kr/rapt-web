@@ -4,8 +4,8 @@ LEDE: 四周越安靜，文字越遼闊
 BADGE: 即將推出
 DOWNLOAD: 在 App Store 下載
 PLATFORMS: iPhone · iPad · Mac
-NOTICE: 支援繁體中文的 1.4 版即將推出。
-NOTICE: 在此之前，Rapt 的介面以英文顯示。
+NOTICE: iPhone、iPad 版已支援繁體中文。
+NOTICE: Mac 版即將支援，在此之前以英文顯示。
 HERO_SHOT: zh-hant-writing | 寫作中的畫面。只有正在寫的段落是清晰的，其餘段落淡淡地退到後面
 HERO_LABEL: 正在寫的段落，格外清晰
 QUOTE: 寫作的時候，再怎麼獨處都不夠。
