@@ -25,6 +25,8 @@ Cuéntame por correo dónde te atoraste, qué te gustaría que funcionara de otr
 
 Suelo responder en unos días. Es una app hecha por una sola persona, así que no siempre es posible contestar de inmediato.
 
+Si quieres saber qué hace un botón o por dónde empezar, lee [Primeros pasos](/es/guide/).
+
 ## Lo que ayuda a resolverlo más rápido
 
 - Tu dispositivo y la versión del sistema (por ejemplo: iPhone 15 Pro · iOS 26.5, MacBook Air · macOS 26.2)

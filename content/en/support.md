@@ -23,6 +23,8 @@ Tell me by email where you got stuck, what you wish worked differently, and what
 
 I usually reply within a few days. It is a one-person app, so an immediate response is not always possible.
 
+If you are wondering what a button does or where to begin, [Getting Started](/en/guide/) is a short read.
+
 ## What makes it much faster
 
 - Your device and OS version (for example: iPhone 15 Pro · iOS 26.5, MacBook Air · macOS 26.2)

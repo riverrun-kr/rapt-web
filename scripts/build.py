@@ -43,6 +43,26 @@ LANDING_TEMPLATE = (ROOT / "scripts" / "landing.html").read_text(encoding="utf-8
 # 쿼리스트링은 검색엔진이 같은 페이지로 본다 — 하위 경로만 남는다.
 # 한국어가 루트(/terms/)를 계속 차지하고 영문이 /en/ 아래로 들어간다.
 DOCS = [
+    # 쓰는 법(2026-12-30, 오너) — 처음 쓰는 분을 위한 한 편. 앱은 다음 판에서 같은 글을 앱 안에 담는다.
+    {"slug": "guide", "lang": "ko", "title": "쓰는 법",
+     "source": "guide.md", "alt": "en/guide",
+     "description": "Rapt 쓰는 법. 메모에 적고, 글로 쓰고, 다듬어 내보내기까지. 2분이면 읽습니다."},
+    {"slug": "en/guide", "lang": "en", "title": "Getting Started",
+     "source": "en/guide.md", "alt": "guide",
+     "description": "Getting started with Rapt: jot a note, write a draft, refine it and send it anywhere. A two-minute read."},
+    {"slug": "ja/guide", "lang": "ja", "title": "使い方",
+     "source": "ja/guide.md", "alt": "guide",
+     "description": "Raptの使い方。メモに書き留め、文章にして、整えて書き出すまで。2分ほどで読めます。"},
+    {"slug": "zh-hans/guide", "lang": "zh-Hans", "title": "使用方法",
+     "source": "zh-hans/guide.md", "alt": "guide",
+     "description": "Rapt 的使用方法。记下笔记，写成文章，打磨之后导出。两分钟读完。"},
+    {"slug": "zh-hant/guide", "lang": "zh-Hant", "title": "使用方法",
+     "source": "zh-hant/guide.md", "alt": "guide",
+     "description": "Rapt 的使用方法。記下筆記，寫成文章，打磨之後匯出。兩分鐘讀完。"},
+    {"slug": "es/guide", "lang": "es", "title": "Primeros pasos",
+     "source": "es/guide.md", "alt": "guide",
+     "description": "Primeros pasos con Rapt: anota una idea, escribe el texto, púlelo y llévalo a donde quieras. Se lee en dos minutos."},
+
     {"slug": "terms", "lang": "ko", "title": "이용약관",
      "source": "terms.md", "alt": "en/terms"},
     {"slug": "privacy", "lang": "ko", "title": "개인정보처리방침",
@@ -113,28 +133,34 @@ DOCS = [
 # 푸터 문서 목록. 같은 언어 안에서만 이동한다 — 영문 페이지에서 한국어 문서로
 # 빠지면 되돌아올 길이 없다. 언어를 건너는 이동은 {{LANG_SWITCH}} 하나가 맡는다.
 FOOTER = {
-    "ko": [("/support/", "지원"), ("/terms/", "이용약관"),
+    "ko": [("/guide/", "쓰는 법"),
+           ("/support/", "지원"), ("/terms/", "이용약관"),
            ("/privacy/", "개인정보처리방침"), ("/data-deletion/", "데이터 삭제"),
            ("/licenses/", "오픈소스 라이선스")],
-    "en": [("/en/support/", "Support"), ("/en/terms/", "Terms of Service"),
+    "en": [("/en/guide/", "Getting Started"),
+           ("/en/support/", "Support"), ("/en/terms/", "Terms of Service"),
            ("/en/privacy/", "Privacy Policy"),
            ("/en/data-deletion/", "Data Deletion"),
            ("/en/licenses/", "Open Source Licenses")],
-    "ja": [("/ja/support/", "サポート"), ("/ja/terms/", "利用規約"),
+    "ja": [("/ja/guide/", "使い方"),
+           ("/ja/support/", "サポート"), ("/ja/terms/", "利用規約"),
            ("/ja/privacy/", "プライバシーポリシー"),
            ("/ja/data-deletion/", "データの削除"),
            ("/ja/licenses/", "オープンソースライセンス")],
-    "zh-Hans": [("/zh-hans/support/", "支持"),
+    "zh-Hans": [("/zh-hans/guide/", "使用方法"),
+           ("/zh-hans/support/", "支持"),
            ("/zh-hans/terms/", "使用条款"),
            ("/zh-hans/privacy/", "隐私政策"),
            ("/zh-hans/data-deletion/", "数据删除"),
            ("/zh-hans/licenses/", "开源许可")],
-    "zh-Hant": [("/zh-hant/support/", "支援"),
+    "zh-Hant": [("/zh-hant/guide/", "使用方法"),
+           ("/zh-hant/support/", "支援"),
            ("/zh-hant/terms/", "使用條款"),
            ("/zh-hant/privacy/", "隱私權政策"),
            ("/zh-hant/data-deletion/", "資料刪除"),
            ("/zh-hant/licenses/", "開放原始碼授權")],
-    "es": [("/es/support/", "Soporte"),
+    "es": [("/es/guide/", "Primeros pasos"),
+           ("/es/support/", "Soporte"),
            ("/es/terms/", "Términos de uso"),
            ("/es/privacy/", "Política de privacidad"),
            ("/es/data-deletion/", "Eliminación de datos"),
@@ -426,7 +452,7 @@ def build_doc(doc: dict) -> None:
     page = (
         TEMPLATE
         .replace("{{TITLE}}", f'{doc["title"]} · Rapt')
-        .replace("{{DESCRIPTION}}", f'Rapt {doc["title"]}')
+        .replace("{{DESCRIPTION}}", doc.get("description", f'Rapt {doc["title"]}'))
         .replace("{{PATH}}", doc["slug"] + "/")
         .replace("{{LANG}}", lang)
         .replace("{{ALTERNATES}}", alternates_html(ko_path))
