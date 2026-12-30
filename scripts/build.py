@@ -275,8 +275,10 @@ def footer_html(lang: str) -> str:
         '<footer class="site-footer">\n'
         f'  <a class="wordmark" href="{home(lang)}">Rapt</a>\n'
         f'  <nav class="footer-nav">\n{nav}\n  </nav>\n'
-        '  <a class="footer-mail" href="mailto:support@rapt.kr">support@rapt.kr</a>\n'
-        f'  <p class="footer-business"{business_lang}>{BUSINESS}</p>\n'
+        '  <div class="footer-contact">\n'
+        f'    <span class="footer-business"{business_lang}>{BUSINESS}</span>\n'
+        '    <a class="footer-mail" href="mailto:support@rapt.kr">support@rapt.kr</a>\n'
+        '  </div>\n'
         '</footer>'
     )
 

@@ -174,6 +174,12 @@ a { color: inherit; }
   gap: 10px 20px;
   margin-bottom: 10px;
 }
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 20px;
+}
 .footer-mail { display: block; }
 body.landing .site-header,
 body.landing .site-footer,
@@ -484,9 +490,4 @@ main.doc blockquote.note + p { margin-top: 24px; }
   .site-header .lang { flex: 1 0 100%; margin: 0 -6px; display: flex; flex-wrap: wrap; row-gap: 4px; overflow: hidden; }
   .site-header .lang a, .site-header .lang .lang-on { padding: 2px 5px; margin-left: -1px; white-space: nowrap; }
 }
-.footer-business {
-  margin: 16px 0 0;
-  font-size: 11px;
-  line-height: 1.7;
-  color: var(--ink-2);
-}
+.footer-business { color: var(--ink-2); }
