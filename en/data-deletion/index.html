@@ -32,10 +32,10 @@
 <link rel="icon" href="/assets/favicon-32.png?v=58ad18c546" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png?v=3f5dd816bf" />
 <link rel="manifest" href="/manifest.json" />
-<link rel="preload" href="/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=750a0f34c0" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=a32a719f3a" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/BodoniModa11pt-Medium-latin.woff2?v=e632832146" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/assets/fonts/NotoSerifKR-heads.woff2?v=7be81d5d1e" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/site.min.css?v=b839811176" />
+<link rel="preload" href="/assets/fonts/NotoSerifKR-heads.woff2?v=f338421064" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.min.css?v=4a72a4fddc" />
 </head>
 <body>
 <header class="site-header">
@@ -44,12 +44,12 @@
 </header>
 <main class="doc">
 <h1>Data Deletion</h1>
-<blockquote class="note"><p>This page gathers, in one place, how to remove what using Rapt leaves behind. What is stored where is set out in the <a href="/en/privacy/">Privacy Policy</a>.</p><p>This English text is provided for the reader’s convenience. The <a href="/data-deletion/">Korean version</a> is the governing text.</p></blockquote>
-<h2>First: what the operator holds</h2>
+<blockquote class="note"><p>This page explains how to delete your writing and other data. For what is stored and where, see the <a href="/en/privacy/">Privacy Policy</a>.</p><p>This English text is provided for the reader’s convenience. The <a href="/data-deletion/">Korean version</a> is the governing text.</p></blockquote>
+<h2>What the operator keeps</h2>
 <p>Rapt has no sign-up and no sign-in, and there is no operator server holding what users write. While you use the app, the operator builds up nothing per user.</p>
-<ul><li><strong>Inquiry emails</strong> — If you wrote to support@rapt.kr, that email remains. Ask at the same address and it will be deleted.</li><li><strong>Abuse-prevention records</strong> — The converted address value used to count spell-check usage is deleted automatically after midnight Korea time (it stays in the database’s recovery feature for up to 30 days). You do not need to ask.</li></ul>
+<ul><li><strong>Inquiry emails</strong>: If you wrote to support@rapt.kr, that email remains. Ask at the same address and it will be deleted.</li><li><strong>Abuse-prevention records</strong>: The converted address value used to count spell-check usage is deleted automatically after midnight Korea time (it stays in the database’s recovery feature for up to 30 days). You do not need to ask.</li></ul>
 <p>What follows is how to remove things yourself, from your own devices and accounts.</p>
-<h2>Your writing — deleting it in the app</h2>
+<h2>Deleting your writing in the app</h2>
 <p>Deleting a piece of writing in the app moves it to the <strong>trash</strong>. Deleting it permanently from the trash removes it from both the device and iCloud, and it disappears on your other devices signed in to the same account. If you posted it to Threads with version 1.2.1 or earlier, its posting record (post IDs, link, the posting account’s Threads user ID, where it was split and a summary value that tells whether the writing changed after posting, plus the text as posted for pieces posted with 1.0) is deleted with it.</p>
 <h2>Removing everything left on your devices and in iCloud</h2>
 <p>Do it in this order.</p>
@@ -58,7 +58,7 @@
 <h2>Disconnecting Threads</h2>
 <p>From Rapt 1.3 the app does not connect to Threads. When you update to 1.3 and open it, the access token, Threads user ID and username stored on your device are deleted. In version 1.2.1 and earlier, tapping <strong>Disconnect Account</strong> deletes the same information. The operator has never held this information. The posting record that version 1.2.1 and earlier kept with each posted piece (including the posting account’s Threads user ID) stays on your device and in iCloud with that piece, and is deleted when you permanently delete it from the trash.</p>
 <p>To revoke the permission on the Threads side as well, remove Rapt under <strong>Settings → Account → Website permissions</strong> in the Threads app.</p>
-<p><strong>Rapt cannot delete posts already on Threads</strong> — you must delete those in Threads directly.</p>
+<p><strong>Rapt cannot delete posts already on Threads.</strong> You must delete those in Threads directly.</p>
 <h2>The relay server used by spell checking and account connection</h2>
 <p>Spell checking sends the text to check, and connecting a Threads account in version 1.2.1 and earlier sends the authorization code Threads gives, to the relay server. Both happen only when you run them yourself, and the relay server does not store text, codes or tokens. Posting requests do not go through the relay; they go straight from the app to Threads.</p>
 <h2>Error records at the spell-checking service</h2>

@@ -5,7 +5,7 @@
 <!-- launch -->
 ## For early users
 
-If you install Rapt before Rapt Pro — a one-time purchase — arrives, Rapt Pro is yours free, for good.
+If you install Rapt before Rapt Pro (a one-time purchase) arrives, Rapt Pro is yours free, for good.
 
 - Nothing to sign up for. It unlocks on its own in the update that introduces Rapt Pro.
 - It goes by the Apple ID that first downloaded Rapt before the update with Rapt Pro reaches the App Store, and covers every iPhone, iPad and Mac using that Apple ID.
@@ -23,9 +23,9 @@ Tell me by email where you got stuck, what you wish worked differently, and what
 
 I usually reply within a few days. It is a one-person app, so an immediate response is not always possible.
 
-If you are wondering what a button does or where to begin, [Getting Started](/en/guide/) is a short read.
+For what each button does and where to begin, see [Getting Started](/en/guide/).
 
-## What makes it much faster
+## What to include
 
 - Your device and OS version (for example: iPhone 15 Pro · iOS 26.5, MacBook Air · macOS 26.2)
 - What you did and what happened, in order
@@ -48,11 +48,11 @@ I recommend keeping important writing in files too. On iPhone and iPad, open the
 
 ## When your writing seems to be missing
 
-Deleting something in the app does not remove it immediately — it goes to the **trash**, and you can restore it from the trash in the list. The trash does not appear on screen while it is empty.
+When you delete something in the app, it moves to the **trash**. You can restore it from the trash in the list. The trash does not appear on screen while it is empty.
 
 If you use more than one device, check that both are signed in to the **same iCloud account** and that iCloud sync for Rapt is turned on in the device settings. Depending on the network, sync takes anywhere from a few seconds to a few minutes.
 
-Turning off iCloud sync does not take away what you wrote on a device — it stays on that device.
+If you turn off iCloud sync, what you wrote on a device stays on that device.
 
 ## Post to Threads was removed in 1.3
 

@@ -4,13 +4,13 @@
 >
 > This English text is provided for the reader's convenience. The [Korean version](/privacy/) is the governing text.
 
-> **Notice of revision** — This policy takes effect on {{POLICY_FROM_TEXT}}, for Rapt 1.3. Until the day before, the version effective November 21, 2026 applies. There are three changes, below. Earlier versions are available on request at support@rapt.kr.
+> **Notice of revision**: This policy takes effect on {{POLICY_FROM_TEXT}}, for Rapt 1.3. Until the day before, the version effective November 21, 2026 applies. There are three changes, below. Earlier versions are available on request at support@rapt.kr.
 >
-> **Posting to Threads** (throughout) — This feature was removed in Rapt 1.3. Information related to Threads is processed only while you use version 1.2.1 or earlier, and the policy now says so. When you update to 1.3, the app deletes the connection information stored on your device.
+> **Posting to Threads** (throughout): This feature was removed in Rapt 1.3. Information related to Threads is processed only while you use version 1.2.1 or earlier, and the policy now says so. When you update to 1.3, the app deletes the connection information stored on your device.
 >
-> **Saving as an image** (sections 3 and 5) — Saving your writing as an image to Photos, a file or another app is now listed. Images are made on your device, and none of this passes through the operator's servers.
+> **Saving as an image** (sections 3 and 5): Saving your writing as an image to Photos, a file or another app is now listed. Images are made on your device, and none of this passes through the operator's servers.
 >
-> **How long the spell-checking service keeps error records** (section 3) — From January 4, 2027, Baikal AI, which provides Korean spell checking, keeps the body of a failed request for up to 30 days instead of three years. The policy now says so.
+> **How long the spell-checking service keeps error records** (section 3): From January 4, 2027, Baikal AI, which provides Korean spell checking, keeps the body of a failed request for up to 30 days instead of three years. The policy now says so.
 
 카인드닷츠 (KIND_DOTS, the &ldquo;operator&rdquo;) runs the Rapt app and the website rapt.kr, and handles your personal information as set out below.
 
@@ -18,10 +18,10 @@
 
 Rapt has no sign-up or sign-in, and contains no advertising or analytics SDK and no crash-reporting tool. What you write is stored on your devices and in your iCloud (section 2). The personal information the operator processes is limited to the following.
 
-- **Email inquiries** — The email address you write from and the content of your inquiry (including attachments). Purpose: replying, and handling complaints and disputes. Legal basis: steps taken at the data subject's request (Personal Information Protection Act, Article 15(1)4). Retention: three years from the day the inquiry is resolved.
-- **Spell-check relay** — The Korean text you ask to check and your connecting IP address. Purpose: providing the spell check. Legal basis: the same provision. Retention: not stored.
-- **Threads connection relay (version 1.2.1 and earlier)** — The authorization code and access token Threads issues, your Threads user ID, and your connecting IP address. Purpose: exchanging the access token. Legal basis: the same provision. Retention: not stored.
-- **Abuse prevention** — A value made by converting your connecting IP address with a secret key only the operator holds, the number of words sent that day, and the number of requests in one minute. Purpose: preventing excessive use and automated abuse. Legal basis: the operator's legitimate interests (the same Act, Article 15(1)6). Retention: the daily count until midnight Korea time; the per-minute counts for one to two minutes.
+- **Email inquiries**: The email address you write from and the content of your inquiry (including attachments). Purpose: replying, and handling complaints and disputes. Legal basis: steps taken at the data subject's request (Personal Information Protection Act, Article 15(1)4). Retention: three years from the day the inquiry is resolved.
+- **Spell-check relay**: The Korean text you ask to check and your connecting IP address. Purpose: providing the spell check. Legal basis: the same provision. Retention: not stored.
+- **Threads connection relay (version 1.2.1 and earlier)**: The authorization code and access token Threads issues, your Threads user ID, and your connecting IP address. Purpose: exchanging the access token. Legal basis: the same provision. Retention: not stored.
+- **Abuse prevention**: A value made by converting your connecting IP address with a secret key only the operator holds, the number of words sent that day, and the number of requests in one minute. Purpose: preventing excessive use and automated abuse. Legal basis: the operator's legitimate interests (the same Act, Article 15(1)6). Retention: the daily count until midnight Korea time; the per-minute counts for one to two minutes.
 
 Without the key, the value used for abuse prevention cannot be turned back into the original address, and the operator neither turns it back nor links it across days. Separately, Cloudflare's rate-limiting feature counts spell-check requests, and Threads connection requests from version 1.2.1 and earlier, per connecting IP address for one minute, and that count disappears after one minute.
 
@@ -37,23 +37,23 @@ The operator has no server that stores your writing, and cannot access your writ
 
 ## 3. Information That Leaves Only When You Run a Feature
 
-**Spell checking** — The Korean text you ask to check is sent through the operator's relay server to the spell-checking service of Baikal AI, Inc. (bareun.ai). The relay server only forwards the text and does not store it, and the operator does not read it. Requests sent to Baikal AI carry nothing that identifies you (no IP address, device or account). Baikal AI's rule is not to keep the content of check requests, but from November 12, 2026 it may keep the body of a failed request in its error logs to diagnose the fault. It deletes that body within 30 days of recording it. The 30-day limit applies from January 4, 2027; until the day before, the limit is three years (Baikal AI terms of use, Article 9 and supplementary provisions). The relay server exists so that the access key the check requires never has to sit inside the app. Spell checking of text that is not in Korean happens on your device, and that text does not leave the device.
+**Spell checking**: The Korean text you ask to check is sent through the operator's relay server to the spell-checking service of Baikal AI, Inc. (bareun.ai). The relay server only forwards the text and does not store it, and the operator does not read it. Requests sent to Baikal AI carry nothing that identifies you (no IP address, device or account). Baikal AI's rule is not to keep the content of check requests, but from November 12, 2026 it may keep the body of a failed request in its error logs to diagnose the fault. It deletes that body within 30 days of recording it. The 30-day limit applies from January 4, 2027; until the day before, the limit is three years (Baikal AI terms of use, Article 9 and supplementary provisions). The relay server exists so that the access key the check requires never has to sit inside the app. Spell checking of text that is not in Korean happens on your device, and that text does not leave the device.
 
-**Connecting a Threads account (version 1.2.1 and earlier)** — When you connect an account, the step that exchanges the authorization code Threads issues for an access token passes through the operator's relay server, so that the secret key this exchange requires never has to sit inside the app. The relay server only forwards the code and the token; it does not store them.
+**Connecting a Threads account (version 1.2.1 and earlier)**: When you connect an account, the step that exchanges the authorization code Threads issues for an access token passes through the operator's relay server, so that the secret key this exchange requires never has to sit inside the app. The relay server only forwards the code and the token; it does not store them.
 
-**What Rapt receives from Threads (version 1.2.1 and earlier)** — When you connect an account, Rapt receives your Threads user ID, your username and an access token (valid for up to 60 days; the app renews it itself) and stores them in this device's keychain. When you post, the post IDs, link, posting time, the Threads user ID of the account that posted, where the piece was split, and a summary value that tells whether the writing changed after posting (it cannot be turned back into the text) are stored with that piece of writing on your device and in iCloud, so that a stopped post is never continued from a different account. For pieces posted with version 1.0, the text as posted is also kept until you first edit or proofread that piece. Tapping &ldquo;Disconnect Account&rdquo; in the app, or updating to 1.3 and opening it, deletes the keychain information. The posting record attached to a piece stays with that piece in 1.3 and is deleted when you permanently delete that piece from the trash. [Data Deletion](/en/data-deletion/) sets out how.
+**What Rapt receives from Threads (version 1.2.1 and earlier)**: When you connect an account, Rapt receives your Threads user ID, your username and an access token (valid for up to 60 days; the app renews it itself) and stores them in this device's keychain. When you post, the post IDs, link, posting time, the Threads user ID of the account that posted, where the piece was split, and a summary value that tells whether the writing changed after posting (it cannot be turned back into the text) are stored with that piece of writing on your device and in iCloud, so that a stopped post is never continued from a different account. For pieces posted with version 1.0, the text as posted is also kept until you first edit or proofread that piece. Tapping &ldquo;Disconnect Account&rdquo; in the app, or updating to 1.3 and opening it, deletes the keychain information. The posting record attached to a piece stays with that piece in 1.3 and is deleted when you permanently delete that piece from the trash. For how to do this, see [Data Deletion](/en/data-deletion/).
 
-**Posting to Threads (version 1.2.1 and earlier)** — When you post, your draft is sent directly from the app to Threads (Meta) and posted to your account. A long draft is split at the places you confirm and posted as several posts in one thread. This is a posting action you intended, and Threads (Meta) policy governs posted content. Posting does not pass through the relay server.
+**Posting to Threads (version 1.2.1 and earlier)**: When you post, your draft is sent directly from the app to Threads (Meta) and posted to your account. A long draft is split at the places you confirm and posted as several posts in one thread. This is a posting action you intended, and Threads (Meta) policy governs posted content. Posting does not pass through the relay server.
 
-**Copying, sending to another app, saving to a file, saving as an image** — Your writing, or an image of it, goes where you choose: the clipboard, another app, a file or Photos. Images are made on your device. When you save to Photos, the app only adds the new image and never sees the photos you already have. None of this passes through the operator's servers, and the policies of the place you move it to apply there.
+**Copying, sending to another app, saving to a file, saving as an image**: Your writing, or an image of it, goes where you choose: the clipboard, another app, a file or Photos. Images are made on your device. When you save to Photos, the app only adds the new image and never sees the photos you already have. None of this passes through the operator's servers, and the policies of the place you move it to apply there.
 
 ## 4. Outsourced Processing
 
 The operator entrusts the processing of personal information to the companies below. These companies must not use the information beyond the work entrusted to them, and the operator manages and supervises them, through each company's terms and data-processing conditions and its service settings, to the same level of protection as this policy.
 
-- Gabia Inc. — keeping email inquiries (Hiworks)
-- Cloudflare, Inc. — running the relay server and keeping its records (Cloudflare Workers, D1). See section 5 for transfers outside Korea
-- Baikal AI, Inc. — Korean spell checking (bareun.ai)
+- Gabia Inc.: keeping email inquiries (Hiworks)
+- Cloudflare, Inc.: running the relay server and keeping its records (Cloudflare Workers, D1). See section 5 for transfers outside Korea
+- Baikal AI, Inc.: Korean spell checking (bareun.ai)
 
 ## 5. Transfer Outside Korea
 
@@ -85,7 +85,7 @@ When you run a spell check, or connect a Threads account in version 1.2.1 or ear
 
 The operator does not provide or sell your personal information to third parties. The outsourcing in section 4, and the sending to other apps (and, in version 1.2.1 and earlier, posting to Threads) that you run yourself, are not third-party disclosure.
 
-**Requests from public authorities** — The operator does not keep users' writing or account information, so there is little to provide even if a law enforcement agency or another public authority requests user information. If such a request arrives, the operator first checks that it rests on a legal basis and follows the required procedure (such as a warrant). If it lacks a basis or appears unlawful, the operator declines it or challenges it through the procedures the law provides. When a request must be complied with, the operator provides only the minimum necessary within its scope, and keeps a record of the requesting authority, the request, its legal basis, and the operator's response.
+**Requests from public authorities**: The operator does not keep users' writing or account information, so there is little to provide even if a law enforcement agency or another public authority requests user information. If such a request arrives, the operator first checks that it rests on a legal basis and follows the required procedure (such as a warrant). If it lacks a basis or appears unlawful, the operator declines it or challenges it through the procedures the law provides. When a request must be complied with, the operator provides only the minimum necessary within its scope, and keeps a record of the requesting authority, the request, its legal basis, and the operator's response.
 
 ## 9. Cookies and Automatic Collection
 

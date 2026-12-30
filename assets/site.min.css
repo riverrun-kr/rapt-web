@@ -7,27 +7,27 @@
 }
 @font-face {
   font-family: "Rapt Label";
-  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=520828d7cb") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Bold-labels.woff2?v=2280b950be") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=750a0f34c0") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=a32a719f3a") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=e344598fd3") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=7d1cc82ea8") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=9c0714201d") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=43cbbdd2bc") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=29b7d5208d") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=7ef69845bf") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=2a35e73f0a") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Head"; src: url("/assets/fonts/NotoSerifKR-heads.woff2?v=7be81d5d1e") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Head JA"; src: url("/assets/fonts/NotoSerifJP-heads.woff2?v=6347cde672") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=1c647e1e07") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=bf4ae37c05") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=38b7be9eaa") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=ae41a3b215") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=de89901c2f") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=ef38082fc9") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=103d31110b") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Head"; src: url("/assets/fonts/NotoSerifKR-heads.woff2?v=f338421064") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Head JA"; src: url("/assets/fonts/NotoSerifJP-heads.woff2?v=ad5a204aa5") format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --canvas: #F2F1EE;
   --sunken: #E8E6E1;

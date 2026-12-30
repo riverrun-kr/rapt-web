@@ -47,7 +47,7 @@ Rapt revisa también el título, y puedes aceptar las sugerencias una por una o 
 
 ## Escuchar
 
-Rapt lee tu texto en voz alta, para que oigas las oraciones que tus ojos pasaron por alto.
+Rapt lee tu texto en voz alta. Al escucharlo, es más fácil notar las oraciones que no suenan bien.
 
 ## Guardar como imagen
 

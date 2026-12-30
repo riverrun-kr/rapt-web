@@ -1,19 +1,19 @@
 # Data Deletion
 
-> This page gathers, in one place, how to remove what using Rapt leaves behind. What is stored where is set out in the [Privacy Policy](/en/privacy/).
+> This page explains how to delete your writing and other data. For what is stored and where, see the [Privacy Policy](/en/privacy/).
 >
 > This English text is provided for the reader's convenience. The [Korean version](/data-deletion/) is the governing text.
 
-## First: what the operator holds
+## What the operator keeps
 
 Rapt has no sign-up and no sign-in, and there is no operator server holding what users write. While you use the app, the operator builds up nothing per user.
 
-- **Inquiry emails** — If you wrote to support@rapt.kr, that email remains. Ask at the same address and it will be deleted.
-- **Abuse-prevention records** — The converted address value used to count spell-check usage is deleted automatically after midnight Korea time (it stays in the database's recovery feature for up to 30 days). You do not need to ask.
+- **Inquiry emails**: If you wrote to support@rapt.kr, that email remains. Ask at the same address and it will be deleted.
+- **Abuse-prevention records**: The converted address value used to count spell-check usage is deleted automatically after midnight Korea time (it stays in the database's recovery feature for up to 30 days). You do not need to ask.
 
 What follows is how to remove things yourself, from your own devices and accounts.
 
-## Your writing — deleting it in the app
+## Deleting your writing in the app
 
 Deleting a piece of writing in the app moves it to the **trash**. Deleting it permanently from the trash removes it from both the device and iCloud, and it disappears on your other devices signed in to the same account. If you posted it to Threads with version 1.2.1 or earlier, its posting record (post IDs, link, the posting account's Threads user ID, where it was split and a summary value that tells whether the writing changed after posting, plus the text as posted for pieces posted with 1.0) is deleted with it.
 
@@ -33,7 +33,7 @@ From Rapt 1.3 the app does not connect to Threads. When you update to 1.3 and op
 
 To revoke the permission on the Threads side as well, remove Rapt under **Settings → Account → Website permissions** in the Threads app.
 
-**Rapt cannot delete posts already on Threads** — you must delete those in Threads directly.
+**Rapt cannot delete posts already on Threads.** You must delete those in Threads directly.
 
 ## The relay server used by spell checking and account connection
 

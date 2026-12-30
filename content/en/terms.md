@@ -4,11 +4,11 @@
 >
 > This English text is provided for the reader's convenience. The [Korean version](/terms/) is the governing text.
 
-> **Notice of revision** — These terms take effect on {{TERMS_FROM_TEXT}}. Until the day before, the version effective November 21, 2026 applies. The changes are below. Earlier versions are available on request at support@rapt.kr.
+> **Notice of revision**: These terms take effect on {{TERMS_FROM_TEXT}}. Until the day before, the version effective November 21, 2026 applies. The changes are below. Earlier versions are available on request at support@rapt.kr.
 >
-> **Posting to Threads** (sections 1 to 5) — From Rapt 1.3 the app no longer has this feature. I am sorry that I could not announce this 30 days ahead. It keeps working in version 1.2.1 and earlier until at least {{TERMS_FROM_TEXT}}, and what you already posted stays on Threads.
+> **Posting to Threads** (sections 1 to 5): From Rapt 1.3 the app no longer has this feature. I am sorry that I could not announce this 30 days ahead. It keeps working in version 1.2.1 and earlier until at least {{TERMS_FROM_TEXT}}, and what you already posted stays on Threads.
 >
-> **Saving as an image** (sections 1 and 3) — This feature, new in 1.3, is added to the ways your writing leaves the app.
+> **Saving as an image** (sections 1 and 3): This feature, new in 1.3, has been added to these terms.
 
 ## 1. About the Service
 
@@ -36,7 +36,7 @@ Rapt keeps no server that stores your writing, and the operator cannot access yo
 
 From Rapt 1.3 the app does not post to Threads. You may copy a finished draft and post it from the Threads app yourself.
 
-In version 1.2.1 and earlier you may connect your Threads account and post what you have written directly from the app. When you post, the selected writing is posted to your Threads account; a long draft is split at the places you confirm and posted as several posts in one thread. **Posting cannot be undone** — to remove a post you must delete it in Threads. You may disconnect the account from inside the app at any time, and when you update to 1.3 the app deletes the connection information stored on your device. Before this feature ends in version 1.2.1 and earlier, it will be announced on this page.
+In version 1.2.1 and earlier you may connect your Threads account and post what you have written directly from the app. When you post, the selected writing is posted to your Threads account; a long draft is split at the places you confirm and posted as several posts in one thread. **Posting cannot be undone.** To remove a post, you must delete it in Threads. You may disconnect the account from inside the app at any time, and when you update to 1.3 the app deletes the connection information stored on your device. Before this feature ends in version 1.2.1 and earlier, it will be announced on this page.
 
 Content posted to Threads is separately governed by the Threads (Meta) terms of service. Rapt is not affiliated with Meta or Threads, and is not responsible for posting that fails or stops because of policy changes or outages in the Threads service.
 

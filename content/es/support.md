@@ -27,7 +27,7 @@ Suelo responder en unos días. Es una app hecha por una sola persona, así que n
 
 Si quieres saber qué hace un botón o por dónde empezar, lee [Primeros pasos](/es/guide/).
 
-## Lo que ayuda a resolverlo más rápido
+## Qué incluir en el correo
 
 - Tu dispositivo y la versión del sistema (por ejemplo: iPhone 15 Pro · iOS 26.5, MacBook Air · macOS 26.2)
 - Qué hiciste y qué pasó, en orden

@@ -1,10 +1,10 @@
 # Eliminación de datos
 
-> Esta página reúne en un solo lugar cómo eliminar lo que deja el uso de Rapt. Qué se guarda y dónde se explica en la [Política de privacidad](/es/privacy/).
+> Esta página explica cómo eliminar tus textos y otros datos. Para saber qué se guarda y dónde, consulta la [Política de privacidad](/es/privacy/).
 >
 > Este texto es una traducción de la versión en coreano. Si hay diferencias, prevalece la [versión en coreano](/data-deletion/).
 
-## Primero: qué conserva el operador
+## Qué conserva el operador
 
 Rapt no tiene registro ni inicio de sesión, y no existe un servidor del operador que guarde lo que escriben los usuarios. Mientras usas la app, el operador no acumula nada por usuario.
 
@@ -13,7 +13,7 @@ Rapt no tiene registro ni inicio de sesión, y no existe un servidor del operado
 
 Lo que sigue explica cómo eliminar tú mismo lo que está en tus dispositivos y cuentas.
 
-## Tus textos: eliminarlos en la app
+## Eliminar tus textos en la app
 
 Al eliminar un texto en la app, pasa a la **papelera**. Si lo eliminas definitivamente desde la papelera, se borra tanto del dispositivo como de iCloud, y desaparece de tus otros dispositivos con la misma cuenta. Si lo publicaste en Threads con la versión 1.2.1 o una anterior, su registro de publicación (identificadores de las publicaciones, enlace, ID de usuario de Threads de la cuenta que publicó, dónde se dividió, un valor de resumen que indica si el texto cambió después de publicarse y, en lo publicado con la versión 1.0, el texto tal como se publicó) se elimina con él.
 

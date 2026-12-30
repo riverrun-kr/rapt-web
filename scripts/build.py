@@ -24,7 +24,7 @@ SITE = "https://rapt.kr"
 OG_IMAGES = {"ko": "og-lamp-1200x630.png", "en": "og-lamp-en-1200x630.png", "ja": "og-lamp-ja-1200x630.png",
              "zh-Hans": "og-lamp-zh-hans-1200x630.png", "zh-Hant": "og-lamp-zh-hant-1200x630.png", "es": "og-lamp-es-1200x630.png"}
 OG_ALTS = {
-    "ko": "선 하나로 그린 검은 갓의 스탠드 아래 「글쓰기로의 몰입」과 「주변이 작아질수록 글이 커집니다」, 왼쪽 아래에 Rapt 워드마크",
+    "ko": "선 하나로 그린 검은 갓의 스탠드 아래 ‘글쓰기로의 몰입’과 ‘주변이 작아질수록 글이 커집니다’, 왼쪽 아래에 Rapt 워드마크",
     "en": "A black desk lamp drawn in a single line above “Focused Writing” and “The less there is around it, the more the writing grows”, with the Rapt wordmark below",
     "ja": "一本の線で描いた黒い笠のスタンドの下に「執筆に没頭する」と「まわりが静かになるほど、文章は大きくなる」、左下にRaptのワードマーク",
     "zh-Hans": "一条线画成的黑色台灯，灯下写着“沉浸写作”和“四周越安静，文字越辽阔”，左下角是 Rapt 文字标志",
@@ -180,28 +180,28 @@ LANDINGS = [
     # 탭 제목은 무엇인지까지 말한다(2026-10-07, 앱 완성도 점검 21) — 「Rapt」뿐이라
     # 검색 결과·공유 카드(og:title이 같은 값)에서 무슨 페이지인지 알 수 없었다.
     {"slug": "", "lang": "ko", "source": "home.md", "alt": "en",
-     "title": "Rapt — 글쓰기로의 몰입",
+     "title": "Rapt: 글쓰기로의 몰입",
      # 리드와 같은 문장으로 맞춘다(2026-09-28). 예전 문장("떠오른 순간은…")이
      # 리드가 바뀐 뒤에도 여기와 링크 카드에만 남아, 공유된 카드와 페이지가
      # 다른 말을 하고 있었다.
-     "description": "주변이 작아질수록 글이 커집니다. 오롯하게 문장에 몰입하세요. "
-                    "몰입을 위한 미니멀 글쓰기 앱, Rapt."},
+     "description": "주변이 작아질수록 글이 커집니다. "
+                    "메모에서 시작해 글을 완성하는 미니멀 글쓰기 앱, Rapt."},
     {"slug": "en", "lang": "en", "source": "en/home.md", "alt": "",
-     "title": "Rapt — Focused Writing",
+     "title": "Rapt: Focused Writing",
      "description": "The less there is around it, the more the writing grows. "
                     "A minimal writing app built for focus."},
     {"slug": "ja", "lang": "ja", "source": "ja/home.md", "alt": "",
-     "title": "Rapt — 書くことに、没頭する",
+     "title": "Rapt: 書くことに、没頭する",
      "description": "まわりが静かになるほど、文章は大きくなる。"
                     "書くことに集中するためのミニマルな執筆アプリ、Rapt。"},
     {"slug": "zh-hans", "lang": "zh-Hans", "source": "zh-hans/home.md", "alt": "",
-     "title": "Rapt — 沉浸写作",
+     "title": "Rapt: 沉浸写作",
      "description": "四周越安静，文字越辽阔。一款让人沉浸于写作的极简写作 App。"},
     {"slug": "zh-hant", "lang": "zh-Hant", "source": "zh-hant/home.md", "alt": "",
-     "title": "Rapt — 沉浸寫作",
+     "title": "Rapt: 沉浸寫作",
      "description": "四周越安靜，文字越遼闊。一款讓人沉浸於寫作的極簡寫作 App。"},
     {"slug": "es", "lang": "es", "source": "es/home.md", "alt": "",
-     "title": "Rapt — escribir sin distracción",
+     "title": "Rapt: escribir sin distracción",
      "description": "Cuanto menos hay alrededor, más crece el texto. "
                     "Una app minimalista para escribir con concentración."},
 ]
@@ -305,11 +305,13 @@ def inline(text: str) -> str:
     # 「글로 쓰기」 같은 짧은 이름과 「한 번」도 두 줄로 갈라지지 않게(2026-12-30) — 첫 화면에서 「글로 / 쓰기」,
     # 「한 / 번에」로 끊겼다. 긴 인용(법 이름 등)은 그대로 둔다.
     text = re.sub(r"「([^」]{1,12})」", lambda m: "「" + m[1].replace(" ", "\u00a0") + "」", text)
+    # 단추 이름의 낫표를 작은따옴표로 바꿨다(오너 2026-12-30, 문구 점검 11번) — 한글이 든 짧은 이름에만 건다.
+    text = re.sub(r"‘([^’]{0,11}[가-힣][^’]{0,11})’", lambda m: "‘" + (m[1].replace(" ", "\u00a0") if len(m[1]) <= 12 else m[1]) + "’", text)
     text = re.sub(r"(?<![가-힣])한 번(?=[에으\s])", "한\u00a0번", text)
     text = text.replace("열 장까지", "열\u00a0장까지")
     # 닫는 괄호 · 낫표 뒤의 조사가 줄 머리에 혼자 떨어지지 않게(2026-12-30) — 폰에서 「…운영자”) / 가 개발·운영하며」로
     # 끊겼다. 보이지 않는 붙임 글자(U+2060)로 잇는다.
-    text = re.sub(r"(?<=[)」”])(?=[가-힣])", "\u2060", text)
+    text = re.sub(r"(?<=[)」”’])(?=[가-힣])", "\u2060", text)
     # 일본어 제목이 낱말 가운데(オープンソー / スライセンス)에서 갈리지 않게 끊을 자리를 알려 준다(site.css의 ja h1과 짝).
     text = text.replace("オープンソースライセンス", "オープンソース<wbr>ライセンス")
     # 영문 아포스트로피는 둥근 것으로 — 나눔명조 라틴의 곧은 ' 는 따옴표처럼 서 있다.
