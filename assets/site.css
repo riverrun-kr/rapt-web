@@ -48,7 +48,7 @@
  * --serif가 그대로 이 face를 고른다. 페이지 머리의 preload와 주소·해시가 같아야 두 번 받지 않는다. */
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=d03dc453e9") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=89316a9c4d") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -58,13 +58,13 @@
  * 나눔명조에는 중국 한자도 악센트가 붙은 로마자도 없다. 앱에 든 것과 같은 본명조에서 그 페이지들이 쓰는 글자만 남겼다
  * (scripts/subset_language_fonts.py). 그 말의 페이지를 열 때만 받는다. 「names」는 언어 전환의 이름 여섯 글자뿐이라 어느
  * 페이지에서나 받는다. */
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=24074af070") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=f72392e7b7") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=16dfb4cc65") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=2480ccafc4") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=f415eb2d57") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=646150adbe") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=482012db6e") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=3c995027c6") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=7ff0e10b3d") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=3b70587eed") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=8c3b5f71ef") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=8e7eeb9e21") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=ce6fccdc13") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rapt Names"; src: url("/assets/fonts/NotoSerifSC-names.woff2?v=9e4491f86e") format("woff2"); font-weight: 400; font-display: swap; }
 
 /* ── 큰 제목(2026-12-30) ────────────────────────────────────────────
  * 스토어 이미지의 제목과 같은 본명조 SemiBold(scripts/subset_head_font.py). 중국어 · 스페인어는 위의 라벨 파일이 제목도 맡는다. */

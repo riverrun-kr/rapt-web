@@ -419,10 +419,21 @@ def apply_launch(md_text: str, source: str) -> str:
 SPANISH_MONTHS = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 
 
+def date_words(day: date, lang: str) -> str:
+    return {"ko": f"{day.year}년 {day.month}월 {day.day}일", "ja": f"{day.year}年{day.month}月{day.day}日",
+            "zh-Hans": f" {day.year} 年 {day.month} 月 {day.day} 日", "zh-Hant": f" {day.year} 年 {day.month} 月 {day.day} 日",
+            "es": f"{day.day} de {SPANISH_MONTHS[day.month - 1]} de {day.year}"}.get(lang, f"{day:%B} {day.day}, {day.year}")
+
+
 def apply_dates(text: str, lang: str, source: str) -> str:
     """약관 · 방침 새 판의 날짜 — 게시하는 날(POSTED) 하나에서 셈한다. 방침은 7일 뒤(14항), 약관은 30일 뒤(9조 — 불리한 변경)다.
     게시일이 비어 있으면 빌드를 멈춘다: 빈 날짜가 게시되는 것이 가장 나쁜 실패다. 초안을 눈으로 볼 때만 `--draft`."""
-    if "{{POSTED}}" not in text:
+    if VISITS_POSTED:
+        day = date.fromisoformat(VISITS_POSTED) + timedelta(days=7)
+        text = text.replace("{{REVISED}}", VISITS_POSTED).replace("{{VISITS_FROM_TEXT}}", date_words(day, lang))
+    elif "{{REVISED}}" in text:
+        raise SystemExit(f"{source} — 방침을 고쳐 올리는 날(VISITS_POSTED)을 'YYYY-MM-DD'로 채울 것")
+    if not re.search(r"\{\{(POSTED|(TERMS|POLICY)_FROM(_TEXT)?)\}\}", text):
         return text
     if not POSTED:
         if "--draft" not in sys.argv:
@@ -436,10 +447,7 @@ def apply_dates(text: str, lang: str, source: str) -> str:
     posted = date.fromisoformat(POSTED)
     for name, days in (("TERMS_FROM", 30), ("POLICY_FROM", 7)):
         day = posted + timedelta(days=days)
-        words = {"ko": f"{day.year}년 {day.month}월 {day.day}일", "ja": f"{day.year}年{day.month}月{day.day}日",
-                 "zh-Hans": f" {day.year} 年 {day.month} 月 {day.day} 日", "zh-Hant": f" {day.year} 年 {day.month} 月 {day.day} 日",
-                 "es": f"{day.day} de {SPANISH_MONTHS[day.month - 1]} de {day.year}"}.get(lang, f"{day:%B} {day.day}, {day.year}")
-        text = text.replace("{{%s}}" % name, day.isoformat()).replace("{{%s_TEXT}}" % name, words)
+        text = text.replace("{{%s}}" % name, day.isoformat()).replace("{{%s_TEXT}}" % name, date_words(day, lang))
     return text.replace("{{POSTED}}", POSTED)
 
 
@@ -466,7 +474,7 @@ def build_doc(doc: dict) -> None:
         .replace("{{BODY}}", body_html)
     )
     page = head_preload(body_preload(og_meta(page, lang), lang), lang)
-    (out_dir / "index.html").write_text(page, encoding="utf-8")
+    (out_dir / "index.html").write_text(count_opens(page), encoding="utf-8")
     print(f"wrote {out_dir / 'index.html'}")
 
 
@@ -490,6 +498,41 @@ STORE_URLS = {"ko": APP_STORE_URL.replace("/app/", "/kr/app/"), "en": APP_STORE_
 LAUNCH_DATE = "2026-11-06"
 # 약관 · 방침의 이번 판을 게시하는 날(apply_dates). 게시하는 그날 채운다.
 POSTED = "2026-12-30"
+
+# 웹사이트가 열린 횟수 세기(2026-12-31, 오너 결정). 방침 1 · 4 · 5 · 9항이 이 동작을 설명한다.
+# - VISITS_POSTED: 방침에 이 내용을 올리는 날. 7일 뒤부터 적용된다고 적힌다. 1.3판 방침의 날짜(POSTED)는 건드리지 않는다.
+# - COUNT_OPENS: 적용일이 되기 전에는 **켜지 말 것**. 켜기 전에 집계 창구(rapt-api 저장소 visits/)를 먼저 올린다.
+#   로그인 중계 화면(threads-callback)과 404에는 넣지 않는다.
+VISITS_POSTED = "2027-01-01"
+COUNT_OPENS = False
+COUNT_URL = "https://rapt-visits.pages.dev/open"
+COUNT_SCRIPT = """<script>
+(function () {
+  if (location.hostname !== "rapt.kr" || !navigator.sendBeacon) return;
+  if (navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent)) return;
+  var entry = performance.getEntriesByType("navigation")[0];
+  if (entry && entry.type !== "navigate") return;
+  var from = "";
+  try { from = new URL(document.referrer).hostname; } catch (e) {}
+  function send() {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", send);
+    navigator.sendBeacon("%s", JSON.stringify({ page: location.pathname, from: from }));
+  }
+  document.addEventListener("visibilitychange", send);
+  send();
+})();
+</script>
+""" % COUNT_URL
+
+
+def count_opens(html: str) -> str:
+    """열린 횟수 세기. 새로 고침과 뒤로 가기는 세지 않고, 뒤에서 열린 탭은 화면에 보일 때 센다."""
+    if not COUNT_OPENS:
+        return html
+    if date.today() < date.fromisoformat(VISITS_POSTED) + timedelta(days=7):
+        raise SystemExit("방침의 적용일 전에는 열린 횟수를 세지 않는다(COUNT_OPENS)")
+    return html.replace("</body>", COUNT_SCRIPT + "</body>")
 
 # ── 랜딩 ─────────────────────────────────────────────────────────
 #
@@ -795,7 +838,7 @@ def build_landing(page: dict) -> None:
             if LAUNCHED else ""))
     )
     html = head_preload(body_preload(strip_comments(og_meta(html, page["lang"])), page["lang"]), page["lang"])
-    out.write_text(html, encoding="utf-8")
+    out.write_text(count_opens(html), encoding="utf-8")
     print(f"wrote {out}")
 
 

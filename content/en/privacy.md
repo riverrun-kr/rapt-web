@@ -1,16 +1,18 @@
 # Privacy Policy
 
-> Effective {{POLICY_FROM}} · Last revised {{POSTED}}
+> Effective {{POLICY_FROM}} · Last revised {{REVISED}}
 >
 > This English text is provided for the reader's convenience. The [Korean version](/privacy/) is the governing text.
 
-> **Notice of revision**: This policy takes effect on {{POLICY_FROM_TEXT}}, for Rapt 1.3. Until the day before, the version effective November 21, 2026 applies. There are three changes, below. Earlier versions are available on request at support@rapt.kr.
+> **Notice of revision**: This policy takes effect on {{POLICY_FROM_TEXT}}, for Rapt 1.3. Until the day before, the version effective November 21, 2026 applies. There are four changes, below. Earlier versions are available on request at support@rapt.kr.
 >
 > **Posting to Threads** (throughout): This feature was removed in Rapt 1.3. Information related to Threads is processed only while you use version 1.2.1 or earlier, and the policy now says so. When you update to 1.3, the app deletes the connection information stored on your device.
 >
 > **Saving as an image** (sections 3 and 5): Saving your writing as an image to Photos, a file or another app is now listed. Images are made on your device, and none of this passes through the operator's servers.
 >
 > **How long the spell-checking service keeps error records** (section 3): From January 4, 2027, Baikal AI, which provides Korean spell checking, keeps the body of a failed request for up to 30 days instead of three years. The policy now says so.
+>
+> **How many times the website is opened** (sections 1, 4, 5 and 9): To see how well its promotion works, the operator counts how many times pages on rapt.kr are opened. Only daily totals are kept, no cookies are used, and visitors are not identified. This part takes effect on {{VISITS_FROM_TEXT}}, and nothing is counted before then. Nothing changes in the app.
 
 카인드닷츠 (KIND_DOTS, the &ldquo;operator&rdquo;) runs the Rapt app and the website rapt.kr, and handles your personal information as set out below.
 
@@ -22,6 +24,7 @@ Rapt has no sign-up or sign-in, and contains no advertising or analytics SDK and
 - **Spell-check relay**: The Korean text you ask to check and your connecting IP address. Purpose: providing the spell check. Legal basis: the same provision. Retention: not stored.
 - **Threads connection relay (version 1.2.1 and earlier)**: The authorization code and access token Threads issues, your Threads user ID, and your connecting IP address. Purpose: exchanging the access token. Legal basis: the same provision. Retention: not stored.
 - **Abuse prevention**: A value made by converting your connecting IP address with a secret key only the operator holds, the number of words sent that day, and the number of requests in one minute. Purpose: preventing excessive use and automated abuse. Legal basis: the operator's legitimate interests (the same Act, Article 15(1)6). Retention: the daily count until midnight Korea time; the per-minute counts for one to two minutes.
+- **Website page opens**: The address of the page you open, the name of the site you came from, and your connecting IP address. Purpose: seeing how well promotion works. Legal basis: the operator's legitimate interests (the same provision). Retention: not stored; only daily totals remain (section 9).
 
 Without the key, the value used for abuse prevention cannot be turned back into the original address, and the operator neither turns it back nor links it across days. Separately, Cloudflare's rate-limiting feature counts spell-check requests, and Threads connection requests from version 1.2.1 and earlier, per connecting IP address for one minute, and that count disappears after one minute.
 
@@ -52,7 +55,7 @@ The operator has no server that stores your writing, and cannot access your writ
 The operator entrusts the processing of personal information to the companies below. These companies must not use the information beyond the work entrusted to them, and the operator manages and supervises them, through each company's terms and data-processing conditions and its service settings, to the same level of protection as this policy.
 
 - Gabia Inc.: keeping email inquiries (Hiworks)
-- Cloudflare, Inc.: running the relay server and keeping its records (Cloudflare Workers, D1). See section 5 for transfers outside Korea
+- Cloudflare, Inc.: running the relay server and the website's counting server, and keeping their records (Cloudflare Workers, Pages, D1). See section 5 for transfers outside Korea
 - Baikal AI, Inc.: Korean spell checking (bareun.ai)
 
 ## 5. Transfer Outside Korea
@@ -66,6 +69,8 @@ When you run a spell check, or connect a Threads account in version 1.2.1 or ear
 - When and how: sent over an encrypted network connection (HTTPS) each time you use one of these features
 - Purpose and retention: running the relay server and preventing abuse. Text, codes, tokens and IP addresses disappear as soon as they are processed; the converted value is kept only for the period in section 6
 - How to refuse, and the effect: if you do not use Korean spell checking, or Threads account connection in version 1.2.1 and earlier, nothing is transferred. Only those features become unavailable; writing, copying, spell checking of text not in Korean, sending to another app, saving to a file and saving as an image all keep working.
+
+When you open a page on the website, the address of that page, the name of the site you came from and your connecting IP address reach Cloudflare over an encrypted connection (HTTPS). The recipient and countries are the same as above. The purpose is counting page opens, and the information disappears as soon as it has been added to the total. If you turn off JavaScript in your browser, nothing is sent, and the website still works.
 
 ## 6. Retention and Destruction
 
@@ -89,7 +94,13 @@ The operator does not provide or sell your personal information to third parties
 
 ## 9. Cookies and Automatic Collection
 
-The Rapt app and the website (rapt.kr) use no cookies, visit analytics or similar automatic collection. The website is served by GitHub Pages (GitHub, Inc., United States), and GitHub may record visitors' IP addresses for service security. The operator does not receive those records.
+The Rapt app uses no cookies, analytics tools or similar automatic collection.
+
+On the website (rapt.kr), the operator counts how many times pages are opened, to see how well its promotion works. When you open a page, the address of that page and the name of the site you came from are sent to the operator's counting server (Cloudflare). The server uses them only to add one to a daily total for that page and kind of source (such as Threads, Google or a typed address). No record of an individual visit is kept.
+
+The website uses no cookies and stores nothing in your browser, and the operator cannot tell whether the same person has come back. Your IP address reaches Cloudflare as part of the connection, but the operator neither looks at it nor stores it. If you turn off JavaScript in your browser, your visit is not counted.
+
+The website is served by GitHub Pages (GitHub, Inc., United States), and GitHub may record visitors' IP addresses for service security. The operator does not receive those records.
 
 ## 10. Processing Through the Apple Platform
 

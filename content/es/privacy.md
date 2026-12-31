@@ -1,16 +1,18 @@
 # Política de privacidad
 
-> En vigor desde {{POLICY_FROM}} · Última revisión {{POSTED}}
+> En vigor desde {{POLICY_FROM}} · Última revisión {{REVISED}}
 >
 > Este texto es una traducción de la versión en coreano. Si hay diferencias, prevalece la [versión en coreano](/privacy/).
 
-> **Aviso de cambios**: esta política entra en vigor el {{POLICY_FROM_TEXT}}, con Rapt 1.3. Hasta el día anterior se aplica la versión en vigor desde el 21 de noviembre de 2026. Hay tres cambios, descritos a continuación. Puedes pedir las versiones anteriores a support@rapt.kr.
+> **Aviso de cambios**: esta política entra en vigor el {{POLICY_FROM_TEXT}}, con Rapt 1.3. Hasta el día anterior se aplica la versión en vigor desde el 21 de noviembre de 2026. Hay cuatro cambios, descritos a continuación. Puedes pedir las versiones anteriores a support@rapt.kr.
 >
 > **Publicar en Threads** (todo el documento): esta función se quitó en Rapt 1.3. La información relacionada con Threads se procesa solo mientras usas la versión 1.2.1 o una anterior, y la política ahora lo indica. Al actualizar a la versión 1.3, la app elimina la información de conexión guardada en tu dispositivo.
 >
 > **Guardar como imagen** (secciones 3 y 5): se agrega que puedes guardar un texto como imagen en Fotos, en un archivo o en otra app. Las imágenes se crean en tu dispositivo y nada de esto pasa por los servidores del operador.
 >
 > **Cuánto tiempo conserva los registros de errores el servicio de revisión** (sección 3): desde el 4 de enero de 2027, Baikal AI, que ofrece la revisión del coreano, conserva el contenido de una solicitud fallida hasta 30 días en lugar de tres años. La política ahora lo indica.
+>
+> **Cuántas veces se abre el sitio web** (secciones 1, 4, 5 y 9): para saber si su difusión funciona, el operador cuenta cuántas veces se abren las páginas de rapt.kr. Solo quedan totales diarios, no se usan cookies y no se identifica a quien visita el sitio. Este punto entra en vigor el {{VISITS_FROM_TEXT}}, y antes de esa fecha no se cuenta nada. En la app no cambia nada.
 
 카인드닷츠 (KIND_DOTS, el “operador”) opera la app Rapt y el sitio web rapt.kr, y trata tu información personal como se describe a continuación.
 
@@ -22,6 +24,7 @@ Rapt no tiene registro ni inicio de sesión, y no contiene SDK de publicidad o d
 - **Intermediación de la revisión en coreano**: el texto en coreano que pides revisar y la dirección IP desde la que te conectas. Finalidad: ofrecer la revisión del coreano. Base legal: la misma disposición. Conservación: no se guarda.
 - **Intermediación de la conexión con Threads (versión 1.2.1 y anteriores)**: el código de autorización y el token de acceso que emite Threads, tu ID de usuario de Threads y la dirección IP desde la que te conectas. Finalidad: obtener el token de acceso. Base legal: la misma disposición. Conservación: no se guarda.
 - **Prevención del abuso**: un valor que se obtiene al convertir tu dirección IP con una clave secreta que solo tiene el operador, el número de palabras enviadas ese día y el número de solicitudes en un minuto. Finalidad: evitar el uso excesivo y el abuso automatizado. Base legal: el interés legítimo del operador (artículo 15(1)6 de la misma ley). Conservación: el conteo diario, hasta la medianoche, hora de Corea; los conteos por minuto, de uno a dos minutos.
+- **Aperturas de páginas del sitio web**: la dirección de la página que abres, el nombre del sitio desde el que llegas y la dirección IP desde la que te conectas. Finalidad: saber si la difusión funciona. Base legal: el interés legítimo del operador (la misma disposición). Conservación: no se guarda; solo quedan totales diarios (sección 9).
 
 Sin la clave, el valor usado para prevenir el abuso no permite conocer la dirección original, y el operador no lo revierte ni lo relaciona entre un día y otro. Aparte, la función de límite de solicitudes de Cloudflare cuenta durante un minuto, por dirección IP, las solicitudes de revisión en coreano y las de conexión con Threads de la versión 1.2.1 y las anteriores; ese conteo desaparece al cabo de un minuto.
 
@@ -52,7 +55,7 @@ El operador no tiene un servidor que guarde tus textos y no puede acceder a ello
 El operador encarga el tratamiento de información personal a las empresas siguientes. Estas empresas no pueden usar la información más allá del trabajo encargado, y el operador las administra y supervisa, mediante los términos y condiciones de tratamiento de datos de cada una y la configuración de sus servicios, para mantener el mismo nivel de protección que esta política.
 
 - Gabia Inc.: guarda las consultas por correo (Hiworks)
-- Cloudflare, Inc.: opera el servidor intermediario y guarda sus registros (Cloudflare Workers, D1). La transferencia fuera de Corea se describe en la sección 5
+- Cloudflare, Inc.: opera el servidor intermediario y el servidor de conteo del sitio web, y guarda sus registros (Cloudflare Workers, Pages, D1). La transferencia fuera de Corea se describe en la sección 5
 - Baikal AI, Inc.: revisión del coreano (bareun.ai)
 
 ## 5. Transferencia fuera de Corea
@@ -66,6 +69,8 @@ Cuando revisas un texto en coreano, o conectas una cuenta de Threads en la versi
 - Cuándo y cómo: se envía por una conexión de red cifrada (HTTPS) cada vez que usas una de estas funciones
 - Finalidad y conservación: operar el servidor intermediario y evitar el abuso. Los textos, códigos, tokens y direcciones IP desaparecen en cuanto se procesan; el valor convertido se conserva solo durante el plazo de la sección 6
 - Cómo negarte y qué efecto tiene: si no usas la revisión del coreano, ni la conexión con Threads en la versión 1.2.1 y las anteriores, no se transfiere nada. Solo dejan de estar disponibles esas funciones; escribir, copiar, revisar textos en otros idiomas, enviar a otra app, guardar como archivo y guardar como imagen siguen funcionando.
+
+Cuando abres una página del sitio web, la dirección de esa página, el nombre del sitio desde el que llegas y la dirección IP desde la que te conectas llegan a Cloudflare por una conexión cifrada (HTTPS). El destinatario y los países son los mismos de arriba. La finalidad es contar las aperturas, y la información desaparece en cuanto se suma al total. Si desactivas JavaScript en tu navegador, no se envía nada y el sitio web sigue funcionando.
 
 ## 6. Conservación y eliminación
 
@@ -89,7 +94,13 @@ El operador no entrega ni vende tu información personal a terceros. El tratamie
 
 ## 9. Cookies y recopilación automática
 
-La app Rapt y el sitio web (rapt.kr) no usan cookies, análisis de visitas ni medios similares de recopilación automática. El sitio web se aloja en GitHub Pages (GitHub, Inc., Estados Unidos), y GitHub puede registrar las direcciones IP de los visitantes por seguridad del servicio. El operador no recibe esos registros.
+La app Rapt no usa cookies, herramientas de análisis ni medios similares de recopilación automática.
+
+En el sitio web (rapt.kr), el operador cuenta cuántas veces se abren las páginas para saber si su difusión funciona. Cuando abres una página, la dirección de esa página y el nombre del sitio desde el que llegas se envían al servidor de conteo del operador (Cloudflare). El servidor los usa solo para sumar uno a un total diario por página y tipo de origen (como Threads, Google o una dirección escrita directamente). No queda registro de cada visita.
+
+El sitio web no usa cookies ni guarda nada en tu navegador, y el operador no puede saber si la misma persona ha vuelto. Tu dirección IP llega a Cloudflare como parte de la conexión, pero el operador no la ve ni la guarda. Si desactivas JavaScript en tu navegador, tu visita no se cuenta.
+
+El sitio web se aloja en GitHub Pages (GitHub, Inc., Estados Unidos), y GitHub puede registrar las direcciones IP de los visitantes por seguridad del servicio. El operador no recibe esos registros.
 
 ## 10. Tratamiento en la plataforma de Apple
 
