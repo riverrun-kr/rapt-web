@@ -29,4 +29,4 @@ From **Export**, you can copy the draft, save it as an image like a page from a 
 
 ## On your other devices
 
-On devices that use the same iCloud account, you can pick up on iPad or Mac a note you started on iPhone. What you delete moves to the Trash, and you can bring it back until you empty it.
+On devices that use the same Apple Account, you can pick up on iPad or Mac a note you started on iPhone. What you delete moves to the Trash, and you can bring it back until you empty it.

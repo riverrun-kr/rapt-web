@@ -6,7 +6,7 @@ Lo básico para usar Rapt. Se lee en unos dos minutos.
 
 ## Tomar notas
 
-Cuando se te ocurra algo, anótalo en una nota. No necesita título ni orden. Cuando la idea esté lista, abre la nota y elige **Escribir un texto**. Se abre un texto nuevo y la nota se queda donde estaba, para que la tengas a la vista arriba del texto.
+Cuando se te ocurra algo, anótalo en una nota. No necesita título ni orden. Cuando quieras convertirla en un texto, abre la nota y elige **Escribir un texto**. Se abre un texto nuevo y la nota se queda donde estaba, para que la tengas a la vista arriba del texto.
 
 Si ya tienes claro lo que quieres decir, empieza directamente con un texto.
 
@@ -31,4 +31,4 @@ En **Exportar** puedes copiar el texto, guardarlo como una imagen que parece la 
 
 ## En tus otros dispositivos
 
-En los dispositivos que usan la misma cuenta de iCloud, puedes seguir en iPad o Mac una nota que empezaste en iPhone. Lo que eliminas pasa a la papelera, y puedes recuperarlo hasta que la vacíes.
+En los dispositivos que usan la misma cuenta de Apple, puedes seguir en iPad o Mac una nota que empezaste en iPhone. Lo que eliminas pasa a la papelera, y puedes recuperarlo hasta que la vacíes.
