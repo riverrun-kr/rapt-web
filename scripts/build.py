@@ -32,8 +32,11 @@ OG_ALTS = {
     "es": "Una lámpara negra dibujada con una sola línea sobre “Escribir sin distracción” y “Cuanto menos hay alrededor, más crece el texto”, con el nombre Rapt debajo",
 }
 OG_LOCALES = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", "es": "es_MX"}
-TEMPLATE = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
-LANDING_TEMPLATE = (ROOT / "scripts" / "landing.html").read_text(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mode import HEAD as MODE_HEAD, mode_html  # noqa: E402  화면 모드 고르기(2027-01-02)
+
+TEMPLATE = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8").replace("{{MODE}}", MODE_HEAD)
+LANDING_TEMPLATE = (ROOT / "scripts" / "landing.html").read_text(encoding="utf-8").replace("{{MODE}}", MODE_HEAD)
 
 # slug가 곧 배포 경로다 — {slug}/index.html 로 나간다.
 #
@@ -243,7 +246,7 @@ def path_in(lang: str, ko_path: str) -> str:
 
 
 def header_html(lang: str, alt: str, wordmark: bool) -> str:
-    """상단 바 — 워드마크(왼쪽)와 언어 전환(오른쪽).
+    """상단 바 — 워드마크(왼쪽), 언어 전환과 화면 모드(오른쪽, scripts/mode.py).
 
     전환 링크가 푸터 맨 아래, 이메일과 사업자 정보 **뒤**에 있어서 페이지에서
     가장 마지막에 보이는 자리였다(오너 지적, 2026-09-23). 위로 올리면서 형식도
@@ -260,6 +263,7 @@ def header_html(lang: str, alt: str, wordmark: bool) -> str:
         f'<a href="{path_in(code, ko_path)}" hreflang="{code}" lang="{code}">{label}</a>'
         for code, label in SWITCH_LABEL.items())
     parts.append(f'  <p class="lang">{links}</p>')
+    parts.append(mode_html(lang))
     return '<header class="site-header">\n' + "\n".join(parts) + "\n</header>"
 
 
@@ -430,9 +434,10 @@ def apply_dates(text: str, lang: str, source: str) -> str:
     게시일이 비어 있으면 빌드를 멈춘다: 빈 날짜가 게시되는 것이 가장 나쁜 실패다. 초안을 눈으로 볼 때만 `--draft`."""
     if VISITS_POSTED:
         day = date.fromisoformat(VISITS_POSTED) + timedelta(days=7)
-        text = text.replace("{{REVISED}}", VISITS_POSTED).replace("{{VISITS_FROM_TEXT}}", date_words(day, lang))
-    elif "{{REVISED}}" in text:
+        text = text.replace("{{VISITS_FROM_TEXT}}", date_words(day, lang))
+    elif "{{VISITS_FROM_TEXT}}" in text:
         raise SystemExit(f"{source} — 방침을 고쳐 올리는 날(VISITS_POSTED)을 'YYYY-MM-DD'로 채울 것")
+    text = text.replace("{{REVISED}}", MODE_POSTED).replace("{{MODE_FROM_TEXT}}", date_words(date.fromisoformat(MODE_POSTED), lang))
     if not re.search(r"\{\{(POSTED|(TERMS|POLICY)_FROM(_TEXT)?)\}\}", text):
         return text
     if not POSTED:
@@ -504,6 +509,9 @@ POSTED = "2026-12-30"
 # - COUNT_OPENS: 적용일이 되기 전에는 **켜지 말 것**. 켜기 전에 집계 창구(rapt-api 저장소 visits/)를 먼저 올린다.
 #   로그인 중계 화면(threads-callback)과 404에는 넣지 않는다.
 VISITS_POSTED = "2027-01-01"
+# 화면 모드 고르기를 올리는 날(2027-01-02, 오너). 방침의 최종 개정일이자, 9항의 새 문장(고른 모드를 브라우저에 저장한다)이
+# 적용되는 날이다. 다른 날짜들(POSTED · VISITS_POSTED)은 그대로 둔다.
+MODE_POSTED = "2027-01-02"
 COUNT_OPENS = False
 COUNT_URL = "https://rapt-visits.pages.dev/open"
 COUNT_SCRIPT = """<script>

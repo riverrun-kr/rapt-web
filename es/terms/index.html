@@ -6,6 +6,48 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f1ee" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171614" />
+<script>
+(function () {
+  var root = document.documentElement, key = "rapt-mode", mode = read();
+  function read() {
+    try { var saved = localStorage.getItem(key); } catch (e) {}
+    return saved === "light" || saved === "dark" ? saved : "";
+  }
+  function paint() {
+    if (mode) root.setAttribute("data-mode", mode); else root.removeAttribute("data-mode");
+    document.querySelectorAll('[media*="prefers-color-scheme"], [data-media]').forEach(function (el) {
+      var own = el.getAttribute("data-media") || el.getAttribute("media");
+      var now = !mode ? own : own.indexOf(mode) > 0 ? "all" : "not all";
+      el.setAttribute("data-media", own);
+      if (el.getAttribute("media") !== now) el.setAttribute("media", now);
+    });
+    document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.value === mode); });
+  }
+  paint();
+  var watch = new MutationObserver(paint);
+  if (mode) watch.observe(root, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () {
+    watch.disconnect();
+    paint();
+    var box = document.querySelector(".mode"), face = box.querySelector("summary");
+    box.addEventListener("click", function (e) {
+      var pick = e.target.closest("button");
+      if (!pick) return;
+      mode = pick.value;
+      try { if (mode) localStorage.setItem(key, mode); else localStorage.removeItem(key); } catch (e) {}
+      paint();
+      box.open = false;
+      face.focus();
+    });
+    box.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.open) { box.open = false; face.focus(); } });
+    box.addEventListener("focusout", function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
+    document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target)) box.open = false; });
+  });
+  addEventListener("storage", function (e) { if (e.key === key || e.key === null) { mode = read(); paint(); } });
+  addEventListener("pageshow", function (e) { if (e.persisted) { mode = read(); paint(); } });
+})();
+</script>
+<noscript><style>.mode { display: none; }</style></noscript>
 <title>Términos de uso · Rapt</title>
 <meta name="description" content="Rapt Términos de uso" />
 <link rel="canonical" href="https://rapt.kr/es/terms/" />
@@ -35,12 +77,13 @@
 <link rel="preload" href="/assets/fonts/NotoSerifKR-site.woff2?v=eb926fe998" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/BodoniModa11pt-Medium-latin.woff2?v=e632832146" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/NotoSerifKR-labels.woff2?v=b6413b3d7f" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/site.min.css?v=542cf6b3ea" />
+<link rel="stylesheet" href="/assets/site.min.css?v=a215ec6f91" />
 </head>
 <body>
 <header class="site-header">
   <a class="wordmark" href="/es/">Rapt</a>
   <p class="lang"><a href="/terms/" hreflang="ko" lang="ko">한국어</a><a href="/en/terms/" hreflang="en" lang="en">English</a><a href="/ja/terms/" hreflang="ja" lang="ja">日本語</a><a href="/zh-hans/terms/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/terms/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><span class="lang-on">Español</span></p>
+  <details class="mode"><summary aria-label="Apariencia" title="Apariencia"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g class="sun"><circle cx="8" cy="8" r="3" /><path d="M8 .9v1.6M8 13.5v1.6M.9 8h1.6M13.5 8h1.6M2.98 2.98l1.13 1.13M11.89 11.89l1.13 1.13M2.98 13.02l1.13-1.13M11.89 4.11l1.13-1.13" /></g><path class="moon" d="M13.6 9.9A6.1 6.1 0 0 1 6.1 2.4 6.1 6.1 0 1 0 13.6 9.9Z" /><g class="half"><circle cx="8" cy="8" r="6.1" /><path class="fill" d="M8 1.9a6.1 6.1 0 0 0 0 12.2Z" /></g></svg></summary><div role="group" aria-label="Apariencia"><button type="button" value="light" aria-pressed="false">Claro</button><button type="button" value="dark" aria-pressed="false">Oscuro</button><button type="button" value="" aria-pressed="true">Sistema</button></div></details>
 </header>
 <main class="doc">
 <h1>Términos de uso</h1>

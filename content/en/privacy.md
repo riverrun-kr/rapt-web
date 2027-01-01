@@ -4,7 +4,7 @@
 >
 > This English text is provided for the reader's convenience. The [Korean version](/privacy/) is the governing text.
 
-> **Notice of revision**: This policy takes effect on {{POLICY_FROM_TEXT}}, for Rapt 1.3. Until the day before, the version effective November 21, 2026 applies. There are four changes, below. Earlier versions are available on request at support@rapt.kr.
+> **Notice of revision**: This policy takes effect on {{POLICY_FROM_TEXT}}, for Rapt 1.3. Until the day before, the version effective November 21, 2026 applies. There are five changes, below. Earlier versions are available on request at support@rapt.kr.
 >
 > **Posting to Threads** (throughout): This feature was removed in Rapt 1.3. Information related to Threads is processed only while you use version 1.2.1 or earlier, and the policy now says so. When you update to 1.3, the app deletes the connection information stored on your device.
 >
@@ -13,6 +13,8 @@
 > **How long the spell-checking service keeps error records** (section 3): From January 4, 2027, Baikal AI, which provides Korean spell checking, keeps the body of a failed request for up to 30 days instead of three years. The policy now says so.
 >
 > **How many times the website is opened** (sections 1, 4, 5 and 9): To see how well its promotion works, the operator counts how many times pages on rapt.kr are opened. Only daily totals are kept, no cookies are used, and visitors are not identified. This part takes effect on {{VISITS_FROM_TEXT}}, and nothing is counted before then. Nothing changes in the app.
+>
+> **Appearance** (section 9): You can now choose how the website looks. If you choose Light or Dark, only that choice is stored in your browser, and it is not sent to the operator. This part takes effect on {{MODE_FROM_TEXT}}.
 
 카인드닷츠 (KIND_DOTS, the &ldquo;operator&rdquo;) runs the Rapt app and the website rapt.kr, and handles your personal information as set out below.
 
@@ -98,7 +100,7 @@ The Rapt app uses no cookies, analytics tools or similar automatic collection.
 
 On the website (rapt.kr), the operator counts how many times pages are opened, to see how well its promotion works. When you open a page, the address of that page and the name of the site you came from are sent to the operator's counting server (Cloudflare). The server uses them only to add one to a daily total for that page and kind of source (such as Threads, Google or a typed address). No record of an individual visit is kept.
 
-The website uses no cookies and stores nothing in your browser, and the operator cannot tell whether the same person has come back. Your IP address reaches Cloudflare as part of the connection, but the operator neither looks at it nor stores it. If you turn off JavaScript in your browser, your visit is not counted.
+The website uses no cookies, and the operator cannot tell whether the same person has come back. If you choose Light or Dark under Appearance, only that choice is stored in your browser. It is not sent to the operator, and it is deleted when you go back to System. Your IP address reaches Cloudflare as part of the connection, but the operator neither looks at it nor stores it. If you turn off JavaScript in your browser, your visit is not counted.
 
 The website is served by GitHub Pages (GitHub, Inc., United States), and GitHub may record visitors' IP addresses for service security. The operator does not receive those records.
 

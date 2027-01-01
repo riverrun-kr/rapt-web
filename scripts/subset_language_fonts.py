@@ -16,6 +16,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mode import LABELS as MODE_LABELS  # noqa: E402
 from subset_body_font import ALWAYS, ROOT  # noqa: E402
 
 BASE = "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF"
@@ -40,6 +41,7 @@ def chars(folder: str, labels_only: bool) -> set:
         for line in builder.splitlines():
             if f"{folder}/" in line and not line.lstrip().startswith("#"):
                 out |= set(line)
+        out |= set("".join(next(v for k, v in MODE_LABELS.items() if k.lower() == folder)))   # 화면 모드의 이름
         if folder == "es":   # 중국어 페이지의 한글(상호 · 이름)도 이 파일이 그린다
             korean = re.search(r"BUSINESS = \((.*?)\)\n\n", builder, re.S)[1]
             korean += "".join(md.read_text(encoding="utf-8") for md in ROOT.glob("content/zh-*/*.md"))

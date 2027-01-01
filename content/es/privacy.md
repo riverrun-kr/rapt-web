@@ -4,7 +4,7 @@
 >
 > Este texto es una traducción de la versión en coreano. Si hay diferencias, prevalece la [versión en coreano](/privacy/).
 
-> **Aviso de cambios**: esta política entra en vigor el {{POLICY_FROM_TEXT}}, con Rapt 1.3. Hasta el día anterior se aplica la versión en vigor desde el 21 de noviembre de 2026. Hay cuatro cambios, descritos a continuación. Puedes pedir las versiones anteriores a support@rapt.kr.
+> **Aviso de cambios**: esta política entra en vigor el {{POLICY_FROM_TEXT}}, con Rapt 1.3. Hasta el día anterior se aplica la versión en vigor desde el 21 de noviembre de 2026. Hay cinco cambios, descritos a continuación. Puedes pedir las versiones anteriores a support@rapt.kr.
 >
 > **Publicar en Threads** (todo el documento): esta función se quitó en Rapt 1.3. La información relacionada con Threads se procesa solo mientras usas la versión 1.2.1 o una anterior, y la política ahora lo indica. Al actualizar a la versión 1.3, la app elimina la información de conexión guardada en tu dispositivo.
 >
@@ -13,6 +13,8 @@
 > **Cuánto tiempo conserva los registros de errores el servicio de revisión** (sección 3): desde el 4 de enero de 2027, Baikal AI, que ofrece la revisión del coreano, conserva el contenido de una solicitud fallida hasta 30 días en lugar de tres años. La política ahora lo indica.
 >
 > **Cuántas veces se abre el sitio web** (secciones 1, 4, 5 y 9): para saber si su difusión funciona, el operador cuenta cuántas veces se abren las páginas de rapt.kr. Solo quedan totales diarios, no se usan cookies y no se identifica a quien visita el sitio. Este punto entra en vigor el {{VISITS_FROM_TEXT}}, y antes de esa fecha no se cuenta nada. En la app no cambia nada.
+>
+> **Apariencia** (sección 9): ahora puedes elegir la apariencia del sitio web. Si eliges Claro u Oscuro, solo esa elección se guarda en tu navegador y no se envía al operador. Este punto entra en vigor el {{MODE_FROM_TEXT}}.
 
 카인드닷츠 (KIND_DOTS, el “operador”) opera la app Rapt y el sitio web rapt.kr, y trata tu información personal como se describe a continuación.
 
@@ -98,7 +100,7 @@ La app Rapt no usa cookies, herramientas de análisis ni medios similares de rec
 
 En el sitio web (rapt.kr), el operador cuenta cuántas veces se abren las páginas para saber si su difusión funciona. Cuando abres una página, la dirección de esa página y el nombre del sitio desde el que llegas se envían al servidor de conteo del operador (Cloudflare). El servidor los usa solo para sumar uno a un total diario por página y tipo de origen (como Threads, Google o una dirección escrita directamente). No queda registro de cada visita.
 
-El sitio web no usa cookies ni guarda nada en tu navegador, y el operador no puede saber si la misma persona ha vuelto. Tu dirección IP llega a Cloudflare como parte de la conexión, pero el operador no la ve ni la guarda. Si desactivas JavaScript en tu navegador, tu visita no se cuenta.
+El sitio web no usa cookies, y el operador no puede saber si la misma persona ha vuelto. Si eliges Claro u Oscuro en Apariencia, solo esa elección se guarda en tu navegador. No se envía al operador y se borra cuando vuelves a Sistema. Tu dirección IP llega a Cloudflare como parte de la conexión, pero el operador no la ve ni la guarda. Si desactivas JavaScript en tu navegador, tu visita no se cuenta.
 
 El sitio web se aloja en GitHub Pages (GitHub, Inc., Estados Unidos), y GitHub puede registrar las direcciones IP de los visitantes por seguridad del servicio. El operador no recibe esos registros.
 

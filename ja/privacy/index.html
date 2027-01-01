@@ -6,6 +6,48 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f1ee" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171614" />
+<script>
+(function () {
+  var root = document.documentElement, key = "rapt-mode", mode = read();
+  function read() {
+    try { var saved = localStorage.getItem(key); } catch (e) {}
+    return saved === "light" || saved === "dark" ? saved : "";
+  }
+  function paint() {
+    if (mode) root.setAttribute("data-mode", mode); else root.removeAttribute("data-mode");
+    document.querySelectorAll('[media*="prefers-color-scheme"], [data-media]').forEach(function (el) {
+      var own = el.getAttribute("data-media") || el.getAttribute("media");
+      var now = !mode ? own : own.indexOf(mode) > 0 ? "all" : "not all";
+      el.setAttribute("data-media", own);
+      if (el.getAttribute("media") !== now) el.setAttribute("media", now);
+    });
+    document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.value === mode); });
+  }
+  paint();
+  var watch = new MutationObserver(paint);
+  if (mode) watch.observe(root, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () {
+    watch.disconnect();
+    paint();
+    var box = document.querySelector(".mode"), face = box.querySelector("summary");
+    box.addEventListener("click", function (e) {
+      var pick = e.target.closest("button");
+      if (!pick) return;
+      mode = pick.value;
+      try { if (mode) localStorage.setItem(key, mode); else localStorage.removeItem(key); } catch (e) {}
+      paint();
+      box.open = false;
+      face.focus();
+    });
+    box.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.open) { box.open = false; face.focus(); } });
+    box.addEventListener("focusout", function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
+    document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target)) box.open = false; });
+  });
+  addEventListener("storage", function (e) { if (e.key === key || e.key === null) { mode = read(); paint(); } });
+  addEventListener("pageshow", function (e) { if (e.persisted) { mode = read(); paint(); } });
+})();
+</script>
+<noscript><style>.mode { display: none; }</style></noscript>
 <title>プライバシーポリシー · Rapt</title>
 <meta name="description" content="Rapt プライバシーポリシー" />
 <link rel="canonical" href="https://rapt.kr/ja/privacy/" />
@@ -32,21 +74,22 @@
 <link rel="icon" href="/assets/favicon-32.png?v=58ad18c546" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png?v=3f5dd816bf" />
 <link rel="manifest" href="/manifest.json" />
-<link rel="preload" href="/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=cc596beb72" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=ee57f748cf" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/BodoniModa11pt-Medium-latin.woff2?v=e632832146" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/NotoSerifJP-heads.woff2?v=2d423b8082" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/site.min.css?v=542cf6b3ea" />
+<link rel="stylesheet" href="/assets/site.min.css?v=a215ec6f91" />
 </head>
 <body>
 <header class="site-header">
   <a class="wordmark" href="/ja/">Rapt</a>
   <p class="lang"><a href="/privacy/" hreflang="ko" lang="ko">한국어</a><a href="/en/privacy/" hreflang="en" lang="en">English</a><span class="lang-on">日本語</span><a href="/zh-hans/privacy/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/privacy/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/privacy/" hreflang="es" lang="es">Español</a></p>
+  <details class="mode"><summary aria-label="外観モード" title="外観モード"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g class="sun"><circle cx="8" cy="8" r="3" /><path d="M8 .9v1.6M8 13.5v1.6M.9 8h1.6M13.5 8h1.6M2.98 2.98l1.13 1.13M11.89 11.89l1.13 1.13M2.98 13.02l1.13-1.13M11.89 4.11l1.13-1.13" /></g><path class="moon" d="M13.6 9.9A6.1 6.1 0 0 1 6.1 2.4 6.1 6.1 0 1 0 13.6 9.9Z" /><g class="half"><circle cx="8" cy="8" r="6.1" /><path class="fill" d="M8 1.9a6.1 6.1 0 0 0 0 12.2Z" /></g></svg></summary><div role="group" aria-label="外観モード"><button type="button" value="light" aria-pressed="false">ライト</button><button type="button" value="dark" aria-pressed="false">ダーク</button><button type="button" value="" aria-pressed="true">システムに合わせる</button></div></details>
 </header>
 <main class="doc">
 <h1>プライバシーポリシー</h1>
 <blockquote class="note"><p>このポリシーは韓国語版を日本語に訳したものです。内容に違いがある場合は、<a href="/privacy/">韓国語版</a>が優先します。</p></blockquote>
-<blockquote class="note"><p>施行 2027-01-06 · 最終改定 2027-01-01</p></blockquote>
-<blockquote class="note"><p><strong>改定のお知らせ</strong>: このポリシーは、Rapt 1.3に合わせて2027年1月6日から適用されます。その前日までは、2026年11月21日施行の版が適用されます。変更点は次の四つです。以前の版は、support@rapt.kr にご依頼いただければお送りします。</p><p><strong>Threadsに投稿</strong>（全体）: Rapt 1.3でこの機能をなくしました。Threadsに関する情報を取り扱うのはバージョン1.2.1以前をお使いの間だけなので、そのように書き改めました。1.3にアップデートすると、デバイスに保存されていた接続情報をアプリが消します。</p><p><strong>画像として保存</strong>（第3・5項）: 文章を画像にして、写真、ファイル、ほかのアプリに保存したり送ったりする方法を加えました。画像はデバイスの中で作られ、運営者のサーバーを通りません。</p><p><strong>韓国語の校正サービスの保管期間</strong>（第3項）: 韓国語の校正を提供するBaikalAIが、エラーが起きたリクエストの本文を保管する期間が、2027年1月4日に3年から30日へ短縮されるため、それに合わせて改めました。</p><p><strong>ウェブサイトが開かれた回数</strong>（第1・4・5・9項）: 告知の効果を知るために、rapt.krのページが開かれた回数を数えます。残すのは日ごとの合計だけで、クッキーは使わず、だれが訪れたかを調べることもありません。この内容は2027年1月8日から適用され、それまでは数えません。アプリに変わりはありません。</p></blockquote>
+<blockquote class="note"><p>施行 2027-01-06 · 最終改定 2027-01-02</p></blockquote>
+<blockquote class="note"><p><strong>改定のお知らせ</strong>: このポリシーは、Rapt 1.3に合わせて2027年1月6日から適用されます。その前日までは、2026年11月21日施行の版が適用されます。変更点は次の五つです。以前の版は、support@rapt.kr にご依頼いただければお送りします。</p><p><strong>Threadsに投稿</strong>（全体）: Rapt 1.3でこの機能をなくしました。Threadsに関する情報を取り扱うのはバージョン1.2.1以前をお使いの間だけなので、そのように書き改めました。1.3にアップデートすると、デバイスに保存されていた接続情報をアプリが消します。</p><p><strong>画像として保存</strong>（第3・5項）: 文章を画像にして、写真、ファイル、ほかのアプリに保存したり送ったりする方法を加えました。画像はデバイスの中で作られ、運営者のサーバーを通りません。</p><p><strong>韓国語の校正サービスの保管期間</strong>（第3項）: 韓国語の校正を提供するBaikalAIが、エラーが起きたリクエストの本文を保管する期間が、2027年1月4日に3年から30日へ短縮されるため、それに合わせて改めました。</p><p><strong>ウェブサイトが開かれた回数</strong>（第1・4・5・9項）: 告知の効果を知るために、rapt.krのページが開かれた回数を数えます。残すのは日ごとの合計だけで、クッキーは使わず、だれが訪れたかを調べることもありません。この内容は2027年1月8日から適用され、それまでは数えません。アプリに変わりはありません。</p><p><strong>外観モード</strong>（第9項）: ウェブサイトの外観モードを選べるようになりました。ライトかダークを選ぶと、その選択だけをお使いのブラウザに保存します。運営者に送ることはありません。この内容は2027年1月2日から適用されます。</p></blockquote>
 <p>KIND_DOTS（韓国語名: 카인드닷츠、以下「運営者」）は、Raptアプリとウェブサイト（rapt.kr）の運営にあたり、利用者の個人情報を次のとおり取り扱います。</p>
 <h2>1. 取り扱う個人情報</h2>
 <p>Raptには会員登録もログインもなく、広告・分析のSDKやクラッシュレポートのツールも入っていません。利用者が書いた文章は、利用者のデバイスとiCloudに保存されます（第2項）。運営者が取り扱う個人情報は、次のものがすべてです。</p>
@@ -80,7 +123,7 @@
 <h2>9. クッキーなどの自動収集</h2>
 <p>Raptのアプリは、クッキーや解析ツールなどの自動収集の仕組みを使っていません。</p>
 <p>ウェブサイト（rapt.kr）では、告知の効果を知るために、ページが開かれた回数を数えます。ページを開くと、そのページのアドレスと訪問元のサイトの名前が、運営者の集計サーバー（Cloudflare）に送られます。サーバーはこの情報を、日付、ページ、訪問元の種類（Threads、Google、アドレスの直接入力など）ごとの合計に1を加えるためだけに使います。一回ごとの訪問の記録は残しません。</p>
-<p>ウェブサイトはクッキーを使わず、ブラウザに何も保存しません。同じ人がまた訪れたかどうかは、運営者にはわかりません。接続元IPアドレスは通信の過程でCloudflareに届きますが、運営者が見ることも保存することもありません。ブラウザでJavaScriptをオフにすると、数えません。</p>
+<p>ウェブサイトはクッキーを使わず、同じ人がまた訪れたかどうかは、運営者にはわかりません。外観モードでライトかダークを選ぶと、その選択だけをお使いのブラウザに保存します。運営者に送ることはなく、「システムに合わせる」に戻すと消えます。接続元IPアドレスは通信の過程でCloudflareに届きますが、運営者が見ることも保存することもありません。ブラウザでJavaScriptをオフにすると、数えません。</p>
 <p>ウェブサイトはGitHub Pages（GitHub, Inc.、アメリカ合衆国）で提供しており、GitHubはサービスの安全のために訪問者のIPアドレスを記録することがあります。運営者はその記録を受け取りません。</p>
 <h2>10. Appleのプラットフォームでの情報の取り扱い</h2>
 <p>RaptはAppleのApp Storeを通じて配布されています。App Storeでのダウンロード・支払い（今後導入した場合）・アップデートの過程での情報の取り扱いにはAppleのプライバシーポリシーが別途適用され、運営者の管理の範囲外です。</p>

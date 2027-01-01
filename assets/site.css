@@ -48,7 +48,7 @@
  * --serif가 그대로 이 face를 고른다. 페이지 머리의 preload와 주소·해시가 같아야 두 번 받지 않는다. */
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=cc596beb72") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=ee57f748cf") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -58,9 +58,9 @@
  * 나눔명조에는 중국 한자도 악센트가 붙은 로마자도 없다. 앱에 든 것과 같은 본명조에서 그 페이지들이 쓰는 글자만 남겼다
  * (scripts/subset_language_fonts.py). 그 말의 페이지를 열 때만 받는다. 「names」는 언어 전환의 이름 여섯 글자뿐이라 어느
  * 페이지에서나 받는다. */
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=73fb1bc973") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=3989db20fa") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=00b2dea1d4") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=d42c6201b0") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=9a181d270d") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=4d47880823") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=eb926fe998") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=b6413b3d7f") format("woff2"); font-weight: 700; font-display: swap; }
@@ -167,8 +167,10 @@
  * 디도네가 긴 줄을 못 견뎌 넣은 규칙인데, 본문에서 Bodoni를 걷어내면서
  * 근거가 사라졌다 — 한국어·영문이 같은 폭을 쓴다(2026-09-23). */
 
+/* 다크 — 기기가 다크일 때와, 화면 모드에서 다크를 골랐을 때(scripts/mode.py, 2027-01-02). **두 벌의 값은 같다 — 함께 고칠 것.**
+ * 고른 다크는 화면에만 건다. 종이에 인쇄하면 바탕이 빠져 밝은 글자만 남는다. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode="light"]) {
     --canvas: #171614;
     --sunken: #211F1D;
     --rule:   #2E2C29;
@@ -180,10 +182,25 @@
     --selection:     rgba(228, 226, 221, 0.22);
   }
 }
+@media screen {
+  :root[data-mode="dark"] {
+    color-scheme: dark;
+    --canvas: #171614;
+    --sunken: #211F1D;
+    --rule:   #2E2C29;
+    --ink:    #E4E2DD;
+    --ink-2:  #A6A39D;
+    --ink-3:  #86837D;
+    --overflow-bg:     rgba(189, 65, 63, 0.22);
+    --shot-edge: rgba(228, 226, 221, 0.34);
+    --selection:     rgba(228, 226, 221, 0.22);
+  }
+}
+:root[data-mode="light"] { color-scheme: light; }
 
 /* 고대비 설정을 켠 사람에게는 작은 회색 글자(ink-3: 화면 아래 한 줄 · 플랫폼 표기 · 인용 출처)를 ink-2로
  * 올린다. 장식으로 둔 낮은 대비는 기본 모습에서만 지킨다(2026-11-05 검토). */
-@media (prefers-contrast: more) { :root { --ink-3: var(--ink-2); } }
+@media (prefers-contrast: more) { :root, :root:not([data-mode]), :root[data-mode] { --ink-3: var(--ink-2); } }
 
 /* 영문 문서는 680px 칼럼에서 한 줄이 약 90자로 길었다. 620px면 약 74자다(2026-11-05 검토).
  * 머리·본문·푸터가 같은 변수를 써서 가장자리가 함께 움직인다. */
@@ -295,7 +312,7 @@ a { color: inherit; }
  *
  */
 .site-header .lang {
-  margin: 0 -8px 0 auto;        /* 링크의 좌우 여백 8px만큼 — 글자 오른끝을 단 오른끝에 맞춘다 */
+  margin: 0 0 0 auto;           /* 오른쪽 끝에는 화면 모드(.mode)가 선다 */
   font-size: 12px;              /* RaptType.meta */
   line-height: 1.75;
 }
@@ -326,6 +343,67 @@ a { color: inherit; }
 
 /* 중국어 이름은 작은 파일(Rapt Names)로 — 다른 말의 페이지가 이름 네 글자 때문에 중국어 본문 서체를 받지 않게. */
 .site-header .lang [hreflang|="zh"], .site-header .lang [hreflang="es"] { font-family: "Rapt Names", "Songti SC", Georgia, serif; }
+
+/* ── 화면 모드(2027-01-02) ────────────────────────────────────────────
+ * 상단 바 오른쪽 끝의 버튼 하나. 아이콘은 지금 고른 것(해 · 달 · 반원)이고, 누르면 셋이 펼쳐진다. 낱말과 동작은
+ * scripts/mode.py. 펼친 판은 그림자 없이 선 하나로 세운다 — 이 사이트에는 그림자가 없다.
+ */
+.mode { position: relative; flex: none; margin: 0 -8px 0 6px; font-size: 12px; line-height: 1.75; }
+.mode summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px 8px;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.16s ease-in-out;   /* RaptMotion.dim */
+}
+.mode summary::-webkit-details-marker { display: none; }
+.mode summary::before { content: "\200b"; }                         /* 글자가 없는 버튼이라 언어 이름과 줄을 맞출 기준을 준다 */
+.mode summary::after { content: ""; position: absolute; inset: -10px -4px; }   /* 손가락이 닿는 자리 */
+.mode summary:hover, .mode[open] summary { color: var(--ink); }
+.mode svg { display: block; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+html:lang(ko) .mode svg, html:lang(en) .mode svg { transform: translateY(-1px); }   /* 나눔명조는 글자가 줄의 가운데보다 1px 위에 선다 */
+.mode .fill { fill: currentColor; stroke: none; }
+.mode .sun, .mode .moon,
+:root[data-mode] .mode .half { display: none; }
+:root[data-mode="light"] .mode .sun,
+:root[data-mode="dark"] .mode .moon { display: inline; }
+
+.mode > div {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 10px);
+  right: -7px;   /* 체크의 오른끝이 아이콘의 오른끝과 맞고, 판의 선은 첫 화면의 앱 화면 테두리와 겹치지 않는다 */
+  min-width: 132px;
+  padding: 5px 0;
+  background: var(--canvas);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+}
+.mode button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 7px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.mode button:hover, .mode button[aria-pressed="true"] { color: var(--ink); }
+.mode button:focus-visible { outline-offset: -2px; }
+/* 고른 것 — 잉크와 체크. 체크 자리는 늘 비워 둬 이름의 자리가 움직이지 않는다. */
+.mode button::after { content: ""; flex: none; width: 9px; height: 5px; margin-top: -4px; border: solid transparent; border-width: 0 0 1.4px 1.4px; transform: rotate(-45deg); }
+.mode button[aria-pressed="true"]::after { border-color: currentColor; }
+@media (pointer: coarse) { .mode button { padding-block: 11px; } }
 
 /* ── 푸터 ─────────────────────────────────────────────────────────────
  * 한글 링크가 들어가는 자리다 — 서체 블록의 모노 관련 주석 참고.
@@ -813,7 +891,10 @@ main.doc blockquote.note + p { margin-top: 24px; }
   .site-header { padding-top: 32px; }
   /* 언어가 여섯이 되면서(2026-12-30) 폰에서는 워드마크 옆 한 줄에 들지 않는다 — 이름들을 워드마크 아래 줄로 내린다. */
   .site-header { flex-wrap: wrap; row-gap: 14px; }
-  .site-header .lang { flex: 1 0 100%; margin: 0 -6px; display: flex; flex-wrap: wrap; row-gap: 4px; overflow: hidden; }
+  /* 화면 모드는 워드마크와 같은 줄의 오른쪽 끝에 남는다. */
+  .mode { order: 1; margin-left: auto; }
+  html .mode svg, html:lang(ko) .mode svg, html:lang(en) .mode svg { transform: translateY(-4px); }   /* 워드마크의 가운데 */
+  .site-header .lang { order: 2; flex: 1 0 100%; margin: 0 -6px; display: flex; flex-wrap: wrap; row-gap: 4px; overflow: hidden; }
   /* 여백 5px이면 360px 폰까지 여섯이 한 줄에 든다. 더 좁아 꺾이면 1px 당겨 둔 금이 줄 앞에서 잘려, 새 줄이 금으로 시작하지 않는다. */
   .site-header .lang a, .site-header .lang .lang-on { padding: 2px 5px; margin-left: -1px; white-space: nowrap; }
 }

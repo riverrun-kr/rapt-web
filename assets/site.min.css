@@ -14,14 +14,14 @@
 }
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=cc596beb72") format("woff2");
+  src: url("/assets/fonts/NanumMyeongjo-Regular-site.woff2?v=ee57f748cf") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
-@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=73fb1bc973") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-site.woff2?v=3989db20fa") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Rapt Serif SC"; src: url("/assets/fonts/NotoSerifSC-labels.woff2?v=00b2dea1d4") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=d42c6201b0") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-site.woff2?v=9a181d270d") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Rapt Serif TC"; src: url("/assets/fonts/NotoSerifTC-labels.woff2?v=4d47880823") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-site.woff2?v=eb926fe998") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Rapt Serif ES"; src: url("/assets/fonts/NotoSerifKR-labels.woff2?v=b6413b3d7f") format("woff2"); font-weight: 700; font-display: swap; }
@@ -53,7 +53,7 @@
   --inset: 60px;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode="light"]) {
     --canvas: #171614;
     --sunken: #211F1D;
     --rule:   #2E2C29;
@@ -65,7 +65,22 @@
     --selection:     rgba(228, 226, 221, 0.22);
   }
 }
-@media (prefers-contrast: more) { :root { --ink-3: var(--ink-2); } }
+@media screen {
+  :root[data-mode="dark"] {
+    color-scheme: dark;
+    --canvas: #171614;
+    --sunken: #211F1D;
+    --rule:   #2E2C29;
+    --ink:    #E4E2DD;
+    --ink-2:  #A6A39D;
+    --ink-3:  #86837D;
+    --overflow-bg:     rgba(189, 65, 63, 0.22);
+    --shot-edge: rgba(228, 226, 221, 0.34);
+    --selection:     rgba(228, 226, 221, 0.22);
+  }
+}
+:root[data-mode="light"] { color-scheme: light; }
+@media (prefers-contrast: more) { :root, :root:not([data-mode]), :root[data-mode] { --ink-3: var(--ink-2); } }
 html:lang(en) { --measure: 620px; --head-track: -0.03em; --head-fit: 11.3; }
 :lang(ja) { --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif; --head: "Rapt Head JA", var(--serif); --head-track: -0.02em; --head-fit: 10; }
 html:lang(ja) body { font-size: 16px; line-height: 1.9; word-break: normal; line-break: strict; }
@@ -120,7 +135,7 @@ a { color: inherit; }
 }
 .site-header .wordmark { font-size: 22px; flex: none; }
 .site-header .lang {
-  margin: 0 -8px 0 auto;
+  margin: 0 0 0 auto;
   font-size: 12px;
   line-height: 1.75;
 }
@@ -141,6 +156,60 @@ a { color: inherit; }
 }
 .site-header .lang a:hover { color: var(--ink); }
 .site-header .lang [hreflang|="zh"], .site-header .lang [hreflang="es"] { font-family: "Rapt Names", "Songti SC", Georgia, serif; }
+.mode { position: relative; flex: none; margin: 0 -8px 0 6px; font-size: 12px; line-height: 1.75; }
+.mode summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px 8px;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.16s ease-in-out;
+}
+.mode summary::-webkit-details-marker { display: none; }
+.mode summary::before { content: "\200b"; }
+.mode summary::after { content: ""; position: absolute; inset: -10px -4px; }
+.mode summary:hover, .mode[open] summary { color: var(--ink); }
+.mode svg { display: block; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+html:lang(ko) .mode svg, html:lang(en) .mode svg { transform: translateY(-1px); }
+.mode .fill { fill: currentColor; stroke: none; }
+.mode .sun, .mode .moon,
+:root[data-mode] .mode .half { display: none; }
+:root[data-mode="light"] .mode .sun,
+:root[data-mode="dark"] .mode .moon { display: inline; }
+.mode > div {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 10px);
+  right: -7px;
+  min-width: 132px;
+  padding: 5px 0;
+  background: var(--canvas);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+}
+.mode button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 7px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.mode button:hover, .mode button[aria-pressed="true"] { color: var(--ink); }
+.mode button:focus-visible { outline-offset: -2px; }
+.mode button::after { content: ""; flex: none; width: 9px; height: 5px; margin-top: -4px; border: solid transparent; border-width: 0 0 1.4px 1.4px; transform: rotate(-45deg); }
+.mode button[aria-pressed="true"]::after { border-color: currentColor; }
+@media (pointer: coarse) { .mode button { padding-block: 11px; } }
 .site-footer {
   max-width: var(--measure);
   margin: 0 auto;
@@ -487,7 +556,9 @@ main.doc blockquote.note + p { margin-top: 24px; }
 @media (max-width: 560px) {
   .site-header { padding-top: 32px; }
   .site-header { flex-wrap: wrap; row-gap: 14px; }
-  .site-header .lang { flex: 1 0 100%; margin: 0 -6px; display: flex; flex-wrap: wrap; row-gap: 4px; overflow: hidden; }
+  .mode { order: 1; margin-left: auto; }
+  html .mode svg, html:lang(ko) .mode svg, html:lang(en) .mode svg { transform: translateY(-4px); }
+  .site-header .lang { order: 2; flex: 1 0 100%; margin: 0 -6px; display: flex; flex-wrap: wrap; row-gap: 4px; overflow: hidden; }
   .site-header .lang a, .site-header .lang .lang-on { padding: 2px 5px; margin-left: -1px; white-space: nowrap; }
 }
 .footer-business { color: var(--ink-2); }
